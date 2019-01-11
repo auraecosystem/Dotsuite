@@ -6,7 +6,7 @@ metadata:
   labels:
     app: sfs
 spec:
-  type: LoadBalancer
+  type: ClusterIP
   ports:
   - port: 8984
     targetPort: 80
@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: sfs
-        image: oecd/sdmx-faceted-search
+        image: oecd/sdmx-faceted-search:develop
         env:
         - name: SOLR_HOST
           value: "solr"

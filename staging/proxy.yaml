@@ -1,0 +1,36 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy
+  namespace: staging
+  labels:
+    app: proxy
+spec:
+  type: LoadBalancer
+  loadBalancerIP: 35.241.191.60
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: proxy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: proxy
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      containers:
+      - name: proxy
+        image: oecd/kube-proxy:develop
+        ports:
+        - containerPort: 80
