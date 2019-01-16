@@ -49,10 +49,6 @@ Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 An optional company name []:
-$ openssl x509 -req -days 365 -in oecd.csr -signkey oecd.key -out oecd.crt
-$ gcloud compute ssl-certificates create oecd-self-signed-certificate --certificate oecd.crt --private-key oecd.key
-Created [https://www.googleapis.com/compute/v1/projects/oecd-228113/global/sslCertificates/oecd-self-signed-certificate].
-NAME                          CREATION_TIMESTAMP
-oecd-self-signed-certificate  2019-01-16T06:10:50.995-08:00
+$ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl_cert/oecd.key -out ./ssl_cert/oecd.crt -subj "/CN=oecd.redpelicans.com"
 ```
 
