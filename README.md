@@ -1,5 +1,9 @@
 # Kube Tips
 
+## Official Tips
+
+https://kubernetes.io/docs/reference/kubectl/cheatsheet/
+
 ## Create global static IP
 
 $ gcloud compute addresses create oecd-staging-static-ip --global 
