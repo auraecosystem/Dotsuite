@@ -52,3 +52,8 @@ An optional company name []:
 $ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl_cert/oecd.key -out ./ssl_cert/oecd.crt -subj "/CN=oecd.redpelicans.com"
 ```
 
+Create kube secret
+
+```
+$ kubectl create secret tls oecd-cert-secret --key ./ssl_cert/oecd.key --cert ./ssl_cert/oecd.crt
+```
