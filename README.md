@@ -4,6 +4,13 @@
 
 https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 
+
+## Link GKE with gitlab
+
+
+https://medium.com/john-lewis-software-engineering/deploying-to-google-kubernetes-engine-from-gitlab-ci-feaf51dae0c1
+
+
 ## Create global static IP
 
 $ gcloud compute addresses create oecd-staging-static-ip --global 
@@ -56,4 +63,11 @@ Create kube secret
 
 ```
 $ kubectl create secret tls oecd-cert-secret --key ./ssl_cert/oecd.key --cert ./ssl_cert/oecd.crt
+```
+
+
+## Create self signed certificate
+
+```
+
 ```
