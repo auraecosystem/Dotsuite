@@ -57,8 +57,10 @@ $ kubectl apply -f proxy.yaml
 
 ## Add hub.docker secret
 
+Add secret for each namespace
+
 ```
-$ kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=ebasley --docker-password=<password> --docker-email=eric.basley@redpelicans.com
+$ kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=ebasley --docker-password=<password> --docker-email=eric.basley@redpelicans.com --namespace=default
 ```
 
 Then add secret in deployment manifests:
