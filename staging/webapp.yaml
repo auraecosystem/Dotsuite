@@ -28,9 +28,11 @@ spec:
       labels:
         app: webapp
     spec:
+      imagePullSecrets:
+      - name: regcred
       containers:
       - name: webapp
-        image: oecd/webapp-template:develop
+        image: siscc/dotstatsuite-webapp-template:develop
         env:
         - name: SERVER_PORT
           value: "80"

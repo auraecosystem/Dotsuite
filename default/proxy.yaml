@@ -3,6 +3,8 @@ kind: Service
 metadata:
   name: proxy
   namespace: default
+  annotations:
+    ingress.kubernetes.io/target-proxy: https-target
   labels:
     app: proxy
 spec:
@@ -28,9 +30,11 @@ spec:
       labels:
         app: proxy
     spec:
+      imagePullSecrets:
+      - name: regcred
       containers:
       - name: proxy
-        image: oecd/kube-proxy:develop
+        image: siscc/dotstatsuite-kube-proxy:develop
         ports:
         - name: liveness-port
           containerPort: 80

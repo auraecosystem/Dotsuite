@@ -5,7 +5,7 @@ metadata:
   namespace: default
   annotations:
     kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
-    gke.googleapis.com/managed-certificates: "oecd-certificate"
+    ##gke.googleapis.com/managed-certificates: "oecd-certificate"
 spec:
         #tls:
         #secretName: oecd-tls
