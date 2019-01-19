@@ -35,39 +35,40 @@ spec:
 ## Create self signed certificate
 
 ```
-$ mkdir ssl_cer
-$ ssl_cert
-$ openssl genrsa -out oecd.key 2048
-$ openssl req -new -key oecd.key -out oecd.csr
-into your certificate request.
-What you are about to enter is what is called a Distinguished Name or a DN.
-There are quite a few fields but you can leave some blank
-For some fields there will be a default value,
-If you enter '.', the field will be left blank.
------
-Country Name (2 letter code) [AU]:FR
-State or Province Name (full name) [Some-State]:France
-Locality Name (eg, city) []:
-Organization Name (eg, company) [Internet Widgits Pty Ltd]:oecd.redpelicans.com
-Organizational Unit Name (eg, section) []:
-Common Name (e.g. server FQDN or YOUR name) []:oecd.redpelicans.com
-Email Address []:eric.basley@redpelicans.com
-Please enter the following 'extra' attributes
-to be sent with your certificate request
-A challenge password []:
-An optional company name []:
-$ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout ./ssl_cert/oecd.key -out ./ssl_cert/oecd.crt -subj "/CN=oecd.redpelicans.com"
-```
-
-Create kube secret
-
-```
-$ kubectl create secret tls oecd-cert-secret --key ./ssl_cert/oecd.key --cert ./ssl_cert/oecd.crt
+$ gcloud beta compute ssl-certificates create "oecd-cert" --domains oecd.redpelicans.com
+$ gcloud compute url-maps list
+NAME                                      DEFAULT_SERVICE
+k8s-um-default-ingress--2bf6031437a30d3f  backendServices/k8s-be-32392--2bf6031437a30d3f
+$ gcloud compute target-https-proxies create https-target --url-map=k8s-um-default-ingress--2bf6031437a30d3f --ssl-certificates=oecd-cert
+$ gcloud compute addresses list
+NAME                    ADDRESS/RANGE  TYPE  PURPOSE  NETWORK  REGION  SUBNET  STATUS
+oecd-staging-static-ip  35.244.225.85                                          IN_USE
+$ gcloud compute forwarding-rules create https-global-forwarding-rule --global --ip-protocol=TCP --ports=443 --target-https-proxy=https-target --address oecd-staging-static-ip
+$ watch gcloud beta compute ssl-certificates list
+NAME       TYPE     CREATION_TIMESTAMP             EXPIRE_TIME                    MANAGED_STATUS
+oecd-cert  MANAGED  2019-01-17T02:05:26.353-08:00  2019-04-17T02:16:42.000-07:00  ACTIVE
+    oecd.redpelicans.com: ACTIVE
+# Add following annotation in proxy.yaml
+annotations:
+    ingress.kubernetes.io/target-proxy: https-target
+$ kubectl apply -f proxy.yaml
 ```
 
 
-## Create self signed certificate
+## Add hub.docker secret
+
+Add secret for each namespace
 
 ```
+$ kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=ebasley --docker-password=<password> --docker-email=eric.basley@redpelicans.com --namespace=default
+```
 
+Then add secret in deployment manifests:
+
+```
+spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: proxy
 ```
