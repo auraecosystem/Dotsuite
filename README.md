@@ -17,7 +17,7 @@ Main resources:
 * mongoDB: mongoDB document oriented database
 
 
-It's target is to host developements arround those services and resources.
+Its target is to host developements arround those services and resources.
 
 It's mainly organized in 2 namespaces: `staging` and `qa`
 
