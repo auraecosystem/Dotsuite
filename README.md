@@ -25,6 +25,9 @@ Applications built from  #develop branches are pushed on `staging` whereas those
 
 ## Architecture
 
+Each namespace follow this schema, except that `qa` may instanciate many replicas of each service to better fit production environnement.
+
+
 ![archi](./docs/archi.png)
 
 
