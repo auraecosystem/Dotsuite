@@ -1,3 +1,33 @@
+# Kube-rp
+
+`kube-rp` is a development kubernetes cluster linked with many gitops pipelines.
+
+Main services are:
+
+* [sdmx-faceted-search](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-sdmx-faceted-search): NodeJS server with integrated services arround solr
+* [proxy](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-proxy): service router to access clustered apps from external world
+* [config](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-config): centralized http configuration bucket
+* [share](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-share)
+
+
+Main resources:
+
+* solr: containerized solr server
+* redis: redis database
+* mongoDB: mongoDB document oriented database
+
+
+It's target is to host developements arround those services and resources.
+
+It's mainly organized in 2 namespaces: `staging` and `qa`
+
+Applications built from  #develop branches are pushed on `staging` whereas those comming from #master are pushed to `qa`
+
+## Architecture
+
+![archi](./docs/archi.png)
+
+
 # Kube Tips
 
 ## Official Tips
