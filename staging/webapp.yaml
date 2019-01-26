@@ -36,5 +36,7 @@ spec:
         env:
         - name: SERVER_PORT
           value: "80"
+        - name: CONFIG_SERVER
+          value: "http://config.staging.svc.cluster.local"
         ports:
         - containerPort: 80

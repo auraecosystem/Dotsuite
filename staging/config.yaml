@@ -32,7 +32,7 @@ spec:
       - name: regcred
       containers:
       - name: config
-        image: siscc/dotstatsuite-config:develop
+        image: siscc/dotstatsuite-config-dev:develop
         ports:
         - name: liveness-port
           containerPort: 80
