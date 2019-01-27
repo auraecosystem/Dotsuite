@@ -65,7 +65,16 @@ spec:
     servicePort: 8984
 ```
 
-## Create self signed certificate
+## HTTPS
+
+It's still an alpha world, I was unable to find a satisfactory solution, but works on 3 ways to use managed certificates with GCE ingress
+
+1. create gce certificates and associate them manually
+2. create gce certificates manually and declare them in ingress manifest
+3. generate managed certificate
+
+
+##  Create gce certificates and associate them manually
 
 ```
 $ gcloud beta compute ssl-certificates create "oecd-cert" --domains oecd.redpelicans.com
@@ -86,6 +95,34 @@ annotations:
     ingress.kubernetes.io/target-proxy: https-target
 $ kubectl apply -f proxy.yaml
 ```
+
+Work with one certificate, should trying to use more ...
+
+## Create gce certificates manually and declare them in ingress manifest
+
+As before create a managed certificate in gcloud, then refer to it via an ingress annotation:
+
+```
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: default
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
+    ingress.gcp.kubernetes.io/pre-shared-cert: "oecd-cert, oecd-cert1"
+    ...
+```
+
+Failed ...
+
+see: https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-multi-ssl
+
+3. Generate managed certificate
+
+Never tested ...
+
+see: https://cert-manager.readthedocs.io/en/latest/index.html
 
 
 ## Add hub.docker secret
