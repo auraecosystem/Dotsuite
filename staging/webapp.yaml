@@ -32,7 +32,7 @@ spec:
       - name: regcred
       containers:
       - name: webapp
-        image: siscc/dotstatsuite-webapp-template:develop
+        image: siscc/dotstatsuite-webapp-template:latest
         env:
         - name: SERVER_PORT
           value: "80"

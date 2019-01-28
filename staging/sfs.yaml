@@ -32,7 +32,7 @@ spec:
       - name: regcred
       containers:
       - name: sfs
-        image: siscc/dotstatsuite-sdmx-faceted-search:develop
+        image: siscc/dotstatsuite-sdmx-faceted-search:latest
         env:
         - name: SOLR_HOST
           value: "solr"

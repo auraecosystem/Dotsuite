@@ -32,9 +32,11 @@ spec:
       - name: regcred
       containers:
       - name: data-explorer
-        image: siscc/dotstatsuite-data-explorer:develop
+        image: siscc/dotstatsuite-data-explorer:latest
         env:
         - name: SERVER_PORT
           value: "80"
+        - name: CONFIG_URL
+          value: "http://config"
         ports:
         - containerPort: 80
