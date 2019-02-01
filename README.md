@@ -44,30 +44,44 @@ https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 https://medium.com/john-lewis-software-engineering/deploying-to-google-kubernetes-engine-from-gitlab-ci-feaf51dae0c1
 
 
-## Create global static IP
+## Load Balancer Setup
 
-$ gcloud compute addresses create oecd-staging-static-ip --global 
+
+
+### Create global static IP
+
+$ gcloud compute addresses create oecd-qa-static-ip --global 
 
 Now use it like:
 
 ```
-# cat sfs-ingress.yaml
+# cat ingress.yaml
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
-  name: sfs-ingress
-  namespace: staging
+  name: ingress
+  namespace: qa
   annotations:
-    kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
+    kubernetes.io/ingress.global-static-ip-name: "oecd-qa-static-ip"
 spec:
   backend:
-    serviceName: sfs
-    servicePort: 8984
+    serviceName: proxy
+    servicePort: 80
 ```
 
-## HTTPS
+### DNS Entries
 
-### Create self signed certificate (dev only)
+Create a entry for each namespace : `qa.oecd.redpelicans.com => <oecd-qa-static-ip>`
+
+Create an alias per application:
+
+```
+webapp.staging.oecd.redpelicans.com. => oecd.redpelicans.com.
+```
+
+### HTTPS
+
+#### Create self signed certificate (dev only)
 
 ```
 $ mkdir qa/certs && cd qa/certs
@@ -76,13 +90,13 @@ $ openssl req -new -key qa-ingress-dx.key -out qa-ingress-dx.csr -subj "/CN=data
 $ openssl x509 -req -days 365 -in qa-ingress-dx.csr -signkey qa-ingress-dx.key -out qa-ingress-dx.crt
 ```
 
-### Create kube secrets
+#### Create kube secrets
 
 ```
 $ kubectl create secret tls dx-qa-cert-secret --cert qa-ingress-dx.crt --key qa-ingress-dx.key -n qa
 ```
 
-### Update ingress manifest
+#### Update ingress manifest
 
 ```
 apiVersion: extensions/v1beta1
