@@ -79,7 +79,7 @@ $ openssl x509 -req -days 365 -in qa-ingress-dx.csr -signkey qa-ingress-dx.key -
 ### Create kube secrets
 
 ```
-$ kubectl create secret tls webapp-qa-cert-secret --cert qa-ingress-webapp.crt --key qa-ingress-webapp.key -n qa
+$ kubectl create secret tls dx-qa-cert-secret --cert qa-ingress-dx.crt --key qa-ingress-dx.key -n qa
 ```
 
 ### Update ingress manifest
@@ -104,7 +104,7 @@ spec:
 
 ```
 $ kubectl apply -f ingress.yaml
-$ $ kubectl describe ingress ingress -n qa
+$ kubectl describe ingress ingress -n qa
 Name:             ingress
 Namespace:        qa
 Address:          35.186.222.13
