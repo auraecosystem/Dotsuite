@@ -67,62 +67,72 @@ spec:
 
 ## HTTPS
 
-It's still an alpha world, I was unable to find a satisfactory solution, but works on 3 ways to use managed certificates with GCE ingress
-
-1. create gce certificates and associate them manually
-2. create gce certificates manually and declare them in ingress manifest
-3. generate managed certificate
-
-
-##  Create gce certificates and associate them manually
+### Create self signed certificate (dev only)
 
 ```
-$ gcloud beta compute ssl-certificates create "oecd-cert" --domains oecd.redpelicans.com
-$ gcloud compute url-maps list
-NAME                                      DEFAULT_SERVICE
-k8s-um-default-ingress--2bf6031437a30d3f  backendServices/k8s-be-32392--2bf6031437a30d3f
-$ gcloud compute target-https-proxies create https-target --url-map=k8s-um-default-ingress--2bf6031437a30d3f --ssl-certificates=oecd-cert
-$ gcloud compute addresses list
-NAME                    ADDRESS/RANGE  TYPE  PURPOSE  NETWORK  REGION  SUBNET  STATUS
-oecd-staging-static-ip  35.244.225.85                                          IN_USE
-$ gcloud compute forwarding-rules create https-global-forwarding-rule --global --ip-protocol=TCP --ports=443 --target-https-proxy=https-target --address oecd-staging-static-ip
-$ watch gcloud beta compute ssl-certificates list
-NAME       TYPE     CREATION_TIMESTAMP             EXPIRE_TIME                    MANAGED_STATUS
-oecd-cert  MANAGED  2019-01-17T02:05:26.353-08:00  2019-04-17T02:16:42.000-07:00  ACTIVE
-    oecd.redpelicans.com: ACTIVE
-# Add following annotation in proxy.yaml
-annotations:
-    ingress.kubernetes.io/target-proxy: https-target
-$ kubectl apply -f proxy.yaml
+$ mkdir qa/certs && cd qa/certs
+$ openssl genrsa -out qa-ingress-dx.key 2048
+$ openssl req -new -key qa-ingress-dx.key -out qa-ingress-dx.csr -subj "/CN=data-explorer.qa.oecd.redpelicans.com"
+$ openssl x509 -req -days 365 -in qa-ingress-dx.csr -signkey qa-ingress-dx.key -out qa-ingress-dx.crt
 ```
 
-Work with one certificate, should trying to use more ...
+### Create kube secrets
 
-## Create gce certificates manually and declare them in ingress manifest
+```
+$ kubectl create secret tls webapp-qa-cert-secret --cert qa-ingress-webapp.crt --key qa-ingress-webapp.key -n qa
+```
 
-As before create a managed certificate in gcloud, then refer to it via an ingress annotation:
+### Update ingress manifest
 
 ```
 apiVersion: extensions/v1beta1
 kind: Ingress
 metadata:
   name: ingress
-  namespace: default
+  namespace: qa
   annotations:
-    kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
-    ingress.gcp.kubernetes.io/pre-shared-cert: "oecd-cert, oecd-cert1"
-    ...
+    kubernetes.io/ingress.global-static-ip-name: "oecd-qa-static-ip"
+    # ingress.gcp.kubernetes.io/pre-shared-cert: "webapp-qa-cert, data-explorer-qa-cert"
+spec:
+  tls:
+  - secretName: data-explorer-qa-cert-secret
+  - secretName: webapp-qa-cert-secret
+  backend:
+    serviceName: proxy
+    servicePort: 80
 ```
 
-Failed ...
-
-see: https://cloud.google.com/kubernetes-engine/docs/how-to/ingress-multi-ssl
-
-3. Generate managed certificate
-
-Never tested ...
-
-see: https://cert-manager.readthedocs.io/en/latest/index.html
+```
+$ kubectl apply -f ingress.yaml
+$ $ kubectl describe ingress ingress -n qa
+Name:             ingress
+Namespace:        qa
+Address:          35.186.222.13
+Default backend:  proxy:80 (10.16.2.212:80)
+TLS:
+  data-explorer-qa-cert-secret terminates
+  webapp-qa-cert-secret terminates
+Rules:
+  Host  Path  Backends
+  ----  ----  --------
+  *     *     proxy:80 (10.16.2.212:80)
+Annotations:
+  ingress.kubernetes.io/forwarding-rule:             k8s-fw-qa-ingress--2bf6031437a30d3f
+  ingress.kubernetes.io/https-target-proxy:          k8s-tps-qa-ingress--2bf6031437a30d3f
+  ingress.kubernetes.io/target-proxy:                k8s-tp-qa-ingress--2bf6031437a30d3f
+  ingress.kubernetes.io/backends:                    {"k8s-be-30145--2bf6031437a30d3f":"HEALTHY"}
+  ingress.kubernetes.io/ssl-cert:                    k8s-ssl-7ace411a7775b55b-32ddc7cab941b38d--2bf6031437a30d3f,k8s-ssl-7ace411a7775b55b-316437af34755a14--2bf6031437a30d3f
+  ingress.kubernetes.io/url-map:                     k8s-um-qa-ingress--2bf6031437a30d3f
+  kubectl.kubernetes.io/last-applied-configuration:  {"apiVersion":"extensions/v1beta1","kind":"Ingress","metadata":{"annotations":{"kubernetes.io/ingress.global-static-ip-name":"oecd-qa-static-ip"},"name":"ingress","namespace":"qa"},"spec":{"backend":{"servic
+eName":"proxy","servicePort":80},"tls":[{"secretName":"data-explorer-qa-cert-secret"},{"secretName":"webapp-qa-cert-secret"}]}}
+  kubernetes.io/ingress.global-static-ip-name:  oecd-qa-static-ip
+  ingress.kubernetes.io/https-forwarding-rule:  k8s-fws-qa-ingress--2bf6031437a30d3f
+Events:
+  Type    Reason  Age   From                     Message
+  ----    ------  ----  ----                     -------
+  Normal  ADD     20m   loadbalancer-controller  qa/ingress
+  Normal  CREATE  19m   loadbalancer-controller  ip: 35.186.222.13
+```
 
 
 ## Add hub.docker secret
