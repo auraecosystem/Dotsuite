@@ -1,0 +1,15 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: staging
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
+spec:
+  tls:
+  - secretName: data-explorer-staging-cert-secret
+  - secretName: webapp-staging-cert-secret
+  - secretName: sfs-staging-cert-secret
+  backend:
+    serviceName: proxy
+    servicePort: 80

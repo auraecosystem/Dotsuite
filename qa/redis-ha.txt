@@ -1,0 +1,1 @@
+$ helm install --name redis --namespace qa stable/redis-ha

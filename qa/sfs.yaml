@@ -36,6 +36,8 @@ spec:
         env:
         - name: SOLR_HOST
           value: "solr"
+        - name: REDIS_SENTINEL
+          value: '{"name":"mymaster","sentinels":[{"host":"redis-redis-ha-server-0.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-1.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-2.redis-redis-ha","port":26379}]}'
         - name: API_KEY
           valueFrom:
             secretKeyRef:
