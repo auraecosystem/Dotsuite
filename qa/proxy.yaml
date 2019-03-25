@@ -35,7 +35,7 @@ spec:
         image: siscc/dotstatsuite-kube-proxy:latest
         env:
         - name: CONFIG_URL
-          value: "http://config.qa.svc.cluster.local"
+          value: "http://config"
         ports:
         - name: liveness-port
           containerPort: 80
