@@ -36,7 +36,11 @@ spec:
         env:
         - name: SERVER_PORT
           value: "80"
+        - name: CONFIRM_URL
+          value: "http://share.staging.oecd.redpelicans.com/confirmation"
+        - name: SHARE_URL
+          value: "http://share.staging.oecd.redpelicans.com"
         - name: CONFIG_URL
-          value: "http://config.staging.svc.cluster.local"
+          value: "http://config"
         ports:
         - containerPort: 80
