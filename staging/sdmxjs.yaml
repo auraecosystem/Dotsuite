@@ -1,0 +1,37 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: sdmxjs
+  namespace: staging
+  labels:
+    app: sdmxjs
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: sdmxjs
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: sdmxjs
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: sdmxjs
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: sdmxjs
+    spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: sdmxjs
+        image: siscc/dotstatsuite-sdmxjs:latest
+        ports:
+        - containerPort: 80
