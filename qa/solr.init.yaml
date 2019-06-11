@@ -57,7 +57,7 @@ spec:
           mountPath: /data
       containers:
       - name: solr
-        image: solr
+        image: solr:7.6
         volumeMounts:
         - mountPath: /data
           name: solr-pv-storage

@@ -46,7 +46,7 @@ spec:
            claimName: solr-pv-claim
       containers:
       - name: solr
-        image: solr
+        image: solr:7.6
         volumeMounts:
         - mountPath: /opt/solr/server/solr
           name: solr-pv-storage
