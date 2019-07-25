@@ -1,0 +1,52 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr
+  namespace: qa
+  labels:
+    app: solr
+spec:
+  ports:
+  - port: 8983
+  selector:
+    app: solr
+  clusterIP: None
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: solr-pv-claim
+  namespace: qa
+spec:
+  storageClassName: standard
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: solr
+  namespace: qa
+spec:
+  selector:
+    matchLabels:
+      app: solr
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: solr
+    spec:
+      volumes:
+      - name: solr-pv-storage
+        persistentVolumeClaim:
+           claimName: solr-pv-claim
+      containers:
+      - name: solr
+        image: solr:7.6
+        volumeMounts:
+        - mountPath: /opt/solr/server/solr
+          name: solr-pv-storage

@@ -1,0 +1,11 @@
+apiVersion: extensions/v1beta1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: qa
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: "oecd-qa-static-ip"
+spec:
+  backend:
+    serviceName: proxy
+    servicePort: 80
