@@ -28,12 +28,11 @@ spec:
       labels:
         app: config
     spec:
-      imagePullPolicy: Always
       imagePullSecrets:
       - name: regcred
       containers:
       - name: config
-        image: siscc/dotstatsuite-config-dev:latest
+        image: siscc/dotstatsuite-config-prod:latest
         ports:
         - name: liveness-port
           containerPort: 80

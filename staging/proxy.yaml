@@ -36,8 +36,6 @@ spec:
         env:
         - name: CONFIG_URL
           value: "http://config"
-        - name: PORT
-          value: "80"
         ports:
         - name: liveness-port
           containerPort: 80

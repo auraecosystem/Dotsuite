@@ -18,7 +18,7 @@ metadata:
   name: solr-pv-claim
   namespace: staging
 spec:
-  storageClassName: standard
+  storageClassName: fast
   accessModes:
     - ReadWriteOnce
   resources:
@@ -47,17 +47,13 @@ spec:
       initContainers:
       - name: init-solr
         image: alpine 
-        command:
-        - chown
-        - -R
-        - 8983:8983
-        - /data
+        command: ["chown", "-R", "8983:8983", "/data"]
         volumeMounts:
         - name: solr-pv-storage
           mountPath: /data
       containers:
       - name: solr
-        image: solr
+        image: solr:7.6
         volumeMounts:
         - mountPath: /data
           name: solr-pv-storage
