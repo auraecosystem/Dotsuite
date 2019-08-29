@@ -1,0 +1,46 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-lifecycle-manager
+  namespace: qa
+  labels:
+    app: data-lifecycle-manager
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: data-lifecycle-manager
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-lifecycle-manager
+  namespace: qa
+spec:
+  selector:
+    matchLabels:
+      app: data-lifecycle-manager
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: data-lifecycle-manager
+    spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: data-lifecycle-manager
+        image: siscc/dotstatsuite-data-lifecycle-manager:latest
+        env:
+        - name: SERVER_PORT
+          value: "80"
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: AUTH_SERVER_URL
+          value: "http://keycloak"
+        - name: TRANSFER_SERVER_URL
+          value: "http://transfer"
+        ports:
+        - containerPort: 80
