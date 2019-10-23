@@ -39,7 +39,7 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak"
+          value: "http://keycloak.qa.oecd.redpelicans.com"
         - name: TRANSFER_SERVER_URL
           value: "http://transfer-siscc.redpelicans.com"
         ports:
