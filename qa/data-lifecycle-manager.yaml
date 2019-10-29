@@ -41,6 +41,6 @@ spec:
         - name: AUTH_SERVER_URL
           value: "http://keycloak.qa.oecd.redpelicans.com"
         - name: TRANSFER_SERVER_URL
-          value: "http://transfer-siscc.redpelicans.com"
+          value: "http://transfer-siscc.redpelicans.com/1.2"
         ports:
         - containerPort: 80
