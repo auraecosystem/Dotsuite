@@ -7,8 +7,6 @@ gcloud container clusters get-credentials oecd --region europe-west1-b
 kubectl get pods -n qa -o wide
 ```
 
-# setup
-
 # solr
 1. apply solr init `kubectl apply -f solr.init.yaml`
 1. enter the container `kubectl exec -it solr-<hash> -n qa -- bash`
@@ -17,3 +15,18 @@ kubectl get pods -n qa -o wide
 1. note: /data should contains files and at least solr.xml
 1. remove the worker
 1. apply solr `kubectl apply -f solr.yaml`
+
+# postgres with helm
+1. run `helm install --name postgres -f postgres/values.yaml stable/postgresql --namespace=qa`
+
+# keycloak with helm
+1. run `helm install --name keycloak -f keycloak/values.yaml codecentric/keycloak --namespace=qa`
+1. disable ssl:
+```
+$ kubectl exec -it keycloak-0 -- bash
+$$ cd keycloak/bin
+$$ ./kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user admin 
+Logging into http://localhost:8080/auth as user admin of realm master
+Enter password: admin
+$$ ./kcadm.sh update realms/master -s sslRequired=NONE
+```
