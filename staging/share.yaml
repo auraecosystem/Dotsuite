@@ -38,6 +38,8 @@ spec:
           value: '{"name":"mymaster","sentinels":[{"host":"redis-redis-ha-server-0.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-1.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-2.redis-redis-ha","port":26379}]}'
         - name: CONFIG_URL
           value: "http://config"
+        - name: SITE_URL
+          value: "http://share-staging-oecd.redpelicans.com"
         - name: HOST
           value: "0.0.0.0"
         - name: PORT

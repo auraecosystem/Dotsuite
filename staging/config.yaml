@@ -33,6 +33,7 @@ spec:
       containers:
       - name: config
         image: siscc/dotstatsuite-config-prod:latest
+        imagePullPolicy: Always
         ports:
         - name: liveness-port
           containerPort: 80

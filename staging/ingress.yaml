@@ -6,6 +6,13 @@ metadata:
   annotations:
     kubernetes.io/ingress.global-static-ip-name: "oecd-staging-static-ip"
 spec:
+  rules:
+  - host: keycloak-staging-oecd.redpelicans.com
+    http:
+      paths:
+      - backend:
+          serviceName: keycloak-http
+          servicePort: 80   
   backend:
     serviceName: proxy
     servicePort: 80
