@@ -21,12 +21,7 @@ kubectl get pods -n staging -o wide
 1. install keucloak chart (name is important):
   `helm install --name keycloak-staging -f keycloak/values.yaml codecentric/keycloak --namespace=staging`
 1. disable ssl:
-  `kubectl exec -it keycloak-staging-0 --namespace=staging -- bash`
-  `cd keycloak/bin`
-  `./kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user admin`
-  Logging into http://localhost:8080/auth as user admin of realm master
-  Enter password: admin
-  `./kcadm.sh update realms/master -s sslRequired=NONE`
+  `./kcadm.sh update realms/master -s sslRequired=NONE --server http://localhost:8080/auth --realm master --user admin`
 
 # helm help
 - `helm delete <name>`
