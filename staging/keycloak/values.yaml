@@ -10,7 +10,7 @@ keycloak:
     dbVendor: postgres
     dbName: keycloak
     dbUser: postgres
-    dbHost: postgres-postgresql
+    dbHost: postgres-staging-postgresql
     existingSecret: postgres-password
     existingSecretKey: postgresql-password
     deployPostgres: false
