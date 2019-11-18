@@ -12,6 +12,8 @@ kubectl get pods -n staging -o wide
 1. create docker regcred secret from `regcred.sh`
 1. create secrets from `secrets.sh`
 
+> NO KEYCLOAK IN STAGING because qa frontend use staging backend, keycloak is in-between
+
 # postgres with helm
 1. run `helm install --name postgres-staging -f postgres/values.yaml stable/postgresql --namespace=staging`
 
