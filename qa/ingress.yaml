@@ -16,5 +16,3 @@ spec:
   backend:
     serviceName: proxy
     servicePort: 80    
-
-
