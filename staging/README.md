@@ -44,3 +44,9 @@ kubectl get pods -n staging -o wide
 - `$ kubectl apply -f redis.yml -n staging`
 - remove redis workload
 - `$ helm install --name redis -n staging stable/redis-ha`
+
+# sfs
+- curl -X DELETE http://sfs-qa-oecd.redpelicans.com/admin/dataflows?api-key=secret | jq
+- curl -X DELETE http://sfs-qa-oecd.redpelicans.com/admin/config?api-key=secret | jq
+- curl -X POST http://sfs-qa-oecd.redpelicans.com/admin/dataflows?api-key=secret -d {} | jq
+- curl -X GET http://sfs-qa-oecd.redpelicans.com/admin/report?api-key=secret | jq
