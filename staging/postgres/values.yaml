@@ -1,0 +1,3 @@
+existingSecret: postgres-password
+postgresqlUsername: postgres
+postgresqlDatabase: keycloak

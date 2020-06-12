@@ -49,7 +49,7 @@ spec:
         image: solr:7.6
         env:
         - name: SOLR_JAVA_MEM
-          value: "-Xms2g -Xmx3g"
+          value: "-Xms4g -Xmx6g"
         volumeMounts:
         - mountPath: /opt/solr/server/solr
           name: solr-pv-storage

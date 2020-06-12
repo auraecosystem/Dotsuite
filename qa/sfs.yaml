@@ -33,6 +33,7 @@ spec:
       containers:
       - name: sfs
         image: siscc/dotstatsuite-sdmx-faceted-search:latest
+        imagePullPolicy: Always
         env:
         - name: REDIS_HOST
           value: "redis"

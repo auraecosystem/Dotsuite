@@ -39,7 +39,7 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: SITE_URL
-          value: "http://share.qa.oecd.redpelicans.com"
+          value: "http://share-qa-oecd.redpelicans.com"
         - name: HOST
           value: "0.0.0.0"
         - name: PORT

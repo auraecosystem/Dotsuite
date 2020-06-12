@@ -1,0 +1,16 @@
+keycloak:
+  image:
+    repository: siscc/dotstatsuite-keycloak
+    tag: latest
+  service:
+    type: NodePort
+  username: admin
+  existingSecret: keycloak-password
+  persistence:
+    dbVendor: postgres
+    dbName: keycloak
+    dbUser: postgres
+    dbHost: postgres-staging-postgresql
+    existingSecret: postgres-password
+    existingSecretKey: postgresql-password
+    deployPostgres: false

@@ -37,9 +37,13 @@ spec:
         - name: SERVER_PORT
           value: "80"
         - name: CONFIRM_URL
-          value: "http://share.staging.oecd.redpelicans.com/confirmation"
+          value: "http://share-staging-oecd.redpelicans.com/confirmation"
         - name: SHARE_URL
-          value: "http://share.staging.oecd.redpelicans.com"
+          value: "http://share-staging-oecd.redpelicans.com"
+        - name: BACKEND_URL
+          value: "http://webapp-staging-oecd.redpelicans.com"
+        - name: AUTH_SERVER_URL
+          value: "http://keycloak-oecd.redpelicans.com"
         - name: CONFIG_URL
           value: "http://config"
         ports:
