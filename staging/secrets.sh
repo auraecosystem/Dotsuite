@@ -4,6 +4,7 @@ kubectl create secret generic keycloak-password \
 
 kubectl create secret generic postgres-password \
   --from-literal=postgresql-password="password" \
+  --from-literal=postgresql-username="postgres" \
   --namespace=staging
 
 kubectl create secret generic api-key \
