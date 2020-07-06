@@ -17,10 +17,14 @@ kubectl get pods -n qa -o wide
 1. apply solr `kubectl apply -f solr.yaml`
 
 # postgres with helm
-1. run `helm install --name postgres -f postgres/values.yaml stable/postgresql --namespace=qa`
+1. `helm repo add bitnami https://charts.bitnami.com/bitnami`
+1. `helm install postgres -f postgres/values.yaml bitnami/postgresql -n=qa`
 
 # keycloak with helm
-1. run `helm install --name keycloak -f keycloak/values.yaml codecentric/keycloak --namespace=qa`
+1. add codecentric repo:
+  `helm repo add codecentric https://codecentric.github.io/helm-charts`
+1. install keycloak chart (name is important):
+  `helm install keycloak -f keycloak/values.yaml codecentric/keycloak --namespace=qa`
 1. disable ssl:
 ```
 $ kubectl exec -it keycloak-0 -- bash

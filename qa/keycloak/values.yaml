@@ -7,10 +7,9 @@ keycloak:
   username: admin
   existingSecret: keycloak-password
   persistence:
-      dbVendor: postgres
-      dbPassword: CeNtoMBaSTe
-      dbName: keycloak
-      dbUser: postgres
-      dbHost: postgres-postgresql
-      deployPostgres: false
-
+    dbVendor: postgres
+    dbPassword: CeNtoMBaSTe
+    dbName: keycloak
+    dbUser: postgres
+    dbHost: postgres-postgresql
+    deployPostgres: false

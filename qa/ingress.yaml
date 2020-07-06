@@ -12,7 +12,7 @@ spec:
       paths:
       - backend:
           serviceName: keycloak-http
-          servicePort: 80    
+          servicePort: 80
   backend:
     serviceName: proxy
-    servicePort: 80    
+    servicePort: 80
