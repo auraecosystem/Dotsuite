@@ -43,7 +43,7 @@ spec:
         - name: BACKEND_URL
           value: "http://webapp-staging-oecd.redpelicans.com"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak-oecd.redpelicans.com"
+          value: "http://keycloak-staging-oecd.redpelicans.com"
         - name: CONFIG_URL
           value: "http://config"
         ports:

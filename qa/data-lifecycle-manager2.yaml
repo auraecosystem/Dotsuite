@@ -39,7 +39,7 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak-oecd.redpelicans.com"
+          value: "http://keycloak-staging-oecd.redpelicans.com"
         - name: TRANSFER_SERVER_URL
           value: "http://transfer-qa-oecd.redpelicans.com/1.2"
         ports:
