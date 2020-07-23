@@ -39,6 +39,6 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak-oecd.redpelicans.com"
+          value: "http://keycloak-staging-oecd.redpelicans.com"
         ports:
         - containerPort: 80
