@@ -40,5 +40,7 @@ spec:
           value: "http://config"
         - name: AUTH_SERVER_URL
           value: "http://keycloak-staging-oecd.redpelicans.com"
+        - name: GA_TOKEN
+          value: UA-29060297-1
         ports:
         - containerPort: 80
