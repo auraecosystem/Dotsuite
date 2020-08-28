@@ -34,4 +34,4 @@ spec:
       - name: sdmxjs
         image: siscc/dotstatsuite-sdmxjs:latest
         ports:
-          containerPort: 80
+        - containerPort: 80
