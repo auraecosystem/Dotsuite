@@ -47,5 +47,5 @@ spec:
           containerPort: 80
         readinessProbe:
           httpGet:
-            path: /api/healthcheck
+            path: /healthcheck
             port: readiness-port
