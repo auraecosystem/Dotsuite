@@ -43,4 +43,9 @@ spec:
         - name: GA_TOKEN
           value: UA-29060297-2
         ports:
-        - containerPort: 80
+        - name: readiness-port
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /api/healthcheck
+            port: readiness-port

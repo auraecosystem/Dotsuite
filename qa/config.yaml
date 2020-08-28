@@ -35,9 +35,9 @@ spec:
         image: siscc/dotstatsuite-config-dev:latest
         imagePullPolicy: Always
         ports:
-        - name: liveness-port
+        - name: readiness-port
           containerPort: 80
         readinessProbe:
           httpGet:
             path: /healthcheck
-            port: liveness-port
+            port: readiness-port

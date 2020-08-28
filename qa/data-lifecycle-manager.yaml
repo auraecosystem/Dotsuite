@@ -43,4 +43,9 @@ spec:
         - name: TRANSFER_SERVER_URL
           value: "http://transfer-siscc.redpelicans.com/1.2"
         ports:
-        - containerPort: 80
+        - name: readiness-port
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: readiness-port
