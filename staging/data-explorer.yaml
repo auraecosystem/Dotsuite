@@ -34,6 +34,12 @@ spec:
       - name: data-explorer
         image: siscc/dotstatsuite-data-explorer:latest
         env:
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-staging"
         - name: SERVER_PORT
           value: "80"
         - name: CONFIG_URL
