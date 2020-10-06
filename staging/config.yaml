@@ -34,6 +34,13 @@ spec:
       - name: config
         image: siscc/dotstatsuite-config-prod:latest
         imagePullPolicy: Always
+        env:
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-staging"
         ports:
         - name: readiness-port
           containerPort: 80

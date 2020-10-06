@@ -34,6 +34,12 @@ spec:
       - name: share
         image: siscc/dotstatsuite-share:latest
         env:
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-staging"
         - name: REDIS_SENTINEL
           value: '{"name":"mymaster","sentinels":[{"host":"redis-redis-ha-server-0.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-1.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-2.redis-redis-ha","port":26379}]}'
         - name: CONFIG_URL
