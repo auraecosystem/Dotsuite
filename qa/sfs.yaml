@@ -34,6 +34,9 @@ spec:
       - name: sfs
         image: siscc/dotstatsuite-sdmx-faceted-search:latest
         imagePullPolicy: Always
+        volumeMounts:
+        - name: sfs-datasources
+          mountPath: /sfs/data
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -61,3 +64,7 @@ spec:
           httpGet:
             path: /healthcheck
             port: readiness-port
+      volumes:
+        - name: sfs-datasources
+          configMap:
+            name: sfs-datasources
