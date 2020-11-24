@@ -52,6 +52,8 @@ spec:
           value: "0.0.0.0"
         - name: PORT
           value: "80"
+        - name: OUT_OF_DATE
+          value: "W01"
         ports:
         - name: readiness-port
           containerPort: 80
