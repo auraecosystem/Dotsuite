@@ -44,6 +44,8 @@ spec:
           value: "info"
         - name: REDIS_HOST
           value: "redis"
+        - name: REDIS_DB
+          value: "1"
         - name: CONFIG_URL
           value: "http://config"
         - name: SITE_URL
