@@ -44,6 +44,8 @@ spec:
           value: "info"
         - name: REDIS_HOST
           value: "redis"
+        - name: REDIS_DB
+          value: "0"
         - name: CONFIG_URL
           value: "http://config"
         - name: SITE_URL
@@ -52,6 +54,8 @@ spec:
           value: "0.0.0.0"
         - name: PORT
           value: "80"
+        - name: OUT_OF_DATE
+          value: "P1W"
         ports:
         - name: readiness-port
           containerPort: 80

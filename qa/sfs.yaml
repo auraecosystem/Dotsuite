@@ -34,6 +34,9 @@ spec:
       - name: sfs
         image: siscc/dotstatsuite-sdmx-faceted-search:latest
         imagePullPolicy: Always
+        volumeMounts:
+        - name: sfs-datasources
+          mountPath: /sfs/data
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -45,6 +48,8 @@ spec:
           value: "info"
         - name: REDIS_HOST
           value: "redis"
+        - name: REDIS_DB
+          value: "1"
         - name: SOLR_HOST
           value: "solr"
         - name: CONFIG_URL
@@ -61,3 +66,7 @@ spec:
           httpGet:
             path: /healthcheck
             port: readiness-port
+      volumes:
+        - name: sfs-datasources
+          configMap:
+            name: sfs-datasources
