@@ -1,4 +1,13 @@
 keycloak:
+  extraEnv: |
+    - name: PROXY_ADDRESS_FORWARDING
+      value: "true"
+    - name: KEYCLOAK_LOGLEVEL
+      value: "ALL"
+    - name: ROOT_LOGLEVEL
+      value: "ALL"
+  route:
+    insecureEdgeTerminationPolicy: Allow
   image:
     repository: siscc/dotstatsuite-keycloak
     tag: latest
