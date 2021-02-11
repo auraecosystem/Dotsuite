@@ -6,6 +6,8 @@ metadata:
   annotations:
     kubernetes.io/ingress.global-static-ip-name: "oecd-qa-static-ip"
 spec:
+  tls:
+  - secretName: siscc-cert
   rules:
   - host: keycloak-oecd.redpelicans.com
     http:
