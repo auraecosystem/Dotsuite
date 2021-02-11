@@ -11,6 +11,7 @@ keycloak:
   image:
     repository: siscc/dotstatsuite-keycloak
     tag: latest
+    pullPolicy: Always
   service:
     type: NodePort
   username: admin
