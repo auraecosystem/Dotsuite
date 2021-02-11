@@ -4,7 +4,7 @@
 ```
 gcloud config set project oecd-228113
 gcloud config set container/cluster oecd
-gcloud config set compute/region europe-west1-b
+gcloud config set compute/region europe-west1
 gcloud container clusters get-credentials oecd --region europe-west1-b
 kubectl get pods -n staging -o wide
 ```
