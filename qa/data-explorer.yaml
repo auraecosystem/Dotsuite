@@ -47,7 +47,7 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak-staging-oecd.redpelicans.com"
+          value: "https://keycloak.siscc.org"
         - name: AUTH_PROVIDER
           value: "keycloak"
         - name: GA_TOKEN

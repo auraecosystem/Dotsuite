@@ -9,7 +9,7 @@ spec:
   tls:
   - secretName: siscc-cert
   rules:
-  - host: keycloak-oecd.redpelicans.com
+  - host: keycloak.siscc.org
     http:
       paths:
       - backend:

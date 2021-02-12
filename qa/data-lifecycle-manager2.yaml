@@ -39,9 +39,9 @@ spec:
         - name: CONFIG_URL
           value: "http://config"
         - name: AUTH_SERVER_URL
-          value: "http://keycloak-staging-oecd.redpelicans.com"
+          value: "https://keycloak.siscc.org"
         - name: TRANSFER_SERVER_URL
-          value: "http://transfer-qa-oecd.redpelicans.com/1.2"
+          value: "https://transfer-qa.siscc.org/1.2"
         ports:
         - name: readiness-port
           containerPort: 80
