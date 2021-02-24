@@ -53,3 +53,7 @@ spec:
           httpGet:
             path: /_healthcheck_
             port: readiness-port
+      volumes:
+       - name: proxy-routes
+         configMap:
+          name: proxy-routes
