@@ -1,0 +1,19 @@
+[
+  {"host": "keycloak.siscc.org", "target": "http://keycloak-http"},
+  
+  {"host": "sfs-demo.siscc.org", "target": "http://sfs" },
+  {"host": "share-demo.siscc.org", "target": "http://share" },
+  {"host": "dv-demo.siscc.org", "target": "http://data-viewer", "tenant": "siscc" },
+  {"host": "dlm-demo.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "siscc" },
+  {"host": "dlm-demo-oecd.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "oecd" },
+  {"host": "dlm-demo-oecd-eco.siscc.org", "target": "http://data-lifecycle-manager-oecd-eco", "tenant": "oecd-eco" },
+  {"host": "de-demo.siscc.org", "target": "http://data-explorer", "tenant": "siscc"},
+  {"host": "de-demo-oecd.siscc.org", "target": "http://data-explorer", "tenant": "oecd"},
+  {"host": "de-demo-oecd-eco.siscc.org", "target": "http://data-explorer", "tenant": "oecd-eco"},
+  {"host": "de-demo-abs.siscc.org", "target": "http://data-explorer", "tenant": "abs"},
+  {"host": "de-demo-astat.siscc.org", "target": "http://data-explorer", "tenant": "astat"},
+  {"host": "de-demo-ins.siscc.org", "target": "http://data-explorer", "tenant": "ins"},
+  {"host": "de-demo-statec.siscc.org", "target": "http://data-explorer", "tenant": "statec"},
+  {"host": "de-demo-statsnz.siscc.org", "target": "http://data-explorer", "tenant": "statsnz"},
+  {"host": "de-demo-bfs.siscc.org", "target": "http://data-explorer", "tenant": "bfs"}
+]

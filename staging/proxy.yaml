@@ -28,11 +28,13 @@ spec:
       labels:
         app: proxy
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: proxy
         image: siscc/dotstatsuite-kube-proxy:latest
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: proxy-routes
+          mountPath: /opt/data
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -51,3 +53,7 @@ spec:
           httpGet:
             path: /_healthcheck_
             port: readiness-port
+      volumes:
+       - name: proxy-routes
+         configMap:
+          name: proxy-routes
