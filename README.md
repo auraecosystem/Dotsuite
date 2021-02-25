@@ -71,12 +71,12 @@ spec:
 
 ### DNS Entries
 
-Create a entry for each namespace : `qa.oecd.redpelicans.com => <oecd-qa-static-ip>`
+Create a entry for each namespace : `qa.oecd.siscc.org => <oecd-qa-static-ip>`
 
 Create an alias per application:
 
 ```
-webapp.staging.oecd.redpelicans.com. => oecd.redpelicans.com.
+webapp.staging.oecd.siscc.org. => oecd.siscc.org.
 ```
 
 ### HTTPS
@@ -86,7 +86,7 @@ webapp.staging.oecd.redpelicans.com. => oecd.redpelicans.com.
 ```
 $ mkdir qa/certs && cd qa/certs
 $ openssl genrsa -out qa-ingress-dx.key 2048
-$ openssl req -new -key qa-ingress-dx.key -out qa-ingress-dx.csr -subj "/CN=data-explorer.qa.oecd.redpelicans.com"
+$ openssl req -new -key qa-ingress-dx.key -out qa-ingress-dx.csr -subj "/CN=data-explorer.qa.oecd.siscc.org"
 $ openssl x509 -req -days 365 -in qa-ingress-dx.csr -signkey qa-ingress-dx.key -out qa-ingress-dx.crt
 ```
 
@@ -154,7 +154,7 @@ Events:
 Add secret for each namespace
 
 ```
-$ kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=ebasley --docker-password=<password> --docker-email=eric.basley@redpelicans.com --namespace=default
+$ kubectl create secret docker-registry regcred --docker-server=https://index.docker.io/v1/ --docker-username=ebasley --docker-password=<password> --docker-email=<email> --namespace=default
 ```
 
 Then add secret in deployment manifests:
