@@ -65,7 +65,7 @@ NB: above procedure is for a single redis instance, for redis-ha, we may have to
 => To be tested ....
 
 # sfs
-- curl -X DELETE http://sfs-qa-oecd.redpelicans.com/admin/dataflows?api-key=secret | jq
-- curl -X DELETE http://sfs-qa-oecd.redpelicans.com/admin/config?api-key=secret | jq
-- curl -X POST http://sfs-qa-oecd.redpelicans.com/admin/dataflows?api-key=secret -d {} | jq
-- curl -X GET http://sfs-qa-oecd.redpelicans.com/admin/report?api-key=secret | jq
+- curl -X DELETE https://sfs-qa.siscc.org/admin/dataflows?api-key=<key> | jq
+- curl -X DELETE https://sfs-qa.siscc.org/admin/config?api-key=<key> | jq
+- curl -X POST https://sfs-qa.siscc.org/admin/dataflows?api-key=<key> -d {} | jq
+- curl -X GET https://sfs-qa.siscc.org/admin/report?api-key=<key> | jq
