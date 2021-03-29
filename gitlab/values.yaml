@@ -1,0 +1,28 @@
+gitlabUrl: https://gitlab.com/
+runnerRegistrationToken: "BgXVm4kqsAduY6LGVkbP"
+concurrent: 3
+checkInterval: 30
+
+## Configure GitLab Runner's logging level. Available values are: debug, info, warn, error, fatal, panic
+logLevel: info
+
+## Configure GitLab Runner's logging format. Available values are: runner, text, json
+logFormat: json
+
+rbac:                                                                          
+  create: true
+
+runners:
+  ## Default container image to use for builds when none is specified
+  image: ubuntu:18.04
+
+  privileged: true
+
+  ## Specify whether the runner should be locked to a specific project: true, false. Defaults to true.
+  locked: false                                                                
+
+  ## Specify the tags associated with the runner. Comma-separated list of tags.
+  tags: "kube,oecd"                                                              
+
+  ## Specify if jobs without tags should be run.                            
+  runUntagged: false     
