@@ -24,21 +24,5 @@ routes are mounted during deployment in the proxy service from a kube configmap 
 1. remove the worker
 1. apply solr `kubectl apply -f solr.yaml`
 
-## postgres with helm
-1. `helm repo add bitnami https://charts.bitnami.com/bitnami`
-1. `helm install postgres -f postgres/values.yaml bitnami/postgresql -n=qa`
-
 ## keycloak with helm
-1. add codecentric repo:
-  `helm repo add codecentric https://codecentric.github.io/helm-charts`
-1. install keycloak chart (name is important):
-  `helm install keycloak -f keycloak/values.yaml codecentric/keycloak --namespace=qa`
-1. disable ssl:
-```
-$ kubectl exec -it keycloak-0 -- bash
-$$ cd keycloak/bin
-$$ ./kcadm.sh config credentials --server http://localhost:8080/auth --realm master --user admin 
-Logging into http://localhost:8080/auth as user admin of realm master
-Enter password: admin
-$$ ./kcadm.sh update realms/master -s sslRequired=NONE
-```
+> see keycloak.md (at root level)

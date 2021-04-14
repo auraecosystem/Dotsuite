@@ -16,22 +16,8 @@ kubectl get pods -n staging -o wide
 
 > NO KEYCLOAK IN STAGING because qa frontend use staging backend, keycloak is in-between
 
-# postgres with helm
-1. `helm repo add bitnami https://charts.bitnami.com/bitnami`
-1. `helm install postgres -f postgres/values.yaml bitnami/postgresql -n staging`
-
-# keycloak with helm
-1. `helm repo add codecentric https://codecentric.github.io/helm-charts`
-1. `helm install keycloak -f keycloak/values.yaml codecentric/keycloak -n staging`
-1. disable ssl:
-  $  `kubectl exec -it -n staging keycloak-0 -- bash`
-  $$ `cd keycloak/bin`
-  $$ `./kcadm.sh update realms/master -s sslRequired=NONE --server http://localhost:8080/auth --realm master --user admin`
-
-# helm help
-- `helm delete <name> -n staging`
-- `helm ls -a -n staging`
-- `helm delete --purge <name> -n staging`
+## keycloak with helm
+> see keycloak.md (at root level)
 
 # solr
 1. apply solr init `kubectl apply -f solr.init.yaml`
