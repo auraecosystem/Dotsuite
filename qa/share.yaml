@@ -58,18 +58,20 @@ spec:
           value: "P1W"
         - name: EMAIL 
           value: '"Share" <share_qa@siscc.org>'
-        - name: SMTP_HOST 
+        - name: SMTP_port
+          value: "587"
+        - name: SMTP_host
           value: "smtp.mailgun.org"
-        - name: SMTP_USER
+        - name: SMTP_auth_user
           valueFrom:
             secretKeyRef:
-              name: smtp-user-secret
-              key: smtp_user
-        - name: SMTP_PASS
+              name: smtp-auth-user-secret
+              key: smtp_auth-user
+        - name: SMTP_auth_pass
           valueFrom:
             secretKeyRef:
-              name: smtp-pass-secret
-              key: smtp-pass
+              name: smtp-auth-pass-secret
+              key: smtp-auth-pass
         ports:
         - name: readiness-port
           containerPort: 80
