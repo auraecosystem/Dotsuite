@@ -25,7 +25,10 @@ There are 2 charts for keycloak, we rely on the [codecentric](https://codecentri
 4. run `helm install keycloak -f values.yaml codecentric/keycloak -n <namespace>`
 5. make sure the postgresql password is right: `echo $(kubectl get secret -n <namespace> keycloak-postgresql -o jsonpath="{.data.postgresql-password}" | base64 --decode)`
 6. wait few minutes for keycloak to start and ingress to catch-up
-7. **check in incognito mode on browser to avoid cookie issue and too many redirect error**
+7. remove temporary configmap
+7. remove import for values.yml (to avoid issues if kube restart keycloak)
+8. replace password with placeholder
+9. **check in incognito mode on browser to avoid cookie issue and too many redirect error**
 
 ## migration from 6.0.1 to 7.0.0
 

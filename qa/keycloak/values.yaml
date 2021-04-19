@@ -1,17 +1,3 @@
-args:
-  - -Dkeycloak.migration.action=import
-  - -Dkeycloak.migration.provider=singleFile
-  - -Dkeycloak.migration.file=/opt/jboss/import.json
-  - -Dkeycloak.migration.usersExportStrategy=REALM_FILE
-extraVolumes: |
-  - name: import-vol
-    configMap:
-      name: auth-import
-      defaultMode: 365 
-extraVolumeMounts: |
-  - name: import-vol
-    mountPath: /opt/jboss/import.json
-    subPath: import.json
 extraEnv: |
   - name: PROXY_ADDRESS_FORWARDING
     value: "true"
