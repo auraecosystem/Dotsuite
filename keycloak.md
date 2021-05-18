@@ -17,6 +17,18 @@ There are 2 charts for keycloak, we rely on the [codecentric](https://codecentri
 - setup postgresql client: `kubectl run postgresql-postgresql-client --rm --tty -i --restart='Never' --namespace <namespace> --image bitnami/postgresql  --env="PGPASSWORD=<password>" --command -- psql --host keycloak-postgresql -U keycloak`
 - run the psql cmd: `update REALM set ssl_required = 'NONE' where id = 'master';`
 
+## migration from 11.0.2 to 12.0.4
+- `kubectl exec -it -n qa keycloak-0 -- bash`
+- `/opt/jboss/keycloak/bin/standalone.sh -Dkeycloak.migration.action=export -Dkeycloak.migration.provider=singleFile -Dkeycloak.migration.file=/tmp/qa-export.json.json -Dkeycloak.migration.realmName=OECD -Dkeycloak.migration.usersExportStrategy=REALM_FILE -Djboss.socket.binding.port-offset=99`
+- `kubectl cp -n qa keycloak-0:/tmp/qa-export.json qa-export.json`
+- `kubectl create configmap -n qa auth-import --from-file=import.json=./qa-export.json`
+- edit values-init.yml to handle import if needed
+- `helm delete keycloak -n qa`
+- `kubectl delete pvc -n qa data-keycloak-postgresql-0`
+- `helm install keycloak -f values-init.yaml codecentric/keycloak -n qa`
+- remove temporary configmap
+- snapshot schedule to update (new disk)
+
 ## migration from 7.0.0 to 11.0.2
 0. redo step 1, 2 & 3 from *migration from 6.0.1 to 7.0.0*
 3. create temporary configmap with the qa-export.json file: `kubectl create configmap -n <namespace> auth-import --from-file=import.json=./qa-export.json`

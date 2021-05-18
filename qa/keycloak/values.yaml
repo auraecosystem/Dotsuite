@@ -15,9 +15,9 @@ route:
 service:
   type: NodePort
 image:
-    repository: siscc/dotstatsuite-keycloak
-    tag: latest
-    pullPolicy: Always
+  repository: siscc/dotstatsuite-keycloak
+  tag: latest
+  pullPolicy: Always
 postgresql:
   enabled: true
   postgresqlPassword: <password>
