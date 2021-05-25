@@ -42,6 +42,8 @@ spec:
           value: "https://keycloak.siscc.org"
         - name: TRANSFER_SERVER_URL
           value: "https://transfer-demo.siscc.org/1.2"
+        - name: AUTHZ_SERVER_URL
+          value: "https://authz-demo.siscc.org/1.1"
         ports:
         - name: readiness-port
           containerPort: 80
