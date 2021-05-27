@@ -6,11 +6,13 @@ metadata:
   labels:
     app: solr
 spec:
-  ports:
-  - port: 8983
+  clusterIP: None
   selector:
     app: solr
-  clusterIP: None
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8983
 ---
 kind: PersistentVolumeClaim
 apiVersion: v1
@@ -44,12 +46,22 @@ spec:
       - name: solr-pv-storage
         persistentVolumeClaim:
            claimName: solr-pv-claim
+      initContainers:
+      - name: init-solr
+        image: alpine
+        command: ["chown", "-R", "8983:8983", "/var/solr"]
+        volumeMounts:
+        - name: solr-pv-storage
+          mountPath: /var/solr
       containers:
       - name: solr
-        image: solr:7.6
+        image: solr:8.7.0
+        args: ["-c"]
         env:
+        - name: OOM
+          value: "exit"
         - name: SOLR_JAVA_MEM
           value: "-Xms4g -Xmx6g"
         volumeMounts:
-        - mountPath: /opt/solr/server/solr
+        - mountPath: /var/solr
           name: solr-pv-storage

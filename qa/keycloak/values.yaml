@@ -1,25 +1,23 @@
-keycloak:  
-  extraEnv: |
-    - name: PROXY_ADDRESS_FORWARDING
-      value: "true"
-    - name: KEYCLOAK_LOGLEVEL
-      value: "ALL"
-    - name: ROOT_LOGLEVEL
-      value: "ALL"
-  route:
+extraEnv: |
+  - name: PROXY_ADDRESS_FORWARDING
+    value: "true"
+  - name: KEYCLOAK_LOGLEVEL
+    value: "ALL"
+  - name: ROOT_LOGLEVEL
+    value: "ALL"
+  - name: KEYCLOAK_USER
+    value: admin
+  - name: KEYCLOAK_PASSWORD
+    value: <password>
+route:
+  tls:
     insecureEdgeTerminationPolicy: Allow
-  image:
-    repository: siscc/dotstatsuite-keycloak
-    tag: latest
-  service:
-    type: NodePort
-  username: admin
-  persistence:
-    dbVendor: postgres
-    deployPostgres: true
+service:
+  type: NodePort
+image:
+  repository: siscc/dotstatsuite-keycloak
+  tag: latest
+  pullPolicy: Always
 postgresql:
-  postgresqlUser: keycloak
-  postgresqlPassword: CLUOUsTY
-  postgresqlDatabase: keycloak
-  persistence:
-    enabled: true
+  enabled: true
+  postgresqlPassword: <password>

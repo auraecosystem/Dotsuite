@@ -28,12 +28,40 @@ spec:
       labels:
         app: config
     spec:
-      imagePullSecrets:
-      - name: regcred
+      volumes:
+      - name: configs
+        emptyDir: {}
+      - name: assets
+        emptyDir: {}
+      - name: i18n
+        emptyDir: {}
+      initContainers:
+      - name: init-config
+        image: google/cloud-sdk
+        command: ["/bin/sh", "-c"]
+        args: 
+        - >
+          gsutil rsync -d -r gs://siscc-config-staging/assets /opt/assets &&
+          gsutil rsync -d -r gs://siscc-config-staging/configs /opt/configs &&
+          gsutil rsync -d -r gs://siscc-config-staging/i18n /opt/i18n 
+        volumeMounts:
+        - name: assets
+          mountPath: /opt/assets
+        - name: configs
+          mountPath: /opt/configs
+        - name: i18n
+          mountPath: /opt/i18n
       containers:
       - name: config
-        image: siscc/dotstatsuite-config-prod:latest
+        image: siscc/dotstatsuite-config:latest
         imagePullPolicy: Always
+        volumeMounts:
+        - name: assets
+          mountPath: /opt/assets
+        - name: configs
+          mountPath: /opt/configs
+        - name: i18n
+          mountPath: /opt/i18n
         env:
         - name: LOGGING_DRIVER
           value: "gke"

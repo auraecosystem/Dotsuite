@@ -56,8 +56,6 @@ spec:
           value: "80"
         - name: OUT_OF_DATE
           value: "P1W"
-        - name: EMAIL 
-          value: '"Share" <share_qa@siscc.org>'
         - name: SMTP_port
           value: "587"
         - name: SMTP_host
@@ -72,6 +70,8 @@ spec:
             secretKeyRef:
               name: smtp-auth-pass-secret
               key: smtp-auth-pass
+        - name: MAIL_FROM
+          value: '"Share" <share_qa@siscc.org>'
         ports:
         - name: readiness-port
           containerPort: 80

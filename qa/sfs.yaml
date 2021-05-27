@@ -54,6 +54,8 @@ spec:
           value: "solr"
         - name: CONFIG_URL
           value: "http://config"
+        - name: DEFAULT_TENANT
+          value: "oecd"
         - name: API_KEY
           valueFrom:
             secretKeyRef:
