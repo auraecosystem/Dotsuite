@@ -30,7 +30,7 @@ service:
   type: NodePort
 image:
     repository: siscc/dotstatsuite-keycloak
-    tag: 644be357
+    tag: develop
     pullPolicy: Always
 postgresql:
   enabled: true
