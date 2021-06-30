@@ -34,9 +34,6 @@ spec:
       - name: sfs
         image: siscc/dotstatsuite-sdmx-faceted-search:latest
         imagePullPolicy: Always
-        volumeMounts:
-        - name: sfs-datasources
-          mountPath: /sfs/data
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -54,8 +51,6 @@ spec:
           value: "solr"
         - name: CONFIG_URL
           value: "http://config"
-        - name: DEFAULT_TENANT
-          value: "oecd"
         - name: API_KEY
           valueFrom:
             secretKeyRef:
@@ -68,7 +63,3 @@ spec:
           httpGet:
             path: /healthcheck
             port: readiness-port
-      volumes:
-        - name: sfs-datasources
-          configMap:
-            name: sfs-datasources
