@@ -40,6 +40,8 @@ spec:
           value: "http://config"
         - name: GA_TOKEN
           value: UA-29060297-2
+        - name: ROBOTS_POLICY
+          value: "none"
         ports:
         - name: readiness-port
           containerPort: 80
