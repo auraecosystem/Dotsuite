@@ -50,6 +50,8 @@ spec:
           value: "keycloak"
         - name: GA_TOKEN
           value: UA-29060297-1
+        - name: ROBOTS_POLICY
+          value: "none"
         ports:
         - name: readiness-port
           containerPort: 80
