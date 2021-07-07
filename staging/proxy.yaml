@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: proxy
-        image: siscc/dotstatsuite-kube-proxy:latest
+        image: siscc/dotstatsuite-kube-proxy:master
         imagePullPolicy: Always
         volumeMounts:
         - name: proxy-routes

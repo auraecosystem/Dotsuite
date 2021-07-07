@@ -53,7 +53,7 @@ spec:
           mountPath: /opt/i18n
       containers:
       - name: config
-        image: siscc/dotstatsuite-config:latest
+        image: siscc/dotstatsuite-config:master
         imagePullPolicy: Always
         volumeMounts:
         - name: assets
