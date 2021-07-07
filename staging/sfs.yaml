@@ -45,8 +45,6 @@ spec:
           value: "solr"
         - name: CONFIG_URL
           value: "http://config"
-        - name: DEFAULT_TENANT
-          value: "oecd"
         - name: REDIS_SENTINEL
           value: '{"name":"mymaster","sentinels":[{"host":"redis-redis-ha-server-0.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-1.redis-redis-ha","port":26379},{"host":"redis-redis-ha-server-2.redis-redis-ha","port":26379}]}'
         - name: REDIS_DB
