@@ -28,8 +28,6 @@ spec:
       labels:
         app: sfs
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: sfs
         image: siscc/dotstatsuite-sdmx-faceted-search:master

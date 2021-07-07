@@ -28,11 +28,10 @@ spec:
       labels:
         app: share
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: share
-        image: siscc/dotstatsuite-share:latest
+        image: siscc/dotstatsuite-share:master
+        imagePullPolicy: Always
         env:
         - name: LOGGING_DRIVER
           value: "gke"

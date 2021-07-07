@@ -28,11 +28,10 @@ spec:
       labels:
         app: data-viewer
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: data-viewer
-        image: siscc/dotstatsuite-data-viewer:latest
+        image: siscc/dotstatsuite-data-viewer:master
+        imagePullPolicy: Always
         env:
         - name: SERVER_PORT
           value: "80"

@@ -28,11 +28,10 @@ spec:
       labels:
         app: data-lifecycle-manager
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: data-lifecycle-manager
-        image: siscc/dotstatsuite-data-lifecycle-manager:latest
+        image: siscc/dotstatsuite-data-lifecycle-manager:master
+        imagePullPolicy: Always
         env:
         - name: SERVER_PORT
           value: "80"
