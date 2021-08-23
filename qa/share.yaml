@@ -59,17 +59,16 @@ spec:
         - name: SMTP_port
           value: "587"
         - name: SMTP_host
-          value: "smtp.mailgun.org"
+          value: "smtp.sendgrid.net"
         - name: SMTP_auth_user
+          value: apikey
+        - name: SMTP_PASSWORD
           valueFrom:
             secretKeyRef:
-              name: smtp-auth-user-secret
-              key: smtp_auth-user
+              name: smtp
+              key: password
         - name: SMTP_auth_pass
-          valueFrom:
-            secretKeyRef:
-              name: smtp-auth-pass-secret
-              key: smtp-auth-pass
+          value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
           value: '"Share" <share_qa@siscc.org>'
         ports:

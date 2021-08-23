@@ -52,6 +52,19 @@ spec:
           value: "0.0.0.0"
         - name: PORT
           value: "80"
+        - name: SMTP_port
+          value: "587"
+        - name: SMTP_host
+          value: "smtp.sendgrid.net"
+        - name: SMTP_auth_user
+          value: apikey
+        - name: SMTP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: smtp
+              key: password
+        - name: SMTP_auth_pass
+          value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
           value: '"Share" <share_demo@siscc.org>'
         ports:
