@@ -8,13 +8,6 @@ metadata:
 spec:
   tls:
   - secretName: siscc-cert
-  rules:
-  - host: keycloak-staging-oecd.redpelicans.com
-    http:
-      paths:
-      - backend:
-          serviceName: keycloak-http
-          servicePort: 80
   backend:
     serviceName: proxy
     servicePort: 80
