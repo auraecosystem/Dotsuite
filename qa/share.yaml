@@ -34,6 +34,11 @@ spec:
       - name: share
         image: siscc/dotstatsuite-share:latest
         env:
+        - name: SMTP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: smtp
+              key: password
         - name: LOGGING_DRIVER
           value: "gke"
         - name: LOGGING_PROJECT_ID
@@ -56,6 +61,14 @@ spec:
           value: "80"
         - name: OUT_OF_DATE
           value: "P1W"
+        - name: SMTP_port
+          value: "587"
+        - name: SMTP_host
+          value: "smtp.sendgrid.net"
+        - name: SMTP_auth_user
+          value: apikey
+        - name: SMTP_auth_pass
+          value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
           value: '"Share" <share_qa@siscc.org>'
         ports:
