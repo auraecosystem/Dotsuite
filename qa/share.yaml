@@ -34,6 +34,11 @@ spec:
       - name: share
         image: siscc/dotstatsuite-share:latest
         env:
+        - name: SMTP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: smtp
+              key: password
         - name: LOGGING_DRIVER
           value: "gke"
         - name: LOGGING_PROJECT_ID
@@ -62,11 +67,6 @@ spec:
           value: "smtp.sendgrid.net"
         - name: SMTP_auth_user
           value: apikey
-        - name: SMTP_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: smtp
-              key: password
         - name: SMTP_auth_pass
           value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
