@@ -28,40 +28,10 @@ spec:
       labels:
         app: config
     spec:
-      volumes:
-      - name: configs
-        emptyDir: {}
-      - name: assets
-        emptyDir: {}
-      - name: i18n
-        emptyDir: {}
-      initContainers:
-      - name: init-config
-        image: google/cloud-sdk
-        command: ["/bin/sh", "-c"]
-        args: 
-        - >
-          gsutil rsync -d -r gs://siscc-config-qa/assets /opt/assets &&
-          gsutil rsync -d -r gs://siscc-config-qa/configs /opt/configs &&
-          gsutil rsync -d -r gs://siscc-config-qa/i18n /opt/i18n
-        volumeMounts:
-        - name: assets
-          mountPath: /opt/assets
-        - name: configs
-          mountPath: /opt/configs
-        - name: i18n
-          mountPath: /opt/i18n
       containers:
       - name: config
         image: siscc/dotstatsuite-config:latest
         imagePullPolicy: Always
-        volumeMounts:
-        - name: assets
-          mountPath: /opt/assets
-        - name: configs
-          mountPath: /opt/configs
-        - name: i18n
-          mountPath: /opt/i18n
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -71,6 +41,16 @@ spec:
           value: "app-qa"
         - name: LOGGING_LEVEL
           value: "info"
+        - name: BUCKET_PROVIDER
+          value: "gke"
+        - name: GOOGLE_CLOUD_PROJECT
+          value: "oecd-228113"
+        - name: I18N_BUCKET
+          value: "qa-i18n-siscc"
+        - name: ASSETS_BUCKET
+          value: "qa-assets-siscc"
+        - name: CONFIGS_BUCKET
+          value: "qa-configs-siscc"
         ports:
         - name: readiness-port
           containerPort: 80
