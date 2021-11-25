@@ -32,12 +32,10 @@ spec:
       - name: share
         image: siscc/dotstatsuite-share:master
         imagePullPolicy: Always
+        envFrom:
+        - secretRef:
+            name: smtp-secret
         env:
-        - name: SMTP_PASSWORD
-          valueFrom:
-            secretKeyRef:
-              name: smtp
-              key: password
         - name: LOGGING_DRIVER
           value: "gke"
         - name: LOGGING_PROJECT_ID
@@ -57,11 +55,11 @@ spec:
         - name: PORT
           value: "80"
         - name: SMTP_port
-          value: "587"
+          value: $(SMTP_PORT)
         - name: SMTP_host
-          value: "smtpout.secureserver.net"
+          value: $(SMTP_HOST)
         - name: SMTP_auth_user
-          value: apikey
+          value: $(SMTP_USER)
         - name: SMTP_auth_pass
           value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
