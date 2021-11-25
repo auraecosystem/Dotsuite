@@ -64,7 +64,7 @@ spec:
         - name: SMTP_port
           value: "587"
         - name: SMTP_host
-          value: "smtp.sendgrid.net"
+          value: "smtpout.secureserver.net"
         - name: SMTP_auth_user
           value: apikey
         - name: SMTP_auth_pass
