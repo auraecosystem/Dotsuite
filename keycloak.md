@@ -5,6 +5,9 @@ To ease the setup of keycloak, we rely on a [helm](https://helm.sh/) which is a 
 
 There are 2 charts for keycloak, we rely on the [codecentric](https://codecentric.github.io/helm-charts) chart.
 
+## usesul cmds
+- `helm upgrade keycloak --atomic --reuse-values --set image.tag=develop codecentric/keycloak -n qa`
+
 ## mandatory steps
 - add codecentric repo: `helm repo add codecentric https://codecentric.github.io/helm-charts`
 - check repo list: `helm repo list`
