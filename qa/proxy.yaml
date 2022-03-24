@@ -50,8 +50,6 @@ spec:
           value: "80"
         - name: MONGODB_URL
           value: "mongodb://mongo:27017"
-        - name: MONGODB_DATABASE
-          value: "proxy"
         ports:
         - name: readiness-port
           containerPort: 80
