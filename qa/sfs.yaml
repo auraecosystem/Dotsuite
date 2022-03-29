@@ -43,12 +43,12 @@ spec:
           value: "app-qa"
         - name: LOGGING_LEVEL
           value: "info"
-        - name: REDIS_HOST
-          value: "redis"
-        - name: REDIS_DB
-          value: "1"
         - name: SOLR_HOST
           value: "solr"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        - name: MONGODB_DATABASE
+          value: "sfs"
         - name: CONFIG_URL
           value: "http://config"
         - name: API_KEY
