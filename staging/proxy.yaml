@@ -46,6 +46,8 @@ spec:
           value: "http://config"
         - name: PORT
           value: "80"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
         ports:
         - name: readiness-port
           containerPort: 80
