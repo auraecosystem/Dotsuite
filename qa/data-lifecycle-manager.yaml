@@ -41,7 +41,7 @@ spec:
         - name: AUTHZ_SERVER_URL
           value: "https://authz-demo.siscc.org/1.1"
         - name: SFS_URL
-          value: "http://sfs"
+          value: "http://sfs/admin"
         - name: SFS_API_KEY
           valueFrom:
             secretKeyRef:
