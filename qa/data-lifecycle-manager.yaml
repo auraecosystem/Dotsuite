@@ -40,6 +40,13 @@ spec:
           value: "http://config"
         - name: AUTHZ_SERVER_URL
           value: "https://authz-demo.siscc.org/1.1"
+        - name: SFS_URL
+          value: "http://sfs"
+        - name: SFS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-key-secret
+              key: api-key
         ports:
         - name: readiness-port
           containerPort: 80
