@@ -74,6 +74,8 @@ spec:
           value: 'nicolas.briemant@redpelicans.com'
         - name: CAPTCHA_SECRET_KEY
           value: $(CAPTCHA_SECRET_KEY)
+        - name: CAPTCHA_SITE_KEY
+          value: 6Lc1MiojAAAAAJEuXZ1CB3aLaVhreFQQ4Xt2wnMp
         ports:
         - name: readiness-port
           containerPort: 80
