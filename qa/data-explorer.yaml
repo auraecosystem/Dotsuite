@@ -28,11 +28,15 @@ spec:
       labels:
         app: data-explorer
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: data-explorer
-        image: siscc/dotstatsuite-data-explorer:latest
+        image: siscc/dotstatsuite-data-explorer:develop
+        imagePullPolicy: Always
+        envFrom:
+        - secretRef:
+            name: smtp-secret
+        - secretRef:
+            name: captcha-secret
         env:
         - name: LOGGING_DRIVER
           value: "gke"
@@ -56,6 +60,22 @@ spec:
           value: UA-29060297-2
         - name: ROBOTS_POLICY
           value: "none"
+        - name: SMTP_port
+          value: $(SMTP_PORT)
+        - name: SMTP_host
+          value: $(SMTP_HOST)
+        - name: SMTP_auth_user
+          value: $(SMTP_USER)
+        - name: SMTP_auth_pass
+          value: $(SMTP_PASSWORD)
+        - name: MAIL_FROM
+          value: '"Data Explorer" <data_explorer_qa@siscc.org>'
+        - name: MAIL_TO
+          value: 'nicolas.briemant@redpelicans.com'
+        - name: CAPTCHA_SECRET_KEY
+          value: $(CAPTCHA_SECRET_KEY)
+        - name: CAPTCHA_SECRET_SITE
+          value: $(CAPTCHA_SECRET_SITE)
         ports:
         - name: readiness-port
           containerPort: 80
