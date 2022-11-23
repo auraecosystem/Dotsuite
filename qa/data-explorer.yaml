@@ -71,7 +71,7 @@ spec:
         - name: MAIL_FROM
           value: '"Data Explorer" <data_explorer_qa@siscc.org>'
         - name: MAIL_TO
-          value: 'nicolas.briemant@redpelicans.com'
+          value: 'build@siscc.org'
         - name: CAPTCHA_SECRET_KEY
           value: $(CAPTCHA_SECRET_KEY)
         - name: CAPTCHA_SITE_KEY
