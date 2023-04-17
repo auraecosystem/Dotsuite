@@ -2,6 +2,7 @@ gitlabUrl: https://gitlab.com/
 runnerRegistrationToken: "BgXVm4kqsAduY6LGVkbP"
 concurrent: 3
 checkInterval: 30
+image: gitlab/gitlab-runner:v15.6.2
 
 ## Configure GitLab Runner's logging level. Available values are: debug, info, warn, error, fatal, panic
 logLevel: info
@@ -9,7 +10,7 @@ logLevel: info
 ## Configure GitLab Runner's logging format. Available values are: runner, text, json
 logFormat: json
 
-rbac:                                                                          
+rbac:
   create: true
 
 runners:
