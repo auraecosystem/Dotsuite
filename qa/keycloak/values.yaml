@@ -8,7 +8,7 @@ extraEnv: |
   - name: KEYCLOAK_USER
     value: admin
   - name: KEYCLOAK_PASSWORD
-    value: <password>
+    value: DwCV8q9qsDe7nuJRLbji6c
 route:
   tls:
     insecureEdgeTerminationPolicy: Allow
@@ -20,4 +20,3 @@ image:
   pullPolicy: Always
 postgresql:
   enabled: true
-  postgresqlPassword: <password>
