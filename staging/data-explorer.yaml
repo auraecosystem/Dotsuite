@@ -65,7 +65,7 @@ spec:
         - name: SMTP_auth_pass
           value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
-          value: '"Data Explorer" <data_explorer_staging@siscc.org>'
+          value: '"Data Explorer" <build@siscc.org>'
         - name: MAIL_TO
           value: 'build@siscc.org'
         - name: CAPTCHA_SECRET_KEY
