@@ -44,6 +44,8 @@ spec:
           value: UA-29060297-2
         - name: ROBOTS_POLICY
           value: "none"
+        - name: SITE_ENV
+          value: "qa"
         ports:
         - name: readiness-port
           containerPort: 80
