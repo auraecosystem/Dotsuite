@@ -76,6 +76,8 @@ spec:
           value: $(CAPTCHA_SECRET_KEY)
         - name: CAPTCHA_SITE_KEY
           value: 6Lc1MiojAAAAAJEuXZ1CB3aLaVhreFQQ4Xt2wnMp
+        - name: SITE_ENV
+          value: "qa"
         ports:
         - name: readiness-port
           containerPort: 80
