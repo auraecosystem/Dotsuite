@@ -15,7 +15,7 @@ spec:
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: mongo-pv-claim
+  name: mongo-pv-claim2
   namespace: staging
 spec:
   storageClassName: standard
@@ -44,10 +44,10 @@ spec:
       volumes:
       - name: mongo-pv-storage
         persistentVolumeClaim:
-           claimName: mongo-pv-claim
+           claimName: mongo-pv-claim2
       containers:
       - name: mongo
-        image: mongo:5.0.6
+        image: mongo:7.0.1
         ports:
         - containerPort: 27017
         volumeMounts:
