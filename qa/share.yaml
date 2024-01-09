@@ -68,6 +68,10 @@ spec:
           value: $(SMTP_PASSWORD)
         - name: MAIL_FROM
           value: '"Share" <share_qa@siscc.org>'
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        - name: MONGODB_DATABASE
+          value: "share"
         ports:
         - name: readiness-port
           containerPort: 80
