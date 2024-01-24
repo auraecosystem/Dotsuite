@@ -28,11 +28,10 @@ spec:
       labels:
         app: data-viewer
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: data-viewer
-        image: siscc/dotstatsuite-data-viewer:latest
+        image: siscc/dotstatsuite-data-viewer:develop
+        imagePullPolicy: Always
         env:
         - name: LOGGING_DRIVER
           value: "gke"
