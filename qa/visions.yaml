@@ -28,10 +28,9 @@ spec:
       labels:
         app: visions
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: visions
         image: siscc/dotstatsuite-visions:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 80

@@ -28,10 +28,9 @@ spec:
       labels:
         app: sdmxjs
     spec:
-      imagePullSecrets:
-      - name: regcred
       containers:
       - name: sdmxjs
         image: siscc/dotstatsuite-sdmxjs:latest
+        imagePullPolicy: Always
         ports:
         - containerPort: 80
