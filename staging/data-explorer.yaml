@@ -52,8 +52,6 @@ spec:
           value: "https://keycloak.siscc.org"
         - name: AUTH_PROVIDER
           value: "keycloak"
-        - name: GA_TOKEN
-          value: UA-29060297-1
         - name: ROBOTS_POLICY
           value: "none"
         - name: SMTP_port

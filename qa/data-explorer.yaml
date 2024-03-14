@@ -56,8 +56,6 @@ spec:
           value: "keycloak"
         - name: GTM_TOKEN
           value: GTM-PMW4VJD
-        - name: GA_TOKEN
-          value: UA-29060297-2
         - name: ROBOTS_POLICY
           value: "none"
         - name: SMTP_port

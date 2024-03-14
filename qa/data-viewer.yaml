@@ -47,8 +47,6 @@ spec:
           value: "http://config"
         - name: GTM_TOKEN
           value: GTM-T84TH82
-        - name: GA_TOKEN
-          value: UA-29060297-2
         - name: ROBOTS_POLICY
           value: "none"
         ports:
