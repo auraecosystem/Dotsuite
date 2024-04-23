@@ -5,8 +5,8 @@
   {"host": "visions-qa.siscc.org", "target": "http://visions"},
   {"host": "sfs-qa.siscc.org", "target": "http://sfs" },
   {"host": "share-qa.siscc.org", "target": "http://share" },
-  {"host": "dv-qa.siscc.org", "target": "http://data-viewer", "tenant": "oecd" },
-  {"host": "dlm-qa.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "oecd:dlm" },
-  {"host": "dlm2-qa.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "oecd:dlm2" },
-  {"host": "de-qa.siscc.org", "target": "http://data-explorer", "tenant": "oecd:de" }
+  {"host": "dv-qa.siscc.org", "target": "http://data-viewer", "tenant": "siscc" },
+  {"host": "dlm-qa.siscc.org", "target": "http://data-lifecycle-manager" },
+  {"host": "dlm2-qa.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "siscc:m-dlm" },
+  {"host": "de-qa.siscc.org", "target": "http://data-explorer", "tenant": "siscc:de" }
 ]
