@@ -74,6 +74,10 @@ spec:
           value: $(CAPTCHA_SECRET_KEY)
         - name: CAPTCHA_SITE_KEY
           value: 6Lc1MiojAAAAAJEuXZ1CB3aLaVhreFQQ4Xt2wnMp
+        - name: SUS_URL
+          value: "http://url-shortener"
+        - name: SITE_URL
+          value: "https://de-qa.siscc.org"
         ports:
         - name: readiness-port
           containerPort: 80
