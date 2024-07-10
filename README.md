@@ -4,32 +4,27 @@
 
 Main services are:
 
-* [sdmx-faceted-search](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-sdmx-faceted-search): NodeJS server with integrated services arround solr
-* [proxy](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-proxy): service router to access clustered apps from external world
-* [config](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-config): centralized http configuration bucket
-* [share](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-share)
-
+- [sdmx-faceted-search](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-sdmx-faceted-search): NodeJS server with integrated services arround solr
+- [proxy](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-proxy): service router to access clustered apps from external world
+- [config](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-config): centralized http configuration bucket
+- [share](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-share)
 
 Main resources:
 
-* solr: containerized solr server
-* redis: redis database
-* mongoDB: mongoDB document oriented database
-
+- solr: containerized solr server
+- mongoDB: mongoDB document oriented database
 
 Its target is to host developements arround those services and resources.
 
 It's mainly organized in 2 namespaces: `staging` and `qa`
 
-Applications built from  #develop branches are pushed on `staging` whereas those comming from #master are pushed to `qa`
+Applications built from #develop branches are pushed on `staging` whereas those comming from #master are pushed to `qa`
 
 ## Architecture
 
 Each namespace follow this schema, except that `qa` may instanciate many replicas of each service to better fit production environnement.
 
-
 ![archi](./docs/archi.png)
-
 
 # Kube Tips
 
@@ -37,20 +32,15 @@ Each namespace follow this schema, except that `qa` may instanciate many replica
 
 https://kubernetes.io/docs/reference/kubectl/cheatsheet/
 
-
 ## Link GKE with gitlab
-
 
 https://medium.com/john-lewis-software-engineering/deploying-to-google-kubernetes-engine-from-gitlab-ci-feaf51dae0c1
 
-
 ## Load Balancer Setup
-
-
 
 ### Create global static IP
 
-$ gcloud compute addresses create oecd-qa-static-ip --global 
+$ gcloud compute addresses create oecd-qa-static-ip --global
 
 Now use it like:
 
@@ -147,7 +137,6 @@ Events:
   Normal  ADD     20m   loadbalancer-controller  qa/ingress
   Normal  CREATE  19m   loadbalancer-controller  ip: 35.186.222.13
 ```
-
 
 ## Add hub.docker secret
 
