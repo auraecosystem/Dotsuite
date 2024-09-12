@@ -55,7 +55,7 @@ spec:
           mountPath: /var/solr
       containers:
       - name: solr
-        image: solr:8.11.1
+        image: solr:9.6
         args: ["-c"]
         env:
         - name: OOM
