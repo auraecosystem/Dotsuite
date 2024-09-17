@@ -61,7 +61,10 @@ spec:
         - name: OOM
           value: "exit"
         - name: SOLR_JAVA_MEM
-          value: "-Xms4g -Xmx6g"
+          value: "-Xms2g -Xmx4g"
+        resources:
+          limits:
+            memory: 4Gi
         volumeMounts:
         - mountPath: /var/solr
           name: solr-pv-storage
