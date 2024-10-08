@@ -32,4 +32,4 @@ spec:
       containers:
       - name: solr
         image: solr:9.6
-        args: ["-c"]
+        args: ["-DzkRun", "-Dsolr.modules=analysis-extras"]
