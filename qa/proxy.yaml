@@ -1,4 +1,25 @@
 apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: proxy-routes
+  namespace: qa
+data:
+  routes.json: |
+    [
+      {"host": "keycloak.siscc.org", "forceHttps": "true", "target": "http://keycloak-http"},
+      {"host": "sdmxjs-qa.siscc.org", "forceHttps": "true", "target": "http://sdmxjs"},
+      {"host": "visions-qa.siscc.org", "forceHttps": "true", "target": "http://visions"},
+      {"host": "sfs-qa.siscc.org", "forceHttps": "true", "target": "http://sfs" },
+      {"host": "share-qa.siscc.org", "forceHttps": "true", "target": "http://share" },
+      {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer" },
+      {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer", "tenant": "siscc" },
+      {"host": "dlm-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
+      {"host": "dlm2-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager", "tenant": "siscc:m-dlm" },
+      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer" },
+      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" }
+    ]
+---
+apiVersion: v1
 kind: Service
 metadata:
   name: proxy
