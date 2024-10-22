@@ -19,5 +19,6 @@
   {"host": "de-demo-oecd-daf-dti.siscc.org", "target": "http://data-explorer", "tenant": "oecd-daf-dti:de"},
   {"host": "de-demo-statcan.siscc.org", "target": "http://data-explorer", "tenant": "statcan:de"},
   {"host": "de-demo-cbsnl.siscc.org", "target": "http://data-explorer", "tenant": "cbsnl:de"},
-  {"host": "de-demo-wb.siscc.org", "target": "http://data-explorer", "tenant": "dg-wb:de"}
+  {"host": "de-demo-wb.siscc.org", "target": "http://data-explorer", "tenant": "dg-wb:de"},
+  {"host": "de-demo-inei.siscc.org", "target": "http://data-explorer", "tenant": "dg-inei:de"}
 ]
