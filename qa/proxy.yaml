@@ -7,7 +7,6 @@ data:
   routes.json: |
     [
       {"host": "keycloak.siscc.org", "forceHttps": "true", "target": "http://keycloak-http"},
-      {"host": "sdmxjs-qa.siscc.org", "forceHttps": "true", "target": "http://sdmxjs"},
       {"host": "visions-qa.siscc.org", "forceHttps": "true", "target": "http://visions"},
       {"host": "sfs-qa.siscc.org", "forceHttps": "true", "target": "http://sfs" },
       {"host": "share-qa.siscc.org", "forceHttps": "true", "target": "http://share" },
