@@ -33,6 +33,12 @@ spec:
         image: siscc/dotstatsuite-data-lifecycle-manager:master
         imagePullPolicy: Always
         env:
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-staging"
         - name: SERVER_PORT
           value: "80"
         - name: CONFIG_URL
