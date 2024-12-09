@@ -74,6 +74,8 @@ spec:
           value: "http://url-shortener"
         - name: SITE_URL
           value: "https://de-demo.siscc.org"
+        - name: SENTRY_ENV
+          value: "staging"
         ports:
         - name: readiness-port
           containerPort: 80

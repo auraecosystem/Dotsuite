@@ -78,6 +78,8 @@ spec:
           value: "http://url-shortener"
         - name: SITE_URL
           value: "https://de-qa.siscc.org"
+        - name: SENTRY_ENV
+          value: "qa"
         ports:
         - name: readiness-port
           containerPort: 80
