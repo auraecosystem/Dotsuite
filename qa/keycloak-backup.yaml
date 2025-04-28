@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: keycloak-backup
+  namespace: qa
+spec:
+  schedule: "0 3 * * *"  # Daily at 3 AM
+  jobTemplate:
+    spec:
+      template:
+        spec:
+          restartPolicy: OnFailure
+          volumes:
+            - name: backup-volume
+              emptyDir: {}
+            - name: gcp-key
+              secret:
+                secretName: keycloak-backup-key
+
+          containers:
+            - name: pg-dumper
+              image: postgres:16
+              env:
+                - name: PGPASSWORD # use as an env var by pg_dump
+                  valueFrom:
+                    secretKeyRef:
+                      name: keycloak
+                      key: KC_DB_PASSWORD
+                - name: KC_DB_NAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: keycloak
+                      key: KC_DB_NAME
+                - name: KC_DB_USERNAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: keycloak
+                      key: KC_DB_USERNAME
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backup
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  TIMESTAMP=$(date +%Y%m%d%H%M%S)
+                  pg_dump -h postgres -U "$KC_DB_USERNAME" "$KC_DB_NAME" > /backup/backup-$TIMESTAMP.sql
+
+            - name: gcs-uploader
+              image: google/cloud-sdk:slim
+              env:
+              - name: GOOGLE_APPLICATION_CREDENTIALS
+                value: /secrets/gcp/key.json
+              volumeMounts:
+              - name: backup-volume
+                mountPath: /backup
+              - name: gcp-key
+                mountPath: /secrets/gcp
+                readOnly: true
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  echo "Activating service account..."
+                  gcloud auth activate-service-account --key-file=$GOOGLE_APPLICATION_CREDENTIALS
+                  echo "Wait a bit for pg_dump to finish..."
+                  sleep 30
+                  echo "Uploading backup to GCS..."
+                  gsutil cp /backup/*.sql gs://qa-keycloak-backup-siscc/
+                  echo "Removing 15th backup (rolling window of 14 days)"
+                  gsutil rm "$(gsutil ls gs://qa-keycloak-backup-siscc/backup-*.sql | sort -r | awk 'NR==15{print $0}')"
