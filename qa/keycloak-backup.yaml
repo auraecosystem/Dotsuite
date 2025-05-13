@@ -44,7 +44,7 @@ spec:
                 - -c
                 - |
                   TIMESTAMP=$(date +%Y%m%d%H%M%S)
-                  pg_dump -h postgres -U "$KC_DB_USERNAME" "$KC_DB_NAME" > /backup/backup-$TIMESTAMP.sql
+                  pg_dump -h postgres-0.postgres.qa.svc.cluster.local -U "$KC_DB_USERNAME" "$KC_DB_NAME" > /backup/backup-$TIMESTAMP.sql
 
             - name: gcs-uploader
               image: google/cloud-sdk:slim
