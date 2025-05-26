@@ -27,10 +27,11 @@ spec:
                       name: keycloak
                       key: KC_DB_PASSWORD
                 - name: KC_DB_NAME
-                  valueFrom:
-                    secretKeyRef:
-                      name: keycloak
-                      key: KC_DB_NAME
+                  value: keycloak1
+                  #valueFrom:
+                  #  secretKeyRef:
+                  #    name: keycloak
+                  #    key: KC_DB_NAME
                 - name: KC_DB_USERNAME
                   valueFrom:
                     secretKeyRef:
@@ -68,5 +69,5 @@ spec:
                   sleep 30
                   echo "Uploading backup to GCS..."
                   gsutil cp /backup/*.sql gs://qa-keycloak-backup-siscc/
-                  echo "Removing 15th backup (rolling window of 14 days)"
-                  gsutil rm "$(gsutil ls gs://qa-keycloak-backup-siscc/backup-*.sql | sort -r | awk 'NR==15{print $0}')"
+                  echo "Removing 91st backup (rolling window of 90 days)"
+                  gsutil rm "$(gsutil ls gs://qa-keycloak-backup-siscc/backup-*.sql | sort -r | awk 'NR==91{print $0}')"
