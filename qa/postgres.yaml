@@ -88,5 +88,5 @@ spec:
               name: keycloak
               key: KC_DB_PASSWORD
         volumeMounts:
-        - mountPath: /data
+        - mountPath: /var/lib/postgresql/data
           name: keycloak-pv-storage
