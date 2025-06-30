@@ -19,16 +19,6 @@ spec:
             name: keycloak
             port: 
               number: 80
-  - host: sdmxjs-qa.siscc.org
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service: 
-            name: keycloak-http
-            port: 
-              number: 80
   defaultBackend:
     service:
       name: proxy
