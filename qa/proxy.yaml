@@ -14,7 +14,9 @@ data:
       {"host": "dlm-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
       {"host": "dlm2-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager", "tenant": "siscc:m-dlm" },
       {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer" },
-      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" }
+      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
+      {"host": "de-qa.siscc.org", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
+      {"host": "de-qa.siscc.org", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" }
     ]
 ---
 apiVersion: v1
