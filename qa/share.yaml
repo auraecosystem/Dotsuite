@@ -44,10 +44,6 @@ spec:
               value: "app-qa"
             - name: LOGGING_LEVEL
               value: "info"
-            - name: CONFIG_URL
-              value: "http://config"
-            - name: SITE_URL
-              value: "https://de-qa.siscc.org/share"
             - name: HOST
               value: "0.0.0.0"
             - name: PORT
