@@ -42,10 +42,6 @@ spec:
               value: "oecd-228113"
             - name: LOGGING_LOGNAME
               value: "app-staging"
-            - name: CONFIG_URL
-              value: "http://config"
-            - name: SITE_URL
-              value: "https://de-demo.siscc.org/share"
             - name: HOST
               value: "0.0.0.0"
             - name: PORT
