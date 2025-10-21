@@ -34,7 +34,7 @@ spec:
         image: ebasley/dbmx-auth
         env:
         - name: FAKE
-          value: "4"
+          value: "1"
         - name: CONFIG_URL
           value: "http://config"
         - name: MONGODB_URL
@@ -50,7 +50,10 @@ spec:
         - name: LOGGING_LOGNAME
           value: "app-qa-sc"
         - name: MG_API_KEY
-          value: "key-c23d04ca12d9807a42c839abfa424efb"
+          valueFrom:
+            secretKeyRef:
+              name: mg-api-key
+              key: mg-api-key
         - name: MG_DOMAIN
           value: "mg.redpelicans.com"
         - name: SECRET_KEY
