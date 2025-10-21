@@ -1,0 +1,81 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: confy
+  namespace: qa-sc
+  labels:
+    app: confy
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: confy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: confy
+  namespace: qa-sc
+spec:
+  selector:
+    matchLabels:
+      app: confy
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: confy
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: pool-3
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: confy
+        image: ebasley/dbmx-confy:latest
+        env:
+        - name: MEMBER_DATA_BUCKETS
+          value: "qa-sc-data-*"
+        - name: I18N_BUCKET
+          value: "qa-sc-i18n-siscc"
+        - name: ASSETS_BUCKET
+          value: "qa-sc-assets-siscc"
+        - name: CONFIG_URL
+          value: "http://config"
+        - name : CONFIGS_BUCKET
+          value: "qa-sc-configs-siscc"
+        - name: BUCKET_PROVIDER
+          value: "gke"
+        - name: GOOGLE_CLOUD_PROJECT
+          value: "oecd-228113"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        - name: MONGODB_DATABASE
+          value: "admin"
+        - name: AMQP_URL
+          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+        - name: AMQP_DBMX_EXCHANGE
+          value: "dbmx"
+        - name: SERVER_PORT
+          value: "80"
+        - name: API_KEY
+          value: "secret"
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-qa-sc"
+        - name: AUTH_TYPE
+          value: "otp" 
+        - name: CAPTCHA_KEY
+          value: "6Le-u_ArAAAAAPArvucYzkhY0-OFFcRHV9rNJVEp"
+        - name: FAKE
+          value: "2"
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 80

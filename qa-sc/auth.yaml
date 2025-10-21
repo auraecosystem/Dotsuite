@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: auth
+  namespace: qa-sc
+  labels:
+    app: auth
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: auth
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auth
+  namespace: qa-sc
+spec:
+  selector:
+    matchLabels:
+      app: auth
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: auth
+    spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: auth
+        image: ebasley/dbmx-auth
+        env:
+        - name: FAKE
+          value: "4"
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        - name: MONGODB_DATABASE
+          value: "admin"
+        - name: SERVER_PORT
+          value: "80"
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-qa-sc"
+        - name: MG_API_KEY
+          value: "key-c23d04ca12d9807a42c839abfa424efb"
+        - name: MG_DOMAIN
+          value: "mg.redpelicans.com"
+        - name: SECRET_KEY
+          value: "dgHqPRcgLh58"
+        - name: SESSION_DURATION
+          value: "3"
+        - name: AMQP_URL
+          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+        - name: AMQP_DBMX_EXCHANGE
+          value: "dbmx"
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 80

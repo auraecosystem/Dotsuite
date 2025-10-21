@@ -3,7 +3,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: rabbitmq
-  namespace: qa
+  namespace: qa-sc
   labels:
     app: rabbitmq
 spec:
@@ -17,7 +17,7 @@ apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: rabbitmq-prod-pv
-  namespace: qa
+  namespace: qa-sc
 spec:
   storageClassName: "faster"
   capacity:
@@ -27,7 +27,7 @@ spec:
   persistentVolumeReclaimPolicy: Retain
   claimRef:
     name: rabbitmq-prod-pvc
-    namespace: qa
+    namespace: qa-sc
   csi:
     driver: pd.csi.storage.gke.io
     volumeHandle: projects/oecd-228113/zones/europe-west1-b/disks/rabbit-qa
@@ -36,7 +36,7 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  namespace: qa
+  namespace: qa-sc
   name: rabbitmq-prod-pvc
 spec:
   storageClassName: "faster"
@@ -50,7 +50,7 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: rabbitmq
-  namespace: qa
+  namespace: qa-sc
 spec:
   serviceName: rabbitmq
   selector:
@@ -75,7 +75,7 @@ spec:
         - name: RABBITMQ_DEFAULT_PASS
           value: 1WqqrgbDPh
         - name: FAKE
-          value: "1"
+          value: "2"
         ports:
         - containerPort: 5672
         volumeMounts:

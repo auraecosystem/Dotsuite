@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: mongo
-  namespace: qa
+  namespace: qa-sc
   labels:
     app: mongo
 spec:
@@ -12,13 +12,34 @@ spec:
     app: mongo
   clusterIP: None
 ---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: mongo-pv
+  namespace: qa-sc
+spec:
+  storageClassName: "faster"
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    name: mongo-pvc
+    namespace: qa-sc
+  csi:
+    driver: pd.csi.storage.gke.io
+    volumeHandle: projects/oecd-228113/zones/europe-west1-b/disks/mongo-qa-sc
+    fsType: ext4
+---
 kind: PersistentVolumeClaim
 apiVersion: v1
 metadata:
-  name: mongo-pv-claim2
-  namespace: qa
+  name: mongo-pvc
+  namespace: qa-sc
 spec:
-  storageClassName: standard
+  volumeName: mongo-pv
+  storageClassName: faster
   accessModes:
     - ReadWriteOnce
   resources:
@@ -26,11 +47,12 @@ spec:
       storage: 10Gi
 ---
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
   name: mongo
-  namespace: qa
+  namespace: qa-sc
 spec:
+  serviceName: mongo
   selector:
     matchLabels:
       app: mongo
@@ -44,13 +66,12 @@ spec:
       volumes:
       - name: mongo-pv-storage
         persistentVolumeClaim:
-           claimName: mongo-pv-claim2
+           claimName: mongo-pvc
       containers:
       - name: mongo
-        image: mongo:7.0.1
+        image: mongo:8
         ports:
         - containerPort: 27017
         volumeMounts:
         - mountPath: /data/db
           name: mongo-pv-storage
-

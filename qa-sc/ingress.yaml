@@ -1,0 +1,15 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: qa-sc
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: "siscc-qa-sc-static-ip"
+spec:
+  tls:
+  - secretName: rp20250117
+  defaultBackend:
+    service:
+      name: proxy
+      port: 
+        number: 80
