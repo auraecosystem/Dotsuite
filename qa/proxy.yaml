@@ -12,7 +12,6 @@ data:
       {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer" },
       {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer", "tenant": "siscc" },
       {"host": "dlm-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
-      {"host": "dlm2-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager", "tenant": "siscc:m-dlm" },
       {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer" },
       {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
       {"host": "de-qa.siscc.org", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
@@ -51,7 +50,7 @@ spec:
     spec:
       containers:
       - name: proxy
-        image: siscc/dotstatsuite-kube-proxy:latest
+        image: siscc/dotstatsuite-kube-proxy:develop
         imagePullPolicy: Always
         volumeMounts:
         - name: proxy-routes
