@@ -15,7 +15,10 @@ data:
       {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer" },
       {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
       {"host": "de-qa.siscc.org", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
-      {"host": "de-qa.siscc.org", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" }
+      {"host": "de-qa.siscc.org", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" },
+      {"host": "confy-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://confy" },
+      {"host": "xplor-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://xplor" },
+      {"host": "sc-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" }
     ]
 ---
 apiVersion: v1
@@ -56,6 +59,8 @@ spec:
         - name: proxy-routes
           mountPath: /opt/data
         env:
+        - name: FAKE
+          value: "3"
         - name: LOGGING_DRIVER
           value: "gke"
         - name: LOGGING_PROJECT_ID

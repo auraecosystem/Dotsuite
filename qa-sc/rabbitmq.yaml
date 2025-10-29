@@ -1,0 +1,83 @@
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: rabbitmq
+  namespace: qa-sc
+  labels:
+    app: rabbitmq
+spec:
+  ports:
+  - port: 5672
+  selector:
+    app: rabbitmq
+  clusterIP: None
+---
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: rabbitmq-prod-pv
+  namespace: qa-sc
+spec:
+  storageClassName: "faster"
+  capacity:
+    storage: 10Gi
+  accessModes:
+    - ReadWriteOnce
+  persistentVolumeReclaimPolicy: Retain
+  claimRef:
+    name: rabbitmq-prod-pvc
+    namespace: qa-sc
+  csi:
+    driver: pd.csi.storage.gke.io
+    volumeHandle: projects/oecd-228113/zones/europe-west1-b/disks/rabbit-qa
+    fsType: ext4
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  namespace: qa-sc
+  name: rabbitmq-prod-pvc
+spec:
+  storageClassName: "faster"
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rabbitmq
+  namespace: qa-sc
+spec:
+  serviceName: rabbitmq
+  selector:
+    matchLabels:
+      app: rabbitmq
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: rabbitmq
+    spec:
+      volumes:
+      - name: rabbitmq-pv-storage
+        persistentVolumeClaim:
+           claimName: rabbitmq-prod-pvc
+      containers:
+      - name: rabbitmq
+        image: rabbitmq:4.0.9
+        env:
+        - name: RABBITMQ_DEFAULT_USER
+          value: user
+        - name: RABBITMQ_DEFAULT_PASS
+          value: 1WqqrgbDPh
+        - name: FAKE
+          value: "2"
+        ports:
+        - containerPort: 5672
+        volumeMounts:
+        - mountPath: /var/lib/rabbitmq/mnesia/rabbit@rabbitmq-0
+          name: rabbitmq-pv-storage

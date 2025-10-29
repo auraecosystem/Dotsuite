@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: xplor
+  namespace: qa-sc
+  labels:
+    app: xplor
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: xplor
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: xplor
+  namespace: qa-sc
+spec:
+  selector:
+    matchLabels:
+      app: xplor
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: xplor
+    spec:
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: xplor
+        image: "ebasley/dbmx-xplor:latest"
+        env:
+        - name: BUCKET_PROVIDER                                                                                                                                                                                                                                                                                                                               
+          value: "gke"                                                                                                                                                                                                                                                                                                                                        
+        - name: GOOGLE_CLOUD_PROJECT                                                                                                                                                                                                                                                                                                                          
+          value: "oecd-228113"
+        - name: MEMBER_DATA_BUCKETS
+          value: "qa-sc-data-*"
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: AMQP_URL
+          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+        - name: AMQP_DBMX_EXCHANGE
+          value: "dbmx"
+        - name: SERVER_PORT
+          value: "80"
+        - name: API_KEY
+          value: "secret"
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-qa-sc-"
+        - name: AUTH_TYPE
+          value: "otp"
+        - name: CAPTCHA_KEY
+          value: "6Le-u_ArAAAAAPArvucYzkhY0-OFFcRHV9rNJVEp"
+        - name: FAKE
+          value: "3"
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 80
+
