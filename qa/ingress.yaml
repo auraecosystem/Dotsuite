@@ -7,7 +7,7 @@ metadata:
     kubernetes.io/ingress.global-static-ip-name: "oecd-qa-static-ip"
 spec:
   tls:
-  - secretName: siscc-cert
+  - secretName: siscc-cert-nov2025
   rules:
   - host: keycloak.siscc.org
     http:

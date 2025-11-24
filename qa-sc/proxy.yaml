@@ -8,7 +8,9 @@ data:
     [
       {"host": "confy-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://confy" },
       {"host": "xplor-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://xplor" },
-      {"host": "sc-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" }
+      {"host": "sc-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" },
+      {"host": "sc-qa.siscc.org",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" }git add .
+      
     ]
 ---
 apiVersion: v1

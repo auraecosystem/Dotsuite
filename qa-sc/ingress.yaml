@@ -8,6 +8,7 @@ metadata:
 spec:
   tls:
   - secretName: rp20250117
+  - secretName: siscc-cert-nov2025
   defaultBackend:
     service:
       name: proxy
