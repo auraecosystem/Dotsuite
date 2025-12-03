@@ -34,7 +34,7 @@ spec:
         imagePullPolicy: Always
         envFrom:
         - secretRef:
-            name: smtp-secret
+            name: smtp-secret-1
         - secretRef:
             name: captcha-secret
         env:

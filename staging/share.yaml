@@ -34,7 +34,7 @@ spec:
           imagePullPolicy: Always
           envFrom:
             - secretRef:
-                name: smtp-secret
+                name: smtp-secret-1
           env:
             - name: LOGGING_DRIVER
               value: "gke"
@@ -55,7 +55,8 @@ spec:
             - name: SMTP_auth_pass
               value: $(SMTP_PASSWORD)
             - name: MAIL_FROM
-              value: '"Share" <share_demo@siscc.org>'
+              #value: '"Share" <share_demo@siscc.org>'
+              value: '"Share" build@siscc.org'
             - name: MONGODB_URL
               value: "mongodb://mongo:27017"
             - name: MONGODB_DATABASE

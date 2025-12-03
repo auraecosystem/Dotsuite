@@ -59,7 +59,8 @@ spec:
             - name: SMTP_auth_pass
               value: $(SMTP_PASSWORD)
             - name: MAIL_FROM
-              value: '"Share" <share_qa@siscc.org>'
+              #value: '"Share" <share_qa@siscc.org>'
+              value: '"Share" build@siscc.org'
             - name: MONGODB_URL
               value: "mongodb://mongo:27017"
             - name: MONGODB_DATABASE
