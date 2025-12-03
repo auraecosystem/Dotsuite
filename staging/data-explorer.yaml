@@ -78,6 +78,13 @@ spec:
           value: "staging"
         - name: SENTRY_DSN
           value: "https://cc495d63d80c724aba14ffb77e58d8d1@o4508184475860992.ingest.de.sentry.io/4508364703268944"
+        - name: SFS_URL
+          value: "http://sfs"
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-key-secret
+              key: api-key
         ports:
         - name: readiness-port
           containerPort: 80
