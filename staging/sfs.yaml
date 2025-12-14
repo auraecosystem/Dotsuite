@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: sfs
-        image: siscc/dotstatsuite-sdmx-faceted-search:master
+        image: siscc/dotstatsuite-sdmx-faceted-search:fixMemory
         imagePullPolicy: Always
         env:
         - name: LOGGING_DRIVER

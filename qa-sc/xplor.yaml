@@ -60,7 +60,7 @@ spec:
         - name: CAPTCHA_KEY
           value: "6Le-u_ArAAAAAPArvucYzkhY0-OFFcRHV9rNJVEp"
         - name: FAKE
-          value: "3"
+          value: "1"
         ports:
         - containerPort: 80
         readinessProbe:

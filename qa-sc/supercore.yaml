@@ -82,7 +82,7 @@ spec:
         - name: ALLOW_E2E_TESTS
           value: "true"
         - name: FAKE
-          value: "2"
+          value: "6"
         ports:
         - containerPort: 80
         readinessProbe:
