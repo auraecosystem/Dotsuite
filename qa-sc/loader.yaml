@@ -42,7 +42,7 @@ spec:
         - name: service-account-credentials-volume
           mountPath: /etc/gcp 
           readOnly: true
-        image: ebasley/dbmx-loader:latest
+        image: ebasley/dbmx-loader:48300156
         env:
         - name: CONFIG_URL
           value: "http://config"
