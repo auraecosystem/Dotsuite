@@ -42,7 +42,7 @@ spec:
         - name: service-account-credentials-volume
           mountPath: /etc/gcp 
           readOnly: true
-        image: ebasley/dbmx-loader:48300156
+        image: ebasley/dbmx-loader:4e211943
         env:
         - name: CONFIG_URL
           value: "http://config"
@@ -66,8 +66,15 @@ spec:
           value: "qa-sc-data-siscc"
         - name: GOOGLE_APPLICATION_CREDENTIALS
           value: "/etc/gcp/cred.json"
+        - name: SFS_URL
+          value: "https://sfs-qa.siscc.org"
+        - name: SFS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-key-secret
+              key: api-key
         - name: FAKE
-          value: "5"
+          value: "1"
         ports:
         - containerPort: 80
         readinessProbe:

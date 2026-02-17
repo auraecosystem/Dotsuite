@@ -7,8 +7,8 @@ metadata:
     kubernetes.io/ingress.global-static-ip-name: "siscc-qa-sc-static-ip"
 spec:
   tls:
+  - secretName: rp-cert20260217
   - secretName: rp-cert20260107
-  - secretName: rp20250117
   - secretName: siscc-cert-nov2025
   defaultBackend:
     service:

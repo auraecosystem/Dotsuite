@@ -33,7 +33,7 @@ spec:
       - name: regcred
       containers:
       - name: confy
-        image: ebasley/dbmx-confy:b087814d
+        image: ebasley/dbmx-confy:7402731b
         env:
         - name: MEMBER_DATA_BUCKETS
           value: "qa-sc-data-*"

@@ -43,7 +43,7 @@ spec:
       - name: regcred
       containers:
       - name: supercore
-        image: ebasley/dbmx-sxs:67ea0a25
+        image: ebasley/dbmx-sxs:8c2f0c29
         env:
         - name: MODES
           value: "sdmx,loader,rpc"

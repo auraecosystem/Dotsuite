@@ -31,7 +31,7 @@ spec:
       - name: regcred
       containers:
       - name: auth
-        image: ebasley/dbmx-auth:5a0f1ecb
+        image: ebasley/dbmx-auth:1a99b1dd
         env:
         - name: FAKE
           value: "1"
