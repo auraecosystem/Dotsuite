@@ -33,7 +33,7 @@ spec:
       - name: regcred
       containers:
       - name: confy
-        image: ebasley/dbmx-confy:latest
+        image: ebasley/dbmx-confy:7402731b
         env:
         - name: MEMBER_DATA_BUCKETS
           value: "qa-sc-data-*"
@@ -62,7 +62,7 @@ spec:
         - name: API_KEY
           value: "secret"
         - name: LOGGING_DRIVER
-          value: "gke"
+          value: "Xgke"
         - name: LOGGING_PROJECT_ID
           value: "oecd-228113"
         - name: LOGGING_LOGNAME
@@ -72,7 +72,7 @@ spec:
         - name: CAPTCHA_KEY
           value: "6Le-u_ArAAAAAPArvucYzkhY0-OFFcRHV9rNJVEp"
         - name: FAKE
-          value: "2"
+          value: "4"
         ports:
         - containerPort: 80
         readinessProbe:

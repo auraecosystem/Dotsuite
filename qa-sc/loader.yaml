@@ -1,0 +1,84 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: loader
+  namespace: qa-sc
+  labels:
+    app: loader
+spec:
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: loader
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loader
+  namespace: qa-sc
+spec:
+  selector:
+    matchLabels:
+      app: loader
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: loader
+    spec:
+      volumes:
+      - name: service-account-credentials-volume
+        secret: 
+          secretName: siscc-key
+          items:
+          - key: keyFileName
+            path: cred.json
+      imagePullSecrets:
+      - name: regcred
+      containers:
+      - name: loader
+        volumeMounts:
+        - name: service-account-credentials-volume
+          mountPath: /etc/gcp 
+          readOnly: true
+        image: ebasley/dbmx-loader:4e211943
+        env:
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: AMQP_URL
+          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+        - name: AMQP_DBMX_EXCHANGE
+          value: "dbmx"
+        - name: SERVER_PORT
+          value: "80"
+        - name: API_KEY
+          value: "secret"
+        - name: LOGGING_DRIVER
+          value: "gke"
+        - name: LOGGING_PROJECT_ID
+          value: "oecd-228113"
+        - name: LOGGING_LOGNAME
+          value: "app-boost"
+        - name: BUCKET_PROVIDER
+          value: "gke"
+        - name: DATA_BUCKET
+          value: "qa-sc-data-siscc"
+        - name: GOOGLE_APPLICATION_CREDENTIALS
+          value: "/etc/gcp/cred.json"
+        - name: SFS_URL
+          value: "https://sfs-qa.siscc.org"
+        - name: SFS_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-key-secret
+              key: api-key
+        - name: FAKE
+          value: "2"
+        ports:
+        - containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /healthcheck
+            port: 80
+

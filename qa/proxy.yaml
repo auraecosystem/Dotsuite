@@ -59,8 +59,6 @@ spec:
         - name: proxy-routes
           mountPath: /opt/data
         env:
-        - name: FAKE
-          value: "3"
         - name: LOGGING_DRIVER
           value: "gke"
         - name: LOGGING_PROJECT_ID
