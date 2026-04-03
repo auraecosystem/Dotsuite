@@ -73,7 +73,7 @@ spec:
         - name: CAPTCHA_SECRET_KEY
           value: $(CAPTCHA_SECRET_KEY)
         - name: CAPTCHA_SITE_KEY
-          value: 6Lc1MiojAAAAAJEuXZ1CB3aLaVhreFQQ4Xt2wnMp
+          value: 6Ld3l48sAAAAAGVBZBZbRH1XgwKWIux4dVcHZY9M
         - name: SUS_URL
           value: "http://url-shortener"
         - name: SITE_URL
