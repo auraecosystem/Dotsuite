@@ -7,8 +7,8 @@ metadata:
     app: supercore
 spec:
   ports:
-  - port: 80
-    targetPort: 80
+    - port: 80
+      targetPort: 80
   selector:
     app: supercore
 ---
@@ -32,61 +32,63 @@ spec:
       affinity:
         nodeAffinity:
           preferredDuringSchedulingIgnoredDuringExecution:
-          - weight: 100
-            preference:
-              matchExpressions:
-              - key: profile
-                operator: In
-                values:
-                 - perf
+            - weight: 100
+              preference:
+                matchExpressions:
+                  - key: profile
+                    operator: In
+                    values:
+                      - perf
       imagePullSecrets:
-      - name: regcred
+        - name: regcred
       containers:
-      - name: supercore
-        image: ebasley/dbmx-sxs:8c2f0c29
-        env:
-        - name: MODES
-          value: "sdmx,loader,rpc"
-        - name: DATA_BUCKET
-          value: "qa-sc-data-siscc"
-        - name: MEMBER_DATA_BUCKETS
-          value: "qa-sc-data-*"
-        - name: BUCKET_PROVIDER
-          value: "gke"
-        - name: GOOGLE_CLOUD_PROJECT
-          value: "oecd-228113"
-        - name: AMQP_URL
-          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
-        - name: AMQP_DBMX_EXCHANGE
-          value: "dbmx"
-        - name: SERVER_PORT
-          value: "80"
-        - name: CONFIG_URL
-          value: "http://config"
-        - name: CLICKHOUSE_URL
-          value: 'http://clickhouse:8123'
-        - name: GCP_BUCKET_HMAC_KEY
-          value: "GOOG1EMF27U7TXMB6ZKYB6OKAJ4STWHL4G2PMPZRHYP7SJUG3JR4EXUOZKCWG"
-        - name: GCP_BUCKET_HMAC_SECRET
-          value: "X+8XEGAdlaJNYYJnzEcz7NKMDkUdl4XYXgSee82s"
-        - name: MONGODB_URL
-          value: "mongodb://mongo:27017"
-        - name: MONGODB_DATABASE
-          value: "sxs"
-        - name: LOGGING_DRIVER
-          value: "gke"
-        - name: LOGGING_PROJECT_ID
-          value: "oecd-228113"
-        - name: LOGGING_LOGNAME
-          value: "app-qa-sc"
-        - name: ALLOW_E2E_TESTS
-          value: "true"
-        - name: FAKE
-          value: "6"
-        ports:
-        - containerPort: 80
-        readinessProbe:
-          timeoutSeconds: 5
-          httpGet:
-            path: /healthcheck
-            port: 80 
+        - name: supercore
+          image: ebasley/dbmx-sxs:64392530
+          env:
+            - name: AUTH_SERVICE_NAME
+              value: "sc-auth"
+            - name: MODES
+              value: "sdmx,loader,rpc"
+            - name: DATA_BUCKET
+              value: "qa-sc-data-siscc"
+            - name: MEMBER_DATA_BUCKETS
+              value: "qa-sc-data-*"
+            - name: BUCKET_PROVIDER
+              value: "gke"
+            - name: GOOGLE_CLOUD_PROJECT
+              value: "oecd-228113"
+            - name: AMQP_URL
+              value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+            - name: AMQP_DBMX_EXCHANGE
+              value: "dbmx"
+            - name: SERVER_PORT
+              value: "80"
+            - name: CONFIG_URL
+              value: "http://config"
+            - name: CLICKHOUSE_URL
+              value: "http://clickhouse:8123"
+            - name: GCP_BUCKET_HMAC_KEY
+              value: "GOOG1EMF27U7TXMB6ZKYB6OKAJ4STWHL4G2PMPZRHYP7SJUG3JR4EXUOZKCWG"
+            - name: GCP_BUCKET_HMAC_SECRET
+              value: "X+8XEGAdlaJNYYJnzEcz7NKMDkUdl4XYXgSee82s"
+            - name: MONGODB_URL
+              value: "mongodb://mongo:27017"
+            - name: MONGODB_DATABASE
+              value: "sxs"
+            - name: LOGGING_DRIVER
+              value: "gke"
+            - name: LOGGING_PROJECT_ID
+              value: "oecd-228113"
+            - name: LOGGING_LOGNAME
+              value: "app-qa-sc"
+            - name: ALLOW_E2E_TESTS
+              value: "true"
+            - name: FAKE
+              value: "6"
+          ports:
+            - containerPort: 80
+          readinessProbe:
+            timeoutSeconds: 5
+            httpGet:
+              path: /healthcheck
+              port: 80

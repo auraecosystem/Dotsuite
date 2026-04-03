@@ -9,8 +9,8 @@ data:
       {"host": "confy-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://confy" },
       {"host": "xplor-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://xplor" },
       {"host": "sc-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" },
-      {"host": "sc-qa.siscc.org",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" }git add .
-      
+      {"host": "sc-qa.siscc.org",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" },
+      {"host": "transfer-qa-sc-siscc.redpelicans.com",  "forceHttps": true, "target": "http://dev" }
     ]
 ---
 apiVersion: v1
@@ -23,8 +23,8 @@ metadata:
 spec:
   type: NodePort
   ports:
-  - port: 80
-    targetPort: 80
+    - port: 80
+      targetPort: 80
   selector:
     app: proxy
 ---
@@ -44,37 +44,37 @@ spec:
         app: proxy
     spec:
       containers:
-      - name: proxy
-        image: siscc/dotstatsuite-kube-proxy:latest
-        imagePullPolicy: Always
-        volumeMounts:
-        - name: proxy-routes
-          mountPath: /opt/data
-        env:
-        - name: FAKE
-          value: "2"
-        - name: LOGGING_DRIVER
-          value: "gke"
-        - name: LOGGING_PROJECT_ID
-          value: "oecd-228113"
-        - name: LOGGING_LOGNAME
-          value: "app-qa-sc"
-        - name: LOGGING_LEVEL
-          value: "info"
-        - name: CONFIG_URL
-          value: "http://config"
-        - name: PORT
-          value: "80"
-        - name: MONGODB_URL
-          value: "mongodb://mongo:27017"
-        ports:
-        - name: readiness-port
-          containerPort: 80
-        readinessProbe:
-          httpGet:
-            path: /_healthcheck_
-            port: readiness-port
+        - name: proxy
+          image: siscc/dotstatsuite-kube-proxy:latest
+          imagePullPolicy: Always
+          volumeMounts:
+            - name: proxy-routes
+              mountPath: /opt/data
+          env:
+            - name: FAKE
+              value: "1"
+            - name: LOGGING_DRIVER
+              value: "gke"
+            - name: LOGGING_PROJECT_ID
+              value: "oecd-228113"
+            - name: LOGGING_LOGNAME
+              value: "app-qa-sc"
+            - name: LOGGING_LEVEL
+              value: "info"
+            - name: CONFIG_URL
+              value: "http://config"
+            - name: PORT
+              value: "80"
+            - name: MONGODB_URL
+              value: "mongodb://mongo:27017"
+          ports:
+            - name: readiness-port
+              containerPort: 80
+          readinessProbe:
+            httpGet:
+              path: /_healthcheck_
+              port: readiness-port
       volumes:
-       - name: proxy-routes
-         configMap:
-          name: proxy-routes
+        - name: proxy-routes
+          configMap:
+            name: proxy-routes
