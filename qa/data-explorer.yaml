@@ -34,7 +34,7 @@ spec:
         imagePullPolicy: Always
         envFrom:
         - secretRef:
-            name: smtp-secret-1
+            name: smtp-secret-2
         - secretRef:
             name: captcha-secret
         env:
@@ -77,7 +77,7 @@ spec:
         - name: SUS_URL
           value: "http://url-shortener"
         - name: SITE_URL
-          value: "https://de-qa.siscc.org"
+          value: "./"
         - name: SENTRY_ENV
           value: "qa"
         - name: SENTRY_DSN
