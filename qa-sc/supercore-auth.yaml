@@ -34,7 +34,7 @@ spec:
         image: siscc/dotstatsuite-supercore-auth:develop
         env:
         - name: FAKE
-          value: "1"
+          value: "2"
         - name: CONFIG_URL
           value: "http://config"
         - name: SERVER_PORT
