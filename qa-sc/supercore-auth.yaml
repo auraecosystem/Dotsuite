@@ -48,7 +48,7 @@ spec:
             - name: AMQP_DBMX_EXCHANGE
               value: "dbmx"
             - name: DUAL_AUTH
-              value: true
+              value: "true"
             - name: SERVER_PORT
               value: "80"
           ports:
