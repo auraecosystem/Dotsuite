@@ -7,13 +7,8 @@ metadata:
     app: supercore-auth
 spec:
   ports:
-<<<<<<< HEAD
     - port: 80
       targetPort: 80
-=======
-  - port: 80
-    targetPort: 80
->>>>>>> 349fa68c9a63d5d946e3038aea9f215e08a67e09
   selector:
     app: supercore-auth
 ---
