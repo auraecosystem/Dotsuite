@@ -140,7 +140,7 @@ spec:
           name: clickhouse-users
       containers:
       - name: clickhouse
-        image: clickhouse/clickhouse-server:25.12
+        image: clickhouse/clickhouse-server:26.2
         ports:
         - containerPort: 8123
         - containerPort: 9000

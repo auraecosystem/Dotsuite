@@ -43,7 +43,7 @@ spec:
         - name: regcred
       containers:
         - name: supercore
-          image: ebasley/dbmx-sxs:64392530
+          image: ebasley/dbmx-sxs:ed6a62c7
           env:
             - name: AUTH_SERVICE_NAME
               value: "sc-auth"
@@ -84,7 +84,7 @@ spec:
             - name: ALLOW_E2E_TESTS
               value: "true"
             - name: FAKE
-              value: "6"
+              value: "1"
           ports:
             - containerPort: 80
           readinessProbe:
