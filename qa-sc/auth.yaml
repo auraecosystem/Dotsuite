@@ -60,8 +60,18 @@ spec:
           value: "dgHqPRcgLh58"
         - name: SESSION_DURATION
           value: "9"
+        - name: RABBITMQ_USER
+          valueFrom:
+            secretKeyRef:
+              name: amqp
+              key: user
+        - name: RABBITMQ_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: amqp
+              key: password
         - name: AMQP_URL
-          value: "amqp://user:1WqqrgbDPh@rabbitmq:5672"
+          value: "amqp://$(RABBITMQ_USER):$(RABBITMQ_PASSWORD)@rabbitmq:5672"
         - name: AMQP_DBMX_EXCHANGE
           value: "dbmx"
         ports:

@@ -30,7 +30,7 @@ spec:
     spec:
       containers:
       - name: config
-        image: siscc/dotstatsuite-config:latest
+        image: siscc/dotstatsuite-config:develop
         imagePullPolicy: Always
         env:
         - name: LOGGING_DRIVER

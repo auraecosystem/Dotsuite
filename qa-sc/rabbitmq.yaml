@@ -70,9 +70,15 @@ spec:
           image: rabbitmq:4.0.9
           env:
             - name: RABBITMQ_DEFAULT_USER
-              value: user
+              valueFrom:
+                secretKeyRef:
+                  name: amqp
+                  key: user
             - name: RABBITMQ_DEFAULT_PASS
-              value: 1WqqrgbDPh
+              valueFrom:
+                secretKeyRef:
+                  name: amqp
+                  key: password
             - name: FAKE
               value: "1"
           ports:
