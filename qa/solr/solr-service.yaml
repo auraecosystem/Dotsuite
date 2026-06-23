@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-service
+  namespace: qa
+  annotations:
+    cloud.google.com/backend-config: '{"default": "solr-hc-config"}'
+spec:
+  type: NodePort
+  selector:
+    solr-cloud: solr-cloud
+    technology: solr-cloud
+  ports:
+    - name: solr-client
+      port: 80
+      targetPort: solr-client

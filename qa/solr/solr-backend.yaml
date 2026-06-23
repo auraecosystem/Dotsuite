@@ -1,0 +1,9 @@
+apiVersion: cloud.google.com/v1
+kind: BackendConfig
+metadata:
+  name: solr-hc-config
+  namespace: qa
+spec:
+  healthCheck:
+    type: HTTP
+    requestPath: /solr/admin/info/system
