@@ -1,0 +1,2 @@
+# Keep shell scripts as LF so POSIX shells don't choke on CRLF (\r) line endings
+*.sh text eol=lf

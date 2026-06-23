@@ -15,12 +15,22 @@ spec:
       - path: /
         pathType: Prefix
         backend:
-          service: 
+          service:
             name: keycloak
-            port: 
+            port:
+              number: 80
+  - host: solr-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: solr-service
+            port:
               number: 80
   defaultBackend:
     service:
       name: proxy
-      port: 
+      port:
         number: 80
