@@ -54,6 +54,16 @@ spec:
           value: "sfs"
         - name: CONFIG_URL
           value: "http://config"
+        - name: SOLR_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: solr-auth
+              key: username
+        - name: SOLR_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: solr-auth
+              key: password
         - name: API_KEY
           valueFrom:
             secretKeyRef:
