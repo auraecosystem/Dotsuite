@@ -10,7 +10,7 @@ data:
       {"host": "xplor-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://xplor" },
       {"host": "sc-qa-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" },
       {"host": "sc-qa.siscc.org",  "forceHttps": true, "target": "http://supercore", "tenant": "siscc" },
-      {"host": "transfer-qa-sc-siscc.redpelicans.com",  "forceHttps": true, "target": "http://dev" },
+      {"host": "transfer-qa-sc-siscc.redpelicans.com",  "forceHttps": true, "target": "http://supercore-transfer" },
       {"host": "dlm-qa-sc-siscc.redpelicans.com",  "forceHttps": true, "target": "http://data-lifecycle-manager" }
     ]
 ---
