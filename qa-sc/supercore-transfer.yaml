@@ -30,6 +30,7 @@ spec:
       containers:
         - name: supercore-transfer
           image: siscc/dotstatsuite-supercore-transfer:develop
+          imagePullPolicy: Always
           env:
             - name: LOGGING_DRIVER
               value: "gke"
@@ -59,6 +60,8 @@ spec:
               value: "dbmx"
             - name: SERVER_PORT
               value: "80"
+            - name: ENABLE_API_DOCS
+              value: "true"
           ports:
             - containerPort: 80
           readinessProbe:
