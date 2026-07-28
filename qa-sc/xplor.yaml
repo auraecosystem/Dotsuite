@@ -31,7 +31,7 @@ spec:
         - name: regcred
       containers:
         - name: xplor
-          image: ebasley/dbmx-xplor:b79b1ad9
+          image: ebasley/dbmx-xplor:60f45c1b
           env:
             - name: BUCKET_PROVIDER
               value: "gke"

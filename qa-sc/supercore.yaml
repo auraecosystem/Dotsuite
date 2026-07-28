@@ -43,7 +43,7 @@ spec:
         - name: regcred
       containers:
         - name: supercore
-          image: ebasley/dbmx-sxs:ed6a62c7
+          image: ebasley/dbmx-sxs:df43cdae
           env:
             - name: AUTH_SERVICE_NAME
               value: "sc-auth"
