@@ -6,7 +6,7 @@ metadata:
 spec:
   replicas: 1
   solrImage:
-    tag: "9.6"
+    tag: "9.10.1"
   solrJavaMem: "-Xms2g -Xmx4g"
   solrOpts: "-Dsolr.max.booleanClauses=4096 -Dsolr.modules=analysis-extras"
   solrSecurity:
