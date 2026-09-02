@@ -2,7 +2,7 @@
 
 ## Architecture
 
-The QA environment runs **SolrCloud 9.6** via the [Apache Solr Operator](https://solr.apache.org/operator/) with an embedded ZooKeeper instance.
+The QA environment runs **SolrCloud 9.10.1** via the [Apache Solr Operator](https://solr.apache.org/operator/) with an embedded ZooKeeper instance.
 
 ```mermaid
 graph TD
@@ -20,7 +20,7 @@ graph TD
         end
 
         subgraph solr_operator [Solr Operator — SolrCloud CRD]
-            solr[solr-cloud-0<br/><i>Solr 9.6 — :8983</i><br/>Basic Auth enabled]
+            solr[solr-cloud-0<br/><i>Solr 9.10.1 — :8983</i><br/>Basic Auth enabled]
             solr2[solr-cloud-1<br/><i>replica</i>]:::dashed
             solr_pvc[(PVC 10Gi<br/><i>standard / RWO</i>)]
             solr2_pvc[(PVC 10Gi)]:::dashed
