@@ -9,7 +9,7 @@ spec:
   tls:
   - secretName: rp-cert20260217
   - secretName: rp-cert20260107
-  - secretName: siscc-cert-nov2025
+  - secretName: siscc-cert-oct2026
   defaultBackend:
     service:
       name: proxy
