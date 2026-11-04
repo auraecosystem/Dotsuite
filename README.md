@@ -18,6 +18,8 @@ Its target is to host developements arround those services and resources.
 
 It's mainly organized in 2 namespaces: `staging` and `qa`
 
+The `azure` folder holds the same two environments adapted for Azure Kubernetes Service (AKS); see [azure/README.md](azure/README.md) for how to create, pause and remove that sandbox cluster.
+
 Applications built from #develop branches are pushed on `staging` whereas those comming from #master are pushed to `qa`
 
 ## Architecture

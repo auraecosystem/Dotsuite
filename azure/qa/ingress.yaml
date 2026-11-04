@@ -1,0 +1,115 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: qa
+  annotations:
+    # Served by this environment's NGINX ingress controller (ingress-controller.yaml, class nginx-qa),
+    # which the AKS application routing add-on runs on the static public IP qa-ingress-ip.
+    # The hosts are nip.io names that embed that IP, so they resolve without any DNS change and stay
+    # valid across a cluster stop/start or re-create; write them once when the IP is created (README,
+    # step 3.2), here and in proxy.yaml alike: the proxy routes by Host, so both lists carry the same names.
+    # On GKE the ingress had no host rules except keycloak and solr, everything else fell through to the
+    # proxy; here every host is listed because the Let's Encrypt certificate is issued for the names of
+    # the tls block, and ingress-nginx only serves a certificate on hosts that also have a rule.
+    # https is served with a Let's Encrypt certificate: cert-manager obtains and renews it through the
+    # issuer named below (issuer.yaml) for every host of the tls block and keeps it in the secret the
+    # block names; the presence of the tls block also makes nginx redirect http to https (the proxy's
+    # forceHttps then never triggers). The siscc.org certificate cannot cover nip.io names; what changes
+    # once the hosts become *.siscc.org names is in the README, section "Moving to the siscc.org names".
+    # keycloak.siscc.org is not here on purpose: Keycloak stays on GKE until the cutover (keycloak/).
+    cert-manager.io/issuer: letsencrypt
+    # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx-qa
+  tls:
+  # One certificate for every host below, issued into this secret by cert-manager (annotation above).
+  - secretName: ingress-tls
+    hosts:
+    - visions-qa.<INGRESS_IP>.nip.io
+    - sfs-qa.<INGRESS_IP>.nip.io
+    - share-qa.<INGRESS_IP>.nip.io
+    - dv-qa.<INGRESS_IP>.nip.io
+    - dlm-qa.<INGRESS_IP>.nip.io
+    - de-qa.<INGRESS_IP>.nip.io
+    - solr-qa.<INGRESS_IP>.nip.io
+  # Anything that matches no host still reaches the proxy, as the GKE default backend did.
+  defaultBackend:
+    service:
+      name: proxy
+      port:
+        number: 80
+  rules:
+  - host: visions-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: sfs-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: share-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dv-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: solr-qa.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: solr-service
+            port:
+              number: 80
