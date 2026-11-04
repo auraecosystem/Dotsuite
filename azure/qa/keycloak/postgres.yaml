@@ -1,0 +1,74 @@
+# Postgres of Keycloak. On GKE the volume was an explicit PersistentVolume bound to a disk named by hand;
+# here the claim is provisioned dynamically on the qa storage class (../storage-class.yaml, Retain). To
+# bind a disk restored from a snapshot instead, see the backend README, section "Snapshots and restore".
+apiVersion: v1
+kind: Service
+metadata:
+  name: postgres
+  namespace: qa
+  labels:
+    app: postgres
+spec:
+  clusterIP: None
+  ports:
+    - port: 5432
+  selector:
+    app: postgres
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  namespace: qa
+  name: keycloak-pvc
+spec:
+  storageClassName: standard-qa
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: postgres
+  namespace: qa
+spec:
+  serviceName: postgres
+  selector:
+    matchLabels:
+      app: postgres
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: postgres
+    spec:
+      volumes:
+      - name: keycloak-pv-storage
+        persistentVolumeClaim:
+          claimName: keycloak-pvc
+      containers:
+      - name: postgres
+        image: postgres:16
+        ports:
+        - containerPort: 5432
+        env:
+        - name: POSTGRES_DB
+          valueFrom:
+            secretKeyRef:
+              name: keycloak
+              key: KC_DB_NAME
+        - name: POSTGRES_USER
+          valueFrom:
+            secretKeyRef:
+              name: keycloak
+              key: KC_DB_USERNAME
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: keycloak
+              key: KC_DB_PASSWORD
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: keycloak-pv-storage

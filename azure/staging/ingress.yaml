@@ -1,0 +1,258 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: staging
+  annotations:
+    # Served by this environment's NGINX ingress controller (ingress-controller.yaml, class nginx-staging),
+    # which the AKS application routing add-on runs on the static public IP staging-ingress-ip.
+    # The hosts are nip.io names that embed that IP, so they resolve without any DNS change and stay
+    # valid across a cluster stop/start or re-create; write them once when the IP is created (README,
+    # step 3.2), here and in proxy.yaml alike: the proxy routes by Host, so both lists carry the same names.
+    # On GKE the ingress had no host rules at all, everything fell through to the proxy; here every host
+    # is listed because the Let's Encrypt certificate is issued for the names of the tls block, and
+    # ingress-nginx only serves a certificate on hosts that also have a rule.
+    # https is served with a Let's Encrypt certificate: cert-manager obtains and renews it through the
+    # issuer named below (issuer.yaml) for every host of the tls block and keeps it in the secret the
+    # block names; the presence of the tls block also makes nginx redirect http to https. The siscc.org
+    # certificate cannot cover nip.io names; what changes once the hosts become *.siscc.org names is in
+    # the README, section "Moving to the siscc.org names".
+    cert-manager.io/issuer: letsencrypt
+    # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx-staging
+  tls:
+  # One certificate for every host below, issued into this secret by cert-manager (annotation above).
+  - secretName: ingress-tls
+    hosts:
+    - sfs-demo.<INGRESS_IP>.nip.io
+    - share-demo.<INGRESS_IP>.nip.io
+    - dv-demo.<INGRESS_IP>.nip.io
+    - dlm-demo.<INGRESS_IP>.nip.io
+    - dlm-demo-oecd.<INGRESS_IP>.nip.io
+    - dlm-demo-oecd-eco.<INGRESS_IP>.nip.io
+    - de-demo.<INGRESS_IP>.nip.io
+    - de-demo-oecd.<INGRESS_IP>.nip.io
+    - de-demo-oecd-eco.<INGRESS_IP>.nip.io
+    - de-demo-abs.<INGRESS_IP>.nip.io
+    - de-demo-astat.<INGRESS_IP>.nip.io
+    - de-demo-ins.<INGRESS_IP>.nip.io
+    - de-demo-statec.<INGRESS_IP>.nip.io
+    - de-demo-statsnz.<INGRESS_IP>.nip.io
+    - de-demo-bfs.<INGRESS_IP>.nip.io
+    - de-demo-oecd-daf-dti.<INGRESS_IP>.nip.io
+    - de-demo-statcan.<INGRESS_IP>.nip.io
+    - de-demo-cbsnl.<INGRESS_IP>.nip.io
+    - de-demo-wb.<INGRESS_IP>.nip.io
+    - de-demo-inei.<INGRESS_IP>.nip.io
+  # Anything that matches no host still reaches the proxy, as the GKE default backend did.
+  defaultBackend:
+    service:
+      name: proxy
+      port:
+        number: 80
+  # Every host goes to the proxy, which picks the service and tenant from proxy.yaml.
+  rules:
+  - host: sfs-demo.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: share-demo.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dv-demo.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo-oecd.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo-oecd-eco.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd-eco.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-abs.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-astat.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-ins.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statec.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statsnz.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-bfs.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd-daf-dti.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statcan.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-cbsnl.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-wb.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-inei.<INGRESS_IP>.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80

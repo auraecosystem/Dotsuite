@@ -1,0 +1,72 @@
+# Standalone Solr of the staging environment, the same shape as on GKE (no operator, no ZooKeeper, no
+# authentication). The only change is the storage class: standard-staging in place of the GKE `fast` class.
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr
+  namespace: staging
+  labels:
+    app: solr
+spec:
+  clusterIP: None
+  selector:
+    app: solr
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8983
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: solr-pv-claim
+  namespace: staging
+spec:
+  storageClassName: standard-staging
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: solr
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: solr
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: solr
+    spec:
+      volumes:
+      - name: solr-pv-storage
+        persistentVolumeClaim:
+           claimName: solr-pv-claim
+      initContainers:
+      - name: init-solr
+        image: alpine
+        command: ["chown", "-R", "8983:8983", "/var/solr"]
+        volumeMounts:
+        - name: solr-pv-storage
+          mountPath: /var/solr
+      containers:
+      - name: solr
+        image: solr:9.10.1
+        args: ["-c", "-Dsolr.max.booleanClauses=4096", "-Dsolr.modules=analysis-extras"]
+        env:
+        - name: OOM
+          value: "exit"
+        - name: SOLR_JAVA_MEM
+          value: "-Xms2g -Xmx4g"
+        resources:
+          limits:
+            memory: 4Gi
+        volumeMounts:
+        - mountPath: /var/solr
+          name: solr-pv-storage

@@ -1,0 +1,89 @@
+# The hosts are the nip.io names of ingress.yaml (README, step 3.2); the proxy matches the Host header
+# against them, so the two files must carry the same names. The keycloak.siscc.org route of the GKE file
+# pointed at a keycloak-http service that does not exist in staging and is not ported: Keycloak stays on
+# GKE until the cutover, then lives in qa (../qa/keycloak/).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: proxy-routes
+  namespace: staging
+data:
+  routes.json: |
+    [
+      {"host": "sfs-demo.<INGRESS_IP>.nip.io", "target": "http://sfs" },
+      {"host": "share-demo.<INGRESS_IP>.nip.io", "target": "http://share" },
+      {"host": "dv-demo.<INGRESS_IP>.nip.io", "target": "http://data-viewer", "tenant": "siscc" },
+      {"host": "dlm-demo.<INGRESS_IP>.nip.io", "target": "http://data-lifecycle-manager" },
+      {"host": "dlm-demo-oecd.<INGRESS_IP>.nip.io", "target": "http://data-lifecycle-manager", "tenant": "oecd:dlm" },
+      {"host": "dlm-demo-oecd-eco.<INGRESS_IP>.nip.io", "target": "http://data-lifecycle-manager", "tenant": "oecd-eco:dlm" },
+      {"host": "de-demo-oecd.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "oecd:de"},
+      {"host": "de-demo-oecd-eco.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "oecd-eco:de"},
+      {"host": "de-demo.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "siscc:de"},
+      {"host": "de-demo-abs.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "abs:de"},
+      {"host": "de-demo-astat.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "astat:de"},
+      {"host": "de-demo-ins.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "ins:de"},
+      {"host": "de-demo-statec.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "statec:de"},
+      {"host": "de-demo-statsnz.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "statsnz:de"},
+      {"host": "de-demo-bfs.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "bfs:de"},
+      {"host": "de-demo-oecd-daf-dti.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "oecd-daf-dti:de"},
+      {"host": "de-demo-statcan.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "statcan:de"},
+      {"host": "de-demo-cbsnl.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "cbsnl:de"},
+      {"host": "de-demo-wb.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "dg-wb:de"},
+      {"host": "de-demo-inei.<INGRESS_IP>.nip.io", "target": "http://data-explorer", "tenant": "dg-inei:de"}
+    ]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy
+  namespace: staging
+  labels:
+    app: proxy
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: proxy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: proxy
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      containers:
+      - name: proxy
+        image: siscc/dotstatsuite-kube-proxy:master
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: proxy-routes
+          mountPath: /opt/data
+        env:
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: PORT
+          value: "80"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        ports:
+        - name: readiness-port
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /_healthcheck_
+            port: readiness-port
+      volumes:
+       - name: proxy-routes
+         configMap:
+          name: proxy-routes

@@ -1,0 +1,91 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: data-explorer
+  namespace: staging
+  labels:
+    app: data-explorer
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: data-explorer
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: data-explorer
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: data-explorer
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: data-explorer
+    spec:
+      containers:
+      - name: data-explorer
+        image: siscc/dotstatsuite-data-explorer:master
+        imagePullPolicy: Always
+        envFrom:
+        - secretRef:
+            name: smtp-secret-2
+        - secretRef:
+            name: captcha-secret
+        env:
+        - name: SERVER_PORT
+          value: "80"
+        - name: CONFIG_URL
+          value: "http://config"
+        # Keycloak stays on GKE until the cutover, so this is the public GKE name, not a nip.io host.
+        - name: AUTH_SERVER_URL
+          value: "https://keycloak.siscc.org"
+        - name: AUTH_PROVIDER
+          value: "keycloak"
+        - name: ROBOTS_POLICY
+          value: "none"
+        - name: SMTP_port
+          value: $(SMTP_PORT)
+        - name: SMTP_host
+          value: $(SMTP_HOST)
+        - name: SMTP_auth_user
+          value: $(SMTP_USER)
+        - name: SMTP_auth_pass
+          value: $(SMTP_PASSWORD)
+        - name: MAIL_FROM
+          value: '"Data Explorer" <build@siscc.org>'
+        - name: MAIL_TO
+          value: 'build@siscc.org'
+        - name: CAPTCHA_SECRET_KEY
+          value: $(CAPTCHA_SECRET_KEY)
+        # Registered for the siscc.org domain: the captcha fails on nip.io hosts until the cutover.
+        - name: CAPTCHA_SITE_KEY
+          value: 6Lc6B1gjAAAAAAhiwi2-THZvFA-7HA-qZMhf7Lfr
+        - name: SUS_URL
+          value: "http://url-shortener"
+        # The public address of the siscc tenant, a nip.io host rewritten with ingress.yaml (README, step 3.2).
+        - name: SITE_URL
+          value: "https://de-demo.<INGRESS_IP>.nip.io"
+        - name: SENTRY_ENV
+          value: "staging"
+        - name: SENTRY_DSN
+          value: "https://cc495d63d80c724aba14ffb77e58d8d1@o4508184475860992.ingest.de.sentry.io/4508364703268944"
+        - name: SFS_URL
+          value: "http://sfs"
+        - name: API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-key-secret
+              key: api-key
+        ports:
+        - name: readiness-port
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /api/healthcheck
+            port: readiness-port

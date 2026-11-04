@@ -1,0 +1,17 @@
+# Exposes Solr on port 80 for the ingress host solr-qa.<INGRESS_IP>.nip.io (ingress.yaml). ClusterIP
+# instead of the GKE NodePort, and no BackendConfig: ingress-nginx needs no health check of its own.
+# In-cluster consumers (sfs) use the operator's own service solr-cloud-solrcloud-common.
+apiVersion: v1
+kind: Service
+metadata:
+  name: solr-service
+  namespace: qa
+spec:
+  type: ClusterIP
+  selector:
+    solr-cloud: solr-cloud
+    technology: solr-cloud
+  ports:
+    - name: solr-client
+      port: 80
+      targetPort: solr-client
