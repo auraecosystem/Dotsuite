@@ -32,7 +32,7 @@ spec:
       - name: regcred
       containers:
       - name: data-lifecycle-manager
-        image: siscc/dotstatsuite-data-lifecycle-manager:adaptations
+        image: siscc/dotstatsuite-data-lifecycle-manager:develop
         imagePullPolicy: Always
         env:
         - name: SERVER_PORT
