@@ -70,7 +70,7 @@ spec:
           value: "http://url-shortener"
         # The public address of the siscc tenant, a nip.io host rewritten with ingress.yaml (README, step 3.2).
         - name: SITE_URL
-          value: "https://de-demo.<INGRESS_IP>.nip.io"
+          value: "https://de-demo.4.251.205.203.nip.io"
         - name: SENTRY_ENV
           value: "staging"
         - name: SENTRY_DSN
