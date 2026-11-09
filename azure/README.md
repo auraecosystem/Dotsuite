@@ -264,23 +264,23 @@ the suffix says which is which.
 
 The hosts are nip.io names that embed the environment's static ingress IP, for example
 `de-qa.<INGRESS_IP>.nip.io`: nip.io answers any `<anything>.<ip>.nip.io` lookup with that IP, so the
-sandbox is reachable from anywhere without a DNS change. The committed files carry the `<INGRESS_IP>`
-placeholder; the IP is known from step 1.1 before anything is deployed and never changes afterwards, so
-the hosts are written once. Unlike the backend, the hosts live in two files, because the proxy routes
-by Host: the ingress (rules and `tls:` block) and the proxy routes must carry the same names, and the
-staging data-explorer also publishes its own address in `SITE_URL`:
+sandbox is reachable from anywhere without a DNS change. The committed files carry the IPs of the
+current resource group; a deployment elsewhere rewrites them. The IP is known from step 1.1 before
+anything is deployed and never changes afterwards, so the hosts are written once. Unlike the backend,
+the hosts live in more than one file, because the proxy routes by Host: the ingress (rules and `tls:`
+block) and the proxy routes must carry the same names, and the staging data-explorer also publishes its
+own address in `SITE_URL`. The `sed` below rewrites every manifest of the folder, so none is missed:
 
 ```sh
 INGRESS_IP=$(az network public-ip show --resource-group <RESOURCE_GROUP> --name <ENV>-ingress-ip --query ipAddress -o tsv)
-sed -i -E "s/\.(<INGRESS_IP>|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\.nip\.io/.$INGRESS_IP.nip.io/g" \
-  azure/<ENV>/ingress.yaml azure/<ENV>/proxy.yaml azure/<ENV>/data-explorer.yaml
-grep -c "$INGRESS_IP" azure/<ENV>/ingress.yaml azure/<ENV>/proxy.yaml
+sed -i -E "s/\.(<INGRESS_IP>|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\.nip\.io/.$INGRESS_IP.nip.io/g" azure/<ENV>/*.yaml azure/<ENV>/solr/*.yaml
+grep -rc "$INGRESS_IP" azure/<ENV>/ | grep -v ":0$"
 ```
 
 The IP is public and may be committed; it is the one deployment-specific value that lives in the
 manifests rather than in `setup/`, because a kustomize replacement copies whole values and cannot build
-`<service>.<INGRESS_IP>.nip.io`. `kubectl apply` refuses an ingress whose host still contains the
-placeholder, so this step cannot be skipped.
+`<service>.<INGRESS_IP>.nip.io`. `kubectl apply` refuses an ingress whose host still contains a
+placeholder, so a folder taken to another resource group cannot skip this step.
 
 **https and the Let's Encrypt certificate.** Exactly as on the backend (its README, step 2.2):
 `ingress.yaml` carries the annotation `cert-manager.io/issuer: letsencrypt` and a `tls:` block that lists
