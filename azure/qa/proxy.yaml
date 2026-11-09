@@ -9,16 +9,16 @@ metadata:
 data:
   routes.json: |
     [
-      {"host": "visions-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://visions"},
-      {"host": "sfs-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://sfs" },
-      {"host": "share-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://share" },
-      {"host": "dv-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://data-viewer" },
-      {"host": "dv-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://data-viewer", "tenant": "siscc" },
-      {"host": "dlm-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
-      {"host": "de-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://data-explorer" },
-      {"host": "de-qa.<INGRESS_IP>.nip.io", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
-      {"host": "de-qa.<INGRESS_IP>.nip.io", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
-      {"host": "de-qa.<INGRESS_IP>.nip.io", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" }
+      {"host": "visions-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://visions"},
+      {"host": "sfs-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://sfs" },
+      {"host": "share-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://share" },
+      {"host": "dv-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://data-viewer" },
+      {"host": "dv-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://data-viewer", "tenant": "siscc" },
+      {"host": "dlm-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
+      {"host": "de-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://data-explorer" },
+      {"host": "de-qa.172.189.105.238.nip.io", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
+      {"host": "de-qa.172.189.105.238.nip.io", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
+      {"host": "de-qa.172.189.105.238.nip.io", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" }
     ]
 ---
 apiVersion: v1

@@ -29,13 +29,13 @@ spec:
   # One certificate for every host below, issued into this secret by cert-manager (annotation above).
   - secretName: ingress-tls
     hosts:
-    - visions-qa.<INGRESS_IP>.nip.io
-    - sfs-qa.<INGRESS_IP>.nip.io
-    - share-qa.<INGRESS_IP>.nip.io
-    - dv-qa.<INGRESS_IP>.nip.io
-    - dlm-qa.<INGRESS_IP>.nip.io
-    - de-qa.<INGRESS_IP>.nip.io
-    - solr-qa.<INGRESS_IP>.nip.io
+    - visions-qa.172.189.105.238.nip.io
+    - sfs-qa.172.189.105.238.nip.io
+    - share-qa.172.189.105.238.nip.io
+    - dv-qa.172.189.105.238.nip.io
+    - dlm-qa.172.189.105.238.nip.io
+    - de-qa.172.189.105.238.nip.io
+    - solr-qa.172.189.105.238.nip.io
   # Anything that matches no host still reaches the proxy, as the GKE default backend did.
   defaultBackend:
     service:
@@ -43,7 +43,7 @@ spec:
       port:
         number: 80
   rules:
-  - host: visions-qa.<INGRESS_IP>.nip.io
+  - host: visions-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -53,7 +53,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: sfs-qa.<INGRESS_IP>.nip.io
+  - host: sfs-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -63,7 +63,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: share-qa.<INGRESS_IP>.nip.io
+  - host: share-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -73,7 +73,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dv-qa.<INGRESS_IP>.nip.io
+  - host: dv-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -83,7 +83,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dlm-qa.<INGRESS_IP>.nip.io
+  - host: dlm-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -93,7 +93,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-qa.<INGRESS_IP>.nip.io
+  - host: de-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /
@@ -103,7 +103,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: solr-qa.<INGRESS_IP>.nip.io
+  - host: solr-qa.172.189.105.238.nip.io
     http:
       paths:
       - path: /

@@ -28,26 +28,26 @@ spec:
   # One certificate for every host below, issued into this secret by cert-manager (annotation above).
   - secretName: ingress-tls
     hosts:
-    - sfs-demo.<INGRESS_IP>.nip.io
-    - share-demo.<INGRESS_IP>.nip.io
-    - dv-demo.<INGRESS_IP>.nip.io
-    - dlm-demo.<INGRESS_IP>.nip.io
-    - dlm-demo-oecd.<INGRESS_IP>.nip.io
-    - dlm-demo-oecd-eco.<INGRESS_IP>.nip.io
-    - de-demo.<INGRESS_IP>.nip.io
-    - de-demo-oecd.<INGRESS_IP>.nip.io
-    - de-demo-oecd-eco.<INGRESS_IP>.nip.io
-    - de-demo-abs.<INGRESS_IP>.nip.io
-    - de-demo-astat.<INGRESS_IP>.nip.io
-    - de-demo-ins.<INGRESS_IP>.nip.io
-    - de-demo-statec.<INGRESS_IP>.nip.io
-    - de-demo-statsnz.<INGRESS_IP>.nip.io
-    - de-demo-bfs.<INGRESS_IP>.nip.io
-    - de-demo-oecd-daf-dti.<INGRESS_IP>.nip.io
-    - de-demo-statcan.<INGRESS_IP>.nip.io
-    - de-demo-cbsnl.<INGRESS_IP>.nip.io
-    - de-demo-wb.<INGRESS_IP>.nip.io
-    - de-demo-inei.<INGRESS_IP>.nip.io
+    - sfs-demo.4.251.205.203.nip.io
+    - share-demo.4.251.205.203.nip.io
+    - dv-demo.4.251.205.203.nip.io
+    - dlm-demo.4.251.205.203.nip.io
+    - dlm-demo-oecd.4.251.205.203.nip.io
+    - dlm-demo-oecd-eco.4.251.205.203.nip.io
+    - de-demo.4.251.205.203.nip.io
+    - de-demo-oecd.4.251.205.203.nip.io
+    - de-demo-oecd-eco.4.251.205.203.nip.io
+    - de-demo-abs.4.251.205.203.nip.io
+    - de-demo-astat.4.251.205.203.nip.io
+    - de-demo-ins.4.251.205.203.nip.io
+    - de-demo-statec.4.251.205.203.nip.io
+    - de-demo-statsnz.4.251.205.203.nip.io
+    - de-demo-bfs.4.251.205.203.nip.io
+    - de-demo-oecd-daf-dti.4.251.205.203.nip.io
+    - de-demo-statcan.4.251.205.203.nip.io
+    - de-demo-cbsnl.4.251.205.203.nip.io
+    - de-demo-wb.4.251.205.203.nip.io
+    - de-demo-inei.4.251.205.203.nip.io
   # Anything that matches no host still reaches the proxy, as the GKE default backend did.
   defaultBackend:
     service:
@@ -56,7 +56,7 @@ spec:
         number: 80
   # Every host goes to the proxy, which picks the service and tenant from proxy.yaml.
   rules:
-  - host: sfs-demo.<INGRESS_IP>.nip.io
+  - host: sfs-demo.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -66,7 +66,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: share-demo.<INGRESS_IP>.nip.io
+  - host: share-demo.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -76,7 +76,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dv-demo.<INGRESS_IP>.nip.io
+  - host: dv-demo.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -86,7 +86,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dlm-demo.<INGRESS_IP>.nip.io
+  - host: dlm-demo.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -96,7 +96,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dlm-demo-oecd.<INGRESS_IP>.nip.io
+  - host: dlm-demo-oecd.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -106,7 +106,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: dlm-demo-oecd-eco.<INGRESS_IP>.nip.io
+  - host: dlm-demo-oecd-eco.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -116,7 +116,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo.<INGRESS_IP>.nip.io
+  - host: de-demo.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -126,7 +126,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-oecd.<INGRESS_IP>.nip.io
+  - host: de-demo-oecd.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -136,7 +136,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-oecd-eco.<INGRESS_IP>.nip.io
+  - host: de-demo-oecd-eco.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -146,7 +146,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-abs.<INGRESS_IP>.nip.io
+  - host: de-demo-abs.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -156,7 +156,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-astat.<INGRESS_IP>.nip.io
+  - host: de-demo-astat.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -166,7 +166,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-ins.<INGRESS_IP>.nip.io
+  - host: de-demo-ins.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -176,7 +176,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-statec.<INGRESS_IP>.nip.io
+  - host: de-demo-statec.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -186,7 +186,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-statsnz.<INGRESS_IP>.nip.io
+  - host: de-demo-statsnz.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -196,7 +196,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-bfs.<INGRESS_IP>.nip.io
+  - host: de-demo-bfs.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -206,7 +206,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-oecd-daf-dti.<INGRESS_IP>.nip.io
+  - host: de-demo-oecd-daf-dti.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -216,7 +216,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-statcan.<INGRESS_IP>.nip.io
+  - host: de-demo-statcan.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -226,7 +226,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-cbsnl.<INGRESS_IP>.nip.io
+  - host: de-demo-cbsnl.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -236,7 +236,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-wb.<INGRESS_IP>.nip.io
+  - host: de-demo-wb.4.251.205.203.nip.io
     http:
       paths:
       - path: /
@@ -246,7 +246,7 @@ spec:
             name: proxy
             port:
               number: 80
-  - host: de-demo-inei.<INGRESS_IP>.nip.io
+  - host: de-demo-inei.4.251.205.203.nip.io
     http:
       paths:
       - path: /
