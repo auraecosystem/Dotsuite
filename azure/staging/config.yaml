@@ -32,20 +32,16 @@ spec:
       - name: config
         image: siscc/dotstatsuite-config:master
         imagePullPolicy: Always
-        # ACCOUNT_KEY or SAS, from setup/storage.secrets (README, step 3.1)
+        # ACCOUNT_NAME, CONTAINER_NAME and ACCOUNT_KEY or SAS: the config-storage secret that setup/ generates
+        # from storage.secrets (README, step 3.1), referenced by its plain name
         envFrom:
         - secretRef:
             name: config-storage
         env:
-        # Azure Blob Storage in place of the three GCS buckets: one container, the bucket names below
-        # become folder prefixes inside it (assets/, configs/, i18n/). The account and container names
-        # are filled in by kustomization.yaml from setup/env.azure; the placeholders stay in git.
+        # Azure Blob Storage in place of the three GCS buckets: one container (CONTAINER_NAME, from the
+        # secret above), the bucket names below become folder prefixes inside it (assets/, configs/, i18n/).
         - name: BUCKET_PROVIDER
           value: "azure"
-        - name: ACCOUNT_NAME
-          value: "<STORAGE_ACCOUNT>"
-        - name: CONTAINER_NAME
-          value: "<STORAGE_CONTAINER>"
         - name: I18N_BUCKET
           value: "i18n"
         - name: ASSETS_BUCKET

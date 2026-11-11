@@ -3,7 +3,7 @@
 # to its reserved global address (kubernetes.io/ingress.global-static-ip-name: oecd-qa-static-ip). The IP
 # is created once in the cluster's resource group, not in the node resource group, so it survives a cluster
 # stop, delete and re-create (README, step 1.1); the cluster identity needs the Network Contributor role on it.
-# <RESOURCE_GROUP> is filled in by kustomization.yaml from setup/env.azure (README, step 3.1).
+# <RESOURCE_GROUP> is filled in by kustomization.yaml (this folder) from env.azure (README, step 3.1).
 # The resource is cluster-scoped; the namespace kustomize stamps on it is dropped by the API server.
 apiVersion: approuting.kubernetes.azure.com/v1alpha1
 kind: NginxIngressController

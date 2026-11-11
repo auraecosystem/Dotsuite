@@ -1,0 +1,57 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Everything specific to one deployment of the staging environment, applied once per cluster by whoever holds
+# the git-ignored files of this folder:  kubectl apply -k azure/staging/setup/
+# Copy each *.sample to its real name and fill it in. *.secrets files feed the secrets, env.azure feeds the
+# Azure names of the ingress controller. The services themselves are in ../kustomization.yaml, which reads
+# nothing from here, so that anyone can re-apply them without these files.
+namespace: staging
+
+resources:
+- namespace.yaml
+- ingress-controller.yaml
+
+# No hash suffix: ../kustomization.yaml references the secrets by their plain names, since it cannot hash
+# content it does not have. A changed value is therefore not rolled out by itself; after re-applying
+# this folder run:  kubectl rollout restart deployment --namespace=staging
+generatorOptions:
+  disableNameSuffixHash: true
+
+configMapGenerator:
+# Azure names of this deployment, only a source for the replacements below: local-config keeps the
+# configmap out of the output.
+- name: azure
+  envs:
+  - env.azure
+  options:
+    annotations:
+      config.kubernetes.io/local-config: "true"
+
+secretGenerator:
+# Storage account, container and credential of the config service, loaded whole by config.yaml (envFrom).
+- name: config-storage
+  envs:
+  - storage.secrets
+- name: smtp-secret-2
+  envs:
+  - smtp.secrets
+- name: api-key-secret
+  envs:
+  - api-key.secrets
+- name: captcha-secret
+  envs:
+  - captcha.secrets
+
+replacements:
+# The resource group that holds the static ingress IP, into the controller's load balancer annotation
+# (ingress-controller.yaml keeps the <RESOURCE_GROUP> placeholder in git).
+- source:
+    kind: ConfigMap
+    name: azure
+    fieldPath: data.RESOURCE_GROUP
+  targets:
+  - select:
+      kind: NginxIngressController
+    fieldPaths:
+    - spec.loadBalancerAnnotations.[service.beta.kubernetes.io/azure-load-balancer-resource-group]
