@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Everything specific to one deployment of Keycloak, applied once at the cutover by whoever holds the
+# git-ignored files of this folder:  kubectl apply -k azure/qa/keycloak/setup/
+# Copy each *.sample to its real name and fill it in. The namespace and the ingress controller come from
+# ../../setup/, Keycloak itself from ../kustomization.yaml, which reads nothing from here, so that anyone
+# can re-apply it without these files.
+namespace: qa
+
+# No hash suffix: ../kustomization.yaml references the secrets by their plain names, since it cannot hash
+# content it does not have. A changed value is therefore not rolled out by itself; after re-applying
+# this folder run:  kubectl rollout restart deployment keycloak statefulset postgres --namespace=qa
+generatorOptions:
+  disableNameSuffixHash: true
+
+secretGenerator:
+# Database name, login and bootstrap administrator, read field by field by postgres.yaml and keycloak.yaml.
+- name: keycloak
+  envs:
+  - keycloak.secrets
+# Storage account, key and container the nightly backup uploads to (keycloak-backup.yaml).
+- name: keycloak-backup-storage
+  envs:
+  - backup-storage.secrets

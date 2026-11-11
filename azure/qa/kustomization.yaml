@@ -1,15 +1,16 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Deploy the whole qa environment with:  kubectl apply -k azure/qa/
-# Everything specific to one deployment is read from setup/: copy each *.sample there to its real name
-# (git-ignored) and fill it in. *.secrets files feed secrets, env.azure feeds the Azure names below.
+# Deploy the services of the qa environment with:  kubectl apply -k azure/qa/
+# Nothing here is specific to one deployment, so anyone can re-apply after a change. The namespace, the
+# ingress controller and the secrets the deployments reference by name (config-storage, smtp-secret-2,
+# api-key-secret, captcha-secret) come from setup/kustomization.yaml, applied once per cluster by whoever
+# holds the git-ignored files; solr-auth comes from the Solr bootstrap script (README, step 3.4).
 # Keycloak is NOT part of this kustomization: it stays on GKE until the cutover, see keycloak/.
 # The Solr operator (CRDs and Helm release) is installed by hand before this is applied (README, step 1.4).
 namespace: qa
 
 resources:
-- namespace.yaml
 - storage-class.yaml
 - mongo.yaml
 - solr/solr-cloud.yaml
@@ -23,67 +24,5 @@ resources:
 - data-viewer.yaml
 - data-explorer.yaml
 - data-lifecycle-manager.yaml
-- ingress-controller.yaml
 - issuer.yaml
 - ingress.yaml
-
-configMapGenerator:
-# Azure names of this deployment, only a source for the replacements below: local-config keeps the
-# configmap out of the output, and no name hash so the replacement can address it by name.
-- name: azure
-  envs:
-  - setup/env.azure
-  options:
-    disableNameSuffixHash: true
-    annotations:
-      config.kubernetes.io/local-config: "true"
-
-secretGenerator:
-- name: config-storage
-  envs:
-  - setup/storage.secrets
-- name: smtp-secret-2
-  envs:
-  - setup/smtp.secrets
-- name: api-key-secret
-  envs:
-  - setup/api-key.secrets
-- name: captcha-secret
-  envs:
-  - setup/captcha.secrets
-# solr-auth and solr-security-bootstrap are created by ../../qa/solr/bootstrap-solr-security.sh (README,
-# step 3.4), not here: the script derives the bootstrap security.json from the same password.
-
-replacements:
-# The resource group that holds the static ingress IP, into the controller's load balancer annotation
-# (ingress-controller.yaml keeps the <RESOURCE_GROUP> placeholder in git).
-- source:
-    kind: ConfigMap
-    name: azure
-    fieldPath: data.RESOURCE_GROUP
-  targets:
-  - select:
-      kind: NginxIngressController
-    fieldPaths:
-    - spec.loadBalancerAnnotations.[service.beta.kubernetes.io/azure-load-balancer-resource-group]
-# The storage account and container of the config service (config.yaml keeps the placeholders in git).
-- source:
-    kind: ConfigMap
-    name: azure
-    fieldPath: data.STORAGE_ACCOUNT
-  targets:
-  - select:
-      kind: Deployment
-      name: config
-    fieldPaths:
-    - spec.template.spec.containers.[name=config].env.[name=ACCOUNT_NAME].value
-- source:
-    kind: ConfigMap
-    name: azure
-    fieldPath: data.STORAGE_CONTAINER
-  targets:
-  - select:
-      kind: Deployment
-      name: config
-    fieldPaths:
-    - spec.template.spec.containers.[name=config].env.[name=CONTAINER_NAME].value

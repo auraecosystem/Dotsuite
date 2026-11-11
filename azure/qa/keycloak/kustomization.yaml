@@ -3,9 +3,11 @@ kind: Kustomization
 
 # Keycloak of the qa environment, kept apart from ../kustomization.yaml on purpose: Keycloak stays on GKE
 # until the cutover, because keycloak.siscc.org is the token issuer of every environment on both clusters
-# and the name cannot change. Apply this folder only at the cutover (README, section "Keycloak"), after
+# and the name cannot change. Apply this folder only at the cutover (README, section 6), after
 # restoring the GKE database into the Postgres it creates:  kubectl apply -k azure/qa/keycloak/
-# Everything specific to one deployment is read from setup/ (git-ignored real files, committed samples).
+# Nothing here is specific to one deployment: the secrets it references by name (keycloak,
+# keycloak-backup-storage) come from setup/kustomization.yaml, applied by whoever holds the git-ignored
+# files, so anyone can re-apply this folder after a change.
 namespace: qa
 
 resources:
@@ -13,13 +15,3 @@ resources:
 - keycloak.yaml
 - keycloak-backup.yaml
 - ingress.yaml
-
-secretGenerator:
-# Database name, login and bootstrap administrator, read field by field by postgres.yaml and keycloak.yaml.
-- name: keycloak
-  envs:
-  - setup/keycloak.secrets
-# Storage account, key and container the nightly backup uploads to (keycloak-backup.yaml).
-- name: keycloak-backup-storage
-  envs:
-  - setup/backup-storage.secrets
