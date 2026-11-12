@@ -137,7 +137,8 @@ https://cert-manager.io/docs/releases/). Without it `kubectl apply -k` rejects `
 **1.4 Install the Solr operator** (once per cluster; qa only, staging runs a standalone Solr)
 
 The qa SolrCloud (`qa/solr/solr-cloud.yaml`) is a custom resource of the
-[Apache Solr Operator](https://solr.apache.org/operator/), the same setup as on GKE (`../qa/solr/README.md`).
+[Apache Solr Operator](https://solr.apache.org/operator/), the same setup as on GKE (`qa/solr/README.md`, the
+Azure copy of the GKE Solr README with its scripts).
 The CRDs are cluster-wide and the operator is a Helm release in the qa namespace; both live in the cluster
 and go with it, so repeat this after a re-create. The namespace is created here so that the release has
 somewhere to go; `kubectl apply -k` later adopts it.
@@ -290,7 +291,7 @@ own address in `SITE_URL`. The `sed` below rewrites every manifest of the folder
 
 ```sh
 INGRESS_IP=$(az network public-ip show --resource-group <RESOURCE_GROUP> --name <ENV>-ingress-ip --query ipAddress -o tsv)
-sed -i -E "s/\.(<INGRESS_IP>|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\.nip\.io/.$INGRESS_IP.nip.io/g" azure/<ENV>/*.yaml azure/<ENV>/solr/*.yaml azure/qa/keycloak/*.yaml
+sed -i -E "s/\.(<INGRESS_IP>|[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+)\.nip\.io/.$INGRESS_IP.nip.io/g" azure/<ENV>/*.yaml azure/<ENV>/solr/* azure/qa/keycloak/*.yaml
 grep -rc "$INGRESS_IP" azure/<ENV>/ | grep -v ":0$"
 ```
 
@@ -352,17 +353,20 @@ kubectl get nginxingresscontroller nginx-<ENV> -o jsonpath='{.spec.loadBalancerA
 
 **3.4 Bootstrap the Solr security** (qa only, after the Solr pod is running)
 
-The script of the GKE folder works unchanged against the current kubeconfig context: it creates the
+The script is a copy of the GKE one (`qa/solr/`, with the Solr README and the add-user helper, so that
+nothing is needed from the GKE folder) and runs against the current kubeconfig context: it creates the
 `solr-security-bootstrap` and `solr-auth` secrets in the qa namespace and loads `security.json` into
-ZooKeeper (`../qa/solr/README.md` for what it does and how to add analysts).
+ZooKeeper (`qa/solr/README.md` for what it does and how to add analysts). On a fresh cluster run it twice:
+the first run creates the secrets the Solr pod waits for and stops at "no Solr pod found"; the second,
+once the pod is Running, loads `security.json`.
 
 ```sh
 kubectl -n qa get pods -l solr-cloud=solr-cloud -w        # solr-cloud-0 Running
-ADMIN_PASS='<SOLR_ADMIN_PASSWORD>' ./qa/solr/bootstrap-solr-security.sh
+ADMIN_PASS='<SOLR_ADMIN_PASSWORD>' ./azure/qa/solr/bootstrap-solr-security.sh
 ```
 
-`../qa/solr/solr-add-user.sh` has the GKE URL `https://solr-qa.siscc.org/solr` built in; edit `SOLR_URL`
-to the nip.io host while the sandbox lasts.
+`qa/solr/solr-add-user.sh` has the nip.io URL of the environment built in (the `sed` of step 3.2 rewrites
+it with the hosts); the GKE copy has `https://solr-qa.siscc.org/solr`.
 
 ## 4. Reach the services
 

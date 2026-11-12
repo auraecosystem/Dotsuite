@@ -1,6 +1,6 @@
 # SolrCloud of the qa environment, run by the Apache Solr Operator (installed by hand, README step 1.4),
 # the same shape as on GKE: one Solr node and an embedded single ZooKeeper. The only change is the storage
-# class. Security is bootstrapped by ../../../qa/solr/bootstrap-solr-security.sh (README, step 3.4), which
+# class. Security is bootstrapped by bootstrap-solr-security.sh of this folder (README, step 3.4), which
 # creates the two secrets named below.
 apiVersion: solr.apache.org/v1beta1
 kind: SolrCloud

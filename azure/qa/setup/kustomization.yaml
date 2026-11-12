@@ -43,7 +43,7 @@ secretGenerator:
 - name: captcha-secret
   envs:
   - captcha.secrets
-# solr-auth and solr-security-bootstrap are created by ../../../qa/solr/bootstrap-solr-security.sh (README,
+# solr-auth and solr-security-bootstrap are created by ../solr/bootstrap-solr-security.sh (README,
 # step 3.4), not here: the script derives the bootstrap security.json from the same password.
 
 replacements:
