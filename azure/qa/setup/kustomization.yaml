@@ -6,7 +6,7 @@ kind: Kustomization
 # Copy each *.sample to its real name and fill it in. *.secrets files feed the secrets, env.azure feeds the
 # Azure names of the ingress controller. The services themselves are in ../kustomization.yaml, which reads
 # nothing from here, so that anyone can re-apply them without these files.
-# Keycloak has its own pair, ../keycloak/setup/ and ../keycloak/, applied only at the cutover.
+# Keycloak has its own pair, ../keycloak/setup/ and ../keycloak/, applied separately.
 namespace: qa
 
 resources:
