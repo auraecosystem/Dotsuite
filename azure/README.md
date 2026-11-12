@@ -154,12 +154,11 @@ Without it `kubectl apply -k azure/qa/` rejects `solr-cloud.yaml` with `no match
 
 **1.5 Install the GitLab agent for Kubernetes** (once per cluster, so that pipelines can deploy)
 
-The `aks-frontend` agent registered in `dotstatsuite-quality-assurance` gives every pipeline of the
+The `aks-frontend` agent registered in `dotstatsuite-quality-assurance` gives the pipelines of the
 `sis-cc/.stat-suite` group a kubeconfig context for this cluster, named
-`sis-cc/.stat-suite/dotstatsuite-quality-assurance:aks-frontend`. Registration, lifecycle and the pipeline
-usage are in the backend's
-[gitlab-agent.md](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-kube-core-rp/-/blob/master/azure/gitlab-agent.md);
-only the names differ:
+`sis-cc/.stat-suite/dotstatsuite-quality-assurance:aks-frontend`, for jobs on protected branches that deploy
+the `qa` or `staging` environment. Registration, lifecycle, the pipeline usage and the troubleshooting are in
+[gitlab-agent.md](gitlab-agent.md); the install, repeated after every cluster re-create with the same token:
 
 ```sh
 helm repo add gitlab https://charts.gitlab.io
@@ -172,11 +171,12 @@ helm upgrade --install aks-frontend gitlab/gitlab-agent \
 kubectl rollout status deployment/aks-frontend-gitlab-agent-v2 --namespace=gitlab-agent-aks-frontend
 ```
 
-Take the chart version and the token from the command GitLab shows at registration. The front-end
-deploy jobs (`deploy-qa`, `deploy-staging` in `ci-templates/fe.yaml` of `dotstatsuite-quality-assurance`)
-reach this cluster once they extend `.kube-agent-deploy` with that context, as the backend jobs do. A job
-may also run `kubectl apply -k azure/<ENV>/` as a whole: that kustomization reads nothing from the
-git-ignored `setup/` files (step 3), so the pipeline needs no secret for it.
+Take the chart version and the token from the command GitLab shows at registration (gitlab-agent.md, step 1).
+The front-end deploy jobs (`deploy-qa`, `deploy-staging` in `ci-templates/fe.yaml` of
+`dotstatsuite-quality-assurance`) reach this cluster once they extend `.kube-agent-deploy` with that context,
+as the backend jobs do (gitlab-agent.md, step 3). A job may also run `kubectl apply -k azure/<ENV>/` as a
+whole: that kustomization reads nothing from the git-ignored `setup/` files (step 3), so the pipeline needs
+no secret for it.
 
 ## 2. Storage account for the config service
 
