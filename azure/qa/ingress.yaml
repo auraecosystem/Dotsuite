@@ -17,7 +17,9 @@ metadata:
     # block names; the presence of the tls block also makes nginx redirect http to https (the proxy's
     # forceHttps then never triggers). The siscc.org certificate cannot cover nip.io names; what changes
     # once the hosts become *.siscc.org names is in the README, section "Moving to the siscc.org names".
-    # keycloak.siscc.org is not here on purpose: Keycloak stays on GKE until the cutover (keycloak/).
+    # The keycloak host is the Azure Keycloak under test (keycloak/, applied separately), on a nip.io name
+    # like the rest. The services still log in on the GKE one, keycloak.siscc.org, until the cutover
+    # (README, section 6); the rule answers 503 as long as keycloak/ has not been applied.
     cert-manager.io/issuer: letsencrypt
     # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
     nginx.ingress.kubernetes.io/proxy-body-size: "0"
@@ -36,6 +38,7 @@ spec:
     - dlm-qa.172.189.105.238.nip.io
     - de-qa.172.189.105.238.nip.io
     - solr-qa.172.189.105.238.nip.io
+    - keycloak.172.189.105.238.nip.io
   # Anything that matches no host still reaches the proxy, as the GKE default backend did.
   defaultBackend:
     service:
@@ -111,5 +114,15 @@ spec:
         backend:
           service:
             name: solr-service
+            port:
+              number: 80
+  - host: keycloak.172.189.105.238.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
             port:
               number: 80
