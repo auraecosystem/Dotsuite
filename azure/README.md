@@ -183,14 +183,15 @@ git-ignored `setup/` files (step 3), so the pipeline needs no secret for it.
 The config service serves assets, configs and translations from object storage. On GKE those are three
 GCS buckets per environment; on Azure the service's `azure` provider reads one blob container, with the
 former bucket names as folder prefixes inside it. One storage account serves both environments, one
-container each, plus a container for the Keycloak backups (section 6). The account name is global to
-Azure: 3 to 24 lowercase letters and digits.
+container each (`config-<ENV>`), plus a container for the Keycloak backups (section 6). The account name
+is global to Azure: 3 to 24 lowercase letters and digits. A container name needs 3 to 63 characters, which
+is why the containers are not named `qa` and `staging` after the environments.
 
 ```sh
 az storage account create --resource-group <RESOURCE_GROUP> --name <STORAGE_ACCOUNT> --location <LOCATION> \
   --kind StorageV2 --sku Standard_LRS --access-tier Hot --allow-blob-public-access false --min-tls-version TLS1_2
-az storage container create --account-name <STORAGE_ACCOUNT> --name qa              --auth-mode login
-az storage container create --account-name <STORAGE_ACCOUNT> --name staging         --auth-mode login
+az storage container create --account-name <STORAGE_ACCOUNT> --name config-qa       --auth-mode login
+az storage container create --account-name <STORAGE_ACCOUNT> --name config-staging  --auth-mode login
 az storage container create --account-name <STORAGE_ACCOUNT> --name keycloak-backup --auth-mode login
 az storage account keys list --resource-group <RESOURCE_GROUP> --account-name <STORAGE_ACCOUNT> --query "[0].value" -o tsv
 ```
@@ -217,16 +218,18 @@ account key that can read the buckets):
 export GOOGLE_APPLICATION_CREDENTIALS=/path/to/gcs-reader-key.json
 export AZCOPY_AUTO_LOGIN_TYPE=AZCLI                       # reuse the az login
 for b in assets configs i18n; do
-  azcopy copy "https://storage.googleapis.com/<ENV>-$b-siscc/*" "https://<STORAGE_ACCOUNT>.blob.core.windows.net/<ENV>/$b/" --recursive
+  azcopy copy "https://storage.googleapis.com/<ENV>-$b-siscc/*" "https://<STORAGE_ACCOUNT>.blob.core.windows.net/config-<ENV>/$b/" --recursive
 done
-az storage blob list --account-name <STORAGE_ACCOUNT> --container-name <ENV> --auth-mode login --query "[].name" -o tsv | head
+az storage blob list --account-name <STORAGE_ACCOUNT> --container-name config-<ENV> --auth-mode login --query "[].name" -o tsv | head
 ```
 
-The account needs the `Storage Blob Data Contributor` role for `--auth-mode login` and azcopy; without it
-pass `--account-key` to the `az storage` commands and `?<SAS>` to azcopy's destination URL.
+Creating and deleting containers goes through the management plane and works with the Contributor role;
+listing, uploading and azcopy are blob operations and need the `Storage Blob Data Contributor` role for
+`--auth-mode login`. Without it pass `--account-key` to the `az storage blob` commands and `?<SAS>` to
+azcopy's destination URL.
 
 **Editing the content afterwards.** What was done with `gsutil` or the GCS console is done with
-`az storage blob upload`, `az storage blob upload-batch --destination <ENV> --destination-path configs
+`az storage blob upload`, `az storage blob upload-batch --destination config-<ENV> --destination-path configs
 --source ./configs` or Azure Storage Explorer. The service reads a blob on every request, so a change is
 live at once.
 
