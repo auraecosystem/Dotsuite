@@ -434,7 +434,7 @@ ingress host and `KC_HOSTNAME` of `keycloak.yaml`, both rewritten by the `sed` o
 points at it: its tokens carry the nip.io issuer, which nothing else trusts.
 
 ```sh
-cp azure/qa/keycloak/setup/keycloak.secrets.sample       azure/qa/keycloak/setup/keycloak.secrets         # values of the GKE secret `keycloak`
+cp azure/qa/keycloak/setup/keycloak.secrets.sample       azure/qa/keycloak/setup/keycloak.secrets         # names and generated passwords of this deployment's own
 cp azure/qa/keycloak/setup/backup-storage.secrets.sample azure/qa/keycloak/setup/backup-storage.secrets
 kubectl apply -k azure/qa/keycloak/setup/   # the two secrets, by whoever holds the files
 kubectl apply -k azure/qa/keycloak/         # Postgres, Keycloak and the backup job
@@ -442,24 +442,20 @@ kubectl apply -k azure/qa/                  # the ingress rule, if not applied s
 curl -s https://keycloak.<INGRESS_IP>.nip.io/realms/master | head -c 200
 ```
 
-The database starts empty, with only the bootstrap administrator. To test with the real realm, restore a
-dump of the GKE database into it:
-
-```sh
-kubectl --context <AKS_CONTEXT> scale deployment keycloak --replicas=0 --namespace=qa     # restore into an idle database
-kubectl --context <GKE_CONTEXT> exec postgres-0 --namespace=qa -- pg_dump -U <KC_DB_USERNAME> --clean --if-exists keycloak1 > keycloak.sql
-kubectl --context <AKS_CONTEXT> exec -i postgres-0 --namespace=qa -- psql -U <KC_DB_USERNAME> keycloak1 < keycloak.sql
-kubectl --context <AKS_CONTEXT> scale deployment keycloak --replicas=1 --namespace=qa
-```
+The database starts empty, with only the bootstrap administrator, and is not restored from a dump of the
+GKE one. The realm comes over with Keycloak's own export and import instead: export it from the GKE
+instance and import it into this one (`kc.sh export` and `kc.sh import`, which carry the clients with
+their secrets, the identity providers and the users; the partial export of the admin console masks the
+secrets and leaves the users out).
 
 **At the cutover**, in this order: replace the nip.io host with `keycloak.siscc.org` in `KC_HOSTNAME`
-(`keycloak.yaml`) and in the rule and `tls:` block of `ingress.yaml`; repeat the restore above so the
-database is current; point the DNS record of `keycloak.siscc.org` at `qa-ingress-ip`; apply both
+(`keycloak.yaml`) and in the rule and `tls:` block of `ingress.yaml`; repeat the realm export and import
+so the realm is current; point the DNS record of `keycloak.siscc.org` at `qa-ingress-ip`; apply both
 kustomizations. cert-manager reissues the certificate with the new name as soon as the record resolves
 (until then the HTTP-01 challenge for it fails and the previous certificate keeps serving the other
 hosts), and every client (both clusters, identity providers, redirect URIs) keeps working because the
-name, the realm and the database are the same. Stop the GKE Keycloak once the record has propagated so
-that no login lands on a database that is no longer updated.
+name and the realm are the same. Stop the GKE Keycloak once the record has propagated so that no login
+lands on the old instance.
 
 ## 7. Pause, resume, clean up
 
