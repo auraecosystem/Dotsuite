@@ -62,10 +62,10 @@ spec:
               value: xforwarded
             - name: KC_DB
               value: postgres
-            # The GKE database is named keycloak1; a dump restored on Azure keeps that name, so the value
-            # is here rather than in setup/keycloak.secrets, as on GKE.
+            # Not a secret, so the value is here rather than read from setup/keycloak.secrets, as on GKE.
+            # The database is this deployment's own, created empty by postgres.yaml (README, section 6).
             - name: KC_DB_NAME
-              value: keycloak1
+              value: keycloak_db
             - name: KC_DB_URL
               value: jdbc:postgresql://postgres-0.postgres.qa.svc.cluster.local:5432/$(KC_DB_NAME)
             - name: KC_DB_USERNAME

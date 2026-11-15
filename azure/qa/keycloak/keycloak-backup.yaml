@@ -12,6 +12,9 @@ spec:
   schedule: "0 3 * * *"  # Daily at 3 AM
   jobTemplate:
     spec:
+      # Delete the finished job and its pod 24 h after it ends, succeeded or failed: long enough to read
+      # the logs of the night's run, and removed as the next one completes.
+      ttlSecondsAfterFinished: 86400
       template:
         spec:
           restartPolicy: OnFailure
@@ -28,7 +31,7 @@ spec:
                       name: keycloak
                       key: KC_DB_PASSWORD
                 - name: KC_DB_NAME
-                  value: keycloak1
+                  value: keycloak_db
                 - name: KC_DB_USERNAME
                   valueFrom:
                     secretKeyRef:
