@@ -287,8 +287,8 @@ the suffix says which is which.
 The hosts are the `*.siscc.org` names of the GKE environments (`de-qa.siscc.org`, `de-demo.siscc.org`
 and so on), so the manifests hold no value of one deployment and nothing is rewritten before an apply.
 Unlike the backend, the hosts live in more than one file, because the proxy routes by Host: the ingress
-(rules and `tls:` block) and the proxy routes must carry the same names, and the staging data-explorer
-also publishes its own address in `SITE_URL`.
+(rules and `tls:` block) and the proxy routes must carry the same names, and each data-explorer also
+publishes its own address in `SITE_URL`.
 
 A name reaches this cluster once its DNS A record points at the environment's static ingress IP, which
 is known from step 1.1 before anything is deployed and never changes afterwards:
