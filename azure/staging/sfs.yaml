@@ -34,7 +34,9 @@ spec:
         imagePullPolicy: Always
         env:
         - name: SOLR_HOST
-          value: "solr"
+          value: "solr-cloud-solrcloud-common"
+        - name: SOLR_PORT
+          value: "80"
         - name: MONGODB_URL
           value: "mongodb://mongo:27017"
         - name: MONGODB_DATABASE

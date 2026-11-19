@@ -134,14 +134,17 @@ Pin a version whose supported Kubernetes range covers the cluster (`kubectl vers
 https://cert-manager.io/docs/releases/). Without it `kubectl apply -k` rejects `issuer.yaml` with
 `no matches for kind "Issuer"`.
 
-**1.4 Install the Solr operator** (once per cluster; qa only, staging runs a standalone Solr)
+**1.4 Install the Solr operator** (once per cluster, for both environments)
 
 The qa SolrCloud (`qa/solr/solr-cloud.yaml`) is a custom resource of the
 [Apache Solr Operator](https://solr.apache.org/operator/), the same setup as on GKE (`qa/solr/README.md`, the
-Azure copy of the GKE Solr README with its scripts).
-The CRDs are cluster-wide and the operator is a Helm release in the qa namespace; both live in the cluster
-and go with it, so repeat this after a re-create. The namespace is created here so that the release has
-somewhere to go; `kubectl apply -k` later adopts it.
+Azure copy of the GKE Solr README with its scripts). The staging SolrCloud (`staging/solr.yaml`) is the
+same resource without the security block: staging exposes no Solr host, so it has no Basic auth, no
+authorization rules and no step 3.4 (GKE staging runs a standalone Solr instead).
+The CRDs are cluster-wide and the operator is a Helm release in the qa namespace that watches every
+namespace (the Solr and ZooKeeper operators are bound to ClusterRoles), so this one release also serves
+staging. Both live in the cluster and go with it, so repeat this after a re-create. The namespace is
+created here so that the release has somewhere to go; `kubectl apply -k` later adopts it.
 
 ```sh
 kubectl create -f https://solr.apache.org/operator/downloads/crds/v0.9.1/all-with-dependencies.yaml
@@ -151,7 +154,7 @@ helm install solr-operator apache-solr/solr-operator --namespace qa --create-nam
 kubectl get pods --namespace=qa       # solr-operator Running
 ```
 
-Without it `kubectl apply -k azure/qa/` rejects `solr-cloud.yaml` with `no matches for kind "SolrCloud"`.
+Without it `kubectl apply -k azure/<ENV>/` rejects the SolrCloud with `no matches for kind "SolrCloud"`.
 
 **1.5 Install the GitLab agent for Kubernetes** (once per cluster, so that pipelines can deploy)
 
