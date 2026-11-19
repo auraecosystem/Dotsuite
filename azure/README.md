@@ -138,9 +138,10 @@ https://cert-manager.io/docs/releases/). Without it `kubectl apply -k` rejects `
 
 The qa SolrCloud (`qa/solr/solr-cloud.yaml`) is a custom resource of the
 [Apache Solr Operator](https://solr.apache.org/operator/), the same setup as on GKE (`qa/solr/README.md`, the
-Azure copy of the GKE Solr README with its scripts). The staging SolrCloud (`staging/solr.yaml`) is the
-same resource without the security block: staging exposes no Solr host, so it has no Basic auth, no
-authorization rules and no step 3.4 (GKE staging runs a standalone Solr instead).
+Azure copy of the GKE Solr README with its scripts). The staging SolrCloud
+(`staging/solr/solr-cloud.yaml`) is the same resource without the security block: staging exposes no Solr
+host, so it has no Basic auth, no authorization rules and no step 3.4 (GKE staging runs a standalone Solr
+instead).
 The CRDs are cluster-wide and the operator is a Helm release in the qa namespace that watches every
 namespace (the Solr and ZooKeeper operators are bound to ClusterRoles), so this one release also serves
 staging. Both live in the cluster and go with it, so repeat this after a re-create. The namespace is
