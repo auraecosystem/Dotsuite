@@ -2,9 +2,9 @@
 set -e
 
 # --- Configuration ---
-# The nip.io host of ../ingress.yaml while the sandbox lasts, rewritten by the sed of the Azure README
-# (step 3.2) with the other hosts; solr-qa.siscc.org at the cutover. The GKE copy has the siscc.org URL.
-SOLR_URL="https://solr-qa.172.189.105.238.nip.io/solr"
+# The Solr host of ../ingress.yaml, the same name as on GKE: it reaches this cluster once its DNS record
+# points at the qa ingress IP (Azure README, step 3.2).
+SOLR_URL="https://solr-qa.siscc.org/solr"
 
 # --- Prompt for Credentials on Execution ---
 read -p "Enter Solr Admin Username: " ADMIN_USER

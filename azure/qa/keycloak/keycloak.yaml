@@ -49,11 +49,10 @@ spec:
             initialDelaySeconds: 60
             periodSeconds: 10
           env:
-            # The nip.io host of ../ingress.yaml while this instance is under test beside the GKE one.
-            # At the cutover it becomes https://keycloak.siscc.org, the issuer of every token in every
-            # environment (README, section 6).
+            # The host of ../ingress.yaml and the issuer of every token in every environment. The name
+            # resolves to the GKE Keycloak until its DNS record moves at the cutover (README, section 6).
             - name: KC_HOSTNAME
-              value: https://keycloak.172.189.105.238.nip.io
+              value: https://keycloak.siscc.org
             - name: KC_HTTP_ENABLED
               value: "true"
             # Trust the X-Forwarded-* headers of the NGINX ingress controller (TLS ends there). The GKE
