@@ -19,7 +19,9 @@ metadata:
     # the certificate is issued only once every host of the tls block resolves to it (README, section 8).
     # The keycloak host is the Azure Keycloak (keycloak/, applied separately). The name keycloak.siscc.org
     # resolves to the GKE Keycloak, which the services keep using, until its DNS record moves (README,
-    # section 6); the rule answers 503 as long as keycloak/ has not been applied.
+    # section 6); the rule answers 503 as long as keycloak/ has not been applied. Until then the name is
+    # left out of the tls block: Let's Encrypt would look it up, reach GKE, and the failed challenge
+    # would hold back the certificate of every qa host. The rule serves nginx's self-signed certificate.
     cert-manager.io/issuer: letsencrypt
     # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
     nginx.ingress.kubernetes.io/proxy-body-size: "0"
@@ -38,7 +40,6 @@ spec:
     - dlm-qa.siscc.org
     - de-qa.siscc.org
     - solr-qa.siscc.org
-    - keycloak.siscc.org
   # Anything that matches no host still reaches the proxy, as the GKE default backend did.
   defaultBackend:
     service:
