@@ -1,4 +1,4 @@
-# The hosts are the nip.io names of ingress.yaml (README, step 3.2); the proxy matches the Host header
+# The hosts are the *.siscc.org names of ingress.yaml (README, step 3.2); the proxy matches the Host header
 # against them, so the two files must carry the same names. The keycloak.siscc.org route of the GKE file
 # pointed at a keycloak-http service that does not exist in staging and is not ported: Keycloak stays on
 # GKE until the cutover, then lives in qa (../qa/keycloak/).
@@ -10,26 +10,26 @@ metadata:
 data:
   routes.json: |
     [
-      {"host": "sfs-demo.4.251.205.203.nip.io", "target": "http://sfs" },
-      {"host": "share-demo.4.251.205.203.nip.io", "target": "http://share" },
-      {"host": "dv-demo.4.251.205.203.nip.io", "target": "http://data-viewer", "tenant": "siscc" },
-      {"host": "dlm-demo.4.251.205.203.nip.io", "target": "http://data-lifecycle-manager" },
-      {"host": "dlm-demo-oecd.4.251.205.203.nip.io", "target": "http://data-lifecycle-manager", "tenant": "oecd:dlm" },
-      {"host": "dlm-demo-oecd-eco.4.251.205.203.nip.io", "target": "http://data-lifecycle-manager", "tenant": "oecd-eco:dlm" },
-      {"host": "de-demo-oecd.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "oecd:de"},
-      {"host": "de-demo-oecd-eco.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "oecd-eco:de"},
-      {"host": "de-demo.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "siscc:de"},
-      {"host": "de-demo-abs.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "abs:de"},
-      {"host": "de-demo-astat.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "astat:de"},
-      {"host": "de-demo-ins.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "ins:de"},
-      {"host": "de-demo-statec.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "statec:de"},
-      {"host": "de-demo-statsnz.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "statsnz:de"},
-      {"host": "de-demo-bfs.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "bfs:de"},
-      {"host": "de-demo-oecd-daf-dti.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "oecd-daf-dti:de"},
-      {"host": "de-demo-statcan.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "statcan:de"},
-      {"host": "de-demo-cbsnl.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "cbsnl:de"},
-      {"host": "de-demo-wb.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "dg-wb:de"},
-      {"host": "de-demo-inei.4.251.205.203.nip.io", "target": "http://data-explorer", "tenant": "dg-inei:de"}
+      {"host": "sfs-demo.siscc.org", "target": "http://sfs" },
+      {"host": "share-demo.siscc.org", "target": "http://share" },
+      {"host": "dv-demo.siscc.org", "target": "http://data-viewer", "tenant": "siscc" },
+      {"host": "dlm-demo.siscc.org", "target": "http://data-lifecycle-manager" },
+      {"host": "dlm-demo-oecd.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "oecd:dlm" },
+      {"host": "dlm-demo-oecd-eco.siscc.org", "target": "http://data-lifecycle-manager", "tenant": "oecd-eco:dlm" },
+      {"host": "de-demo-oecd.siscc.org", "target": "http://data-explorer", "tenant": "oecd:de"},
+      {"host": "de-demo-oecd-eco.siscc.org", "target": "http://data-explorer", "tenant": "oecd-eco:de"},
+      {"host": "de-demo.siscc.org", "target": "http://data-explorer", "tenant": "siscc:de"},
+      {"host": "de-demo-abs.siscc.org", "target": "http://data-explorer", "tenant": "abs:de"},
+      {"host": "de-demo-astat.siscc.org", "target": "http://data-explorer", "tenant": "astat:de"},
+      {"host": "de-demo-ins.siscc.org", "target": "http://data-explorer", "tenant": "ins:de"},
+      {"host": "de-demo-statec.siscc.org", "target": "http://data-explorer", "tenant": "statec:de"},
+      {"host": "de-demo-statsnz.siscc.org", "target": "http://data-explorer", "tenant": "statsnz:de"},
+      {"host": "de-demo-bfs.siscc.org", "target": "http://data-explorer", "tenant": "bfs:de"},
+      {"host": "de-demo-oecd-daf-dti.siscc.org", "target": "http://data-explorer", "tenant": "oecd-daf-dti:de"},
+      {"host": "de-demo-statcan.siscc.org", "target": "http://data-explorer", "tenant": "statcan:de"},
+      {"host": "de-demo-cbsnl.siscc.org", "target": "http://data-explorer", "tenant": "cbsnl:de"},
+      {"host": "de-demo-wb.siscc.org", "target": "http://data-explorer", "tenant": "dg-wb:de"},
+      {"host": "de-demo-inei.siscc.org", "target": "http://data-explorer", "tenant": "dg-inei:de"}
     ]
 ---
 apiVersion: v1

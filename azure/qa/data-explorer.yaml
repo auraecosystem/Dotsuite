@@ -44,7 +44,7 @@ spec:
           value: "80"
         - name: CONFIG_URL
           value: "http://config"
-        # Keycloak stays on GKE until the cutover, so this is the public GKE name, not a nip.io host.
+        # The one Keycloak name of every environment; it resolves to the GKE instance until the cutover.
         - name: AUTH_SERVER_URL
           value: "https://keycloak.siscc.org"
         - name: AUTH_PROVIDER
@@ -67,7 +67,7 @@ spec:
           value: 'build@siscc.org'
         - name: CAPTCHA_SECRET_KEY
           value: $(CAPTCHA_SECRET_KEY)
-        # Registered for the siscc.org domain: the captcha fails on nip.io hosts until the cutover.
+        # Registered for the siscc.org domain.
         - name: CAPTCHA_SITE_KEY
           value: 6Ld3l48sAAAAAGVBZBZbRH1XgwKWIux4dVcHZY9M
         - name: SUS_URL

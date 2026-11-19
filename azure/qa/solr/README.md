@@ -3,7 +3,7 @@
 The Azure copy of [`../../../qa/solr/README.md`](../../../qa/solr/README.md): the same SolrCloud, run by the
 same operator, with what the AKS cluster changes. The scripts here are copies of the GKE ones so that an
 Azure deployment needs nothing from the GKE folder; `bootstrap-solr-security.sh` is identical and
-`solr-add-user.sh` only has the nip.io URL built in.
+`solr-add-user.sh` differs only by a comment.
 
 ## Architecture
 
@@ -17,7 +17,7 @@ graph TD
     subgraph aks [AKS Cluster — namespace: qa]
 
         subgraph ingress_layer [Ingress Layer]
-            ingress[Ingress<br/><i>solr-qa.&lt;INGRESS_IP&gt;.nip.io</i><br/>TLS by cert-manager / static IP<br/>NginxIngressController nginx-qa]
+            ingress[Ingress<br/><i>solr-qa.siscc.org</i><br/>TLS by cert-manager / static IP<br/>NginxIngressController nginx-qa]
         end
 
         subgraph service_layer [Service Layer]
@@ -70,9 +70,8 @@ There is no `BackendConfig`: that was the GKE load balancer's health check, and 
 The Solr Operator automatically creates the internal service `solr-cloud-solrcloud-common` used by in-cluster
 consumers (e.g. SFS sets `SOLR_HOST=solr-cloud-solrcloud-common`).
 
-The hostname is `solr-qa.<INGRESS_IP>.nip.io` while the sandbox lasts; the committed files carry the IP of
-the current resource group and the `sed` of the Azure README (step 3.2) rewrites it, in the manifests, in
-`solr-add-user.sh` and in this file.
+The hostname is `solr-qa.siscc.org`, as on GKE; it reaches this cluster once its DNS record points at the
+qa ingress IP (Azure README, step 3.2).
 
 ## Setup
 
@@ -163,7 +162,7 @@ kubectl logs -n qa -l solr-cloud=solr-cloud --tail=100 -f
 
 | Access | URL / address |
 |---|---|
-| External (browser) | `https://solr-qa.172.189.105.238.nip.io/solr/` |
+| External (browser) | `https://solr-qa.siscc.org/solr/` |
 | In-cluster | `solr-cloud-solrcloud-common:80` |
 
 The admin console is at `/solr/#/` and requires authentication (see below).
@@ -190,7 +189,7 @@ Analyst users can be managed from outside the cluster — no `kubectl` access re
 
 The first analyst must be created via the script or the API (see below), because the Solr UI only lists roles that are already assigned to at least one user. After a fresh bootstrap only `admin` exists, so `analyst` won't appear in the UI dropdown. Once the first analyst has been created, subsequent analysts can be added directly from the Solr UI.
 
-Use the helper script, which has the nip.io URL of this environment built in:
+Use the helper script, which has the URL of this environment built in:
 
 ```bash
 ./azure/qa/solr/solr-add-user.sh
@@ -207,7 +206,7 @@ curl -u admin:PASSWORD \
   -H 'Content-type: application/json' \
   -X POST \
   -d '{"set-user": {"alice": "her-password"}}' \
-  https://solr-qa.172.189.105.238.nip.io/solr/admin/authentication
+  https://solr-qa.siscc.org/solr/admin/authentication
 ```
 
 Assign a role:
@@ -217,13 +216,12 @@ curl -u admin:PASSWORD \
   -H 'Content-type: application/json' \
   -X POST \
   -d '{"set-user-role": {"alice": ["analyst"]}}' \
-  https://solr-qa.172.189.105.238.nip.io/solr/admin/authorization
+  https://solr-qa.siscc.org/solr/admin/authorization
 ```
 
 ## At the cutover
 
-When `solr-qa.siscc.org` points at this cluster, the nip.io name is replaced by it in the three places the
-`sed` of the Azure README touches (`../ingress.yaml`, `solr-add-user.sh`, this file); nothing in Solr
-itself holds the hostname. Users and their roles live in ZooKeeper, on the Solr volume: they are not
+When the DNS record of `solr-qa.siscc.org` points at this cluster, nothing changes in this folder: the
+manifests and `solr-add-user.sh` already carry the name, and nothing in Solr itself holds it. Users and their roles live in ZooKeeper, on the Solr volume: they are not
 copied from GKE, the index is rebuilt by `sfs`, and the admin password is whatever the bootstrap was run
 with here.
