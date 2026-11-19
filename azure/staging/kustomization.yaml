@@ -12,7 +12,7 @@ namespace: staging
 resources:
 - storage-class.yaml
 - mongo.yaml
-- solr.yaml
+- solr/solr-cloud.yaml
 - config.yaml
 - proxy.yaml
 - sfs.yaml
