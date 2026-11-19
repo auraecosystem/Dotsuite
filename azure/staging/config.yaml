@@ -30,7 +30,11 @@ spec:
     spec:
       containers:
       - name: config
-        image: siscc/dotstatsuite-config:master
+        # latest (the develop build, as in qa) instead of master, until master carries the azure provider's
+        # 404 for a missing blob: the master build answers 500 there, and data-explorer, data-viewer and
+        # data-lifecycle-manager exit on a 500 from the config service (a missing translation or tenant
+        # settings file is enough).
+        image: siscc/dotstatsuite-config:latest
         imagePullPolicy: Always
         # ACCOUNT_NAME, CONTAINER_NAME and ACCOUNT_KEY or SAS: the config-storage secret that setup/ generates
         # from storage.secrets (README, step 3.1), referenced by its plain name
