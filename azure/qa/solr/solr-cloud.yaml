@@ -23,8 +23,6 @@ spec:
   customSolrKubeOptions:
     podOptions:
       envVars:
-        - name: SOLR_SECURITY_MANAGER_ENABLE
-          value: "true"
         - name: OOM
           value: "exit"
       resources:
