@@ -73,7 +73,7 @@ spec:
         - name: SUS_URL
           value: "http://url-shortener"
         - name: SITE_URL
-          value: "./"
+          value: "https://de-qa.siscc.org"
         - name: SENTRY_ENV
           value: "qa"
         - name: SENTRY_DSN
