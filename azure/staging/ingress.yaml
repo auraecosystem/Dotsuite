@@ -38,8 +38,6 @@ spec:
     - de-demo-oecd.siscc.org
     - de-demo-oecd-eco.siscc.org
     - de-demo-abs.siscc.org
-    - de-demo-astat.siscc.org
-    - de-demo-ins.siscc.org
     - de-demo-statec.siscc.org
     - de-demo-statsnz.siscc.org
     - de-demo-bfs.siscc.org
@@ -147,26 +145,6 @@ spec:
             port:
               number: 80
   - host: de-demo-abs.siscc.org
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: proxy
-            port:
-              number: 80
-  - host: de-demo-astat.siscc.org
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: proxy
-            port:
-              number: 80
-  - host: de-demo-ins.siscc.org
     http:
       paths:
       - path: /

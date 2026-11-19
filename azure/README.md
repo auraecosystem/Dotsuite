@@ -308,7 +308,7 @@ port 80 of the ingress IP, and renews a month before expiry. Let's Encrypt looks
 public DNS, so the challenge of a name succeeds only once its record points at this ingress IP, and the
 certificate is issued only when every name of the `tls:` block has passed: until the records of an
 environment have all moved, nginx serves its default self-signed certificate and cert-manager keeps
-retrying on its own. The staging certificate covers twenty names, well under the 100-name limit of one
+retrying on its own. The staging certificate covers eighteen names, well under the 100-name limit of one
 certificate. The Let's Encrypt rate limits (50 certificates a week for the `siscc.org` domain, 5 a week
 for the same set of names) and its staging endpoint for rehearsals are described in the backend README.
 
