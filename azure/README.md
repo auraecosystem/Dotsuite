@@ -434,12 +434,14 @@ and `keycloak/` for the services as in step 3. What changed in it: `ClusterIP` s
 provisioned Postgres volume, `KC_PROXY_HEADERS=xforwarded` so Keycloak trusts the headers of the NGINX
 controller, and a backup CronJob that uploads the nightly `pg_dump` to the `keycloak-backup` container of
 step 2 with the Azure CLI (the 90-day window is the lifecycle rule of step 2). Its host rule is in the qa
-`ingress.yaml` with the other hosts, covered by the same certificate.
+`ingress.yaml` with the other hosts; the name joins the `tls:` block, and so the certificate, at the cutover.
 
 **Until the cutover** it runs as a second instance that carries the final name already
 (`keycloak.siscc.org` in the ingress rule and in `KC_HOSTNAME` of `keycloak.yaml`) but that no client
 reaches, because the DNS record still points at the GKE one. It is tested by pinning the name to
-`qa-ingress-ip` on the client, as in section 4.
+`qa-ingress-ip` on the client, as in section 4. The name is left out of the `tls:` block of the qa
+ingress meanwhile: its HTTP-01 challenge would land on GKE and fail, and one failed name holds back the
+certificate of every qa host. The rule therefore serves nginx's self-signed certificate.
 
 ```sh
 cp azure/qa/keycloak/setup/keycloak.secrets.sample       azure/qa/keycloak/setup/keycloak.secrets         # names and generated passwords of this deployment's own
@@ -457,10 +459,9 @@ their secrets, the identity providers and the users; the partial export of the a
 secrets and leaves the users out).
 
 **At the cutover**, in this order: repeat the realm export and import so the realm is current; point the
-DNS record of `keycloak.siscc.org` at `qa-ingress-ip`. No manifest changes. The name is in the `tls:`
-block of the qa ingress with the qa hosts, so the qa certificate is issued only when this record and the
-qa records all resolve to `qa-ingress-ip` (step 3.2): move them together, or the qa hosts keep the
-self-signed certificate until Keycloak follows. Every client (both clusters, identity providers,
+DNS record of `keycloak.siscc.org` at `qa-ingress-ip`; once it resolves there, add the name to the
+`tls:` block of the qa `ingress.yaml` and apply `azure/qa/`, and cert-manager reissues the qa
+certificate with it (the previous one keeps serving the qa hosts meanwhile). Every client (both clusters, identity providers,
 redirect URIs) keeps working because the name and the realm are the same. Stop the GKE Keycloak once the
 record has propagated so that no login lands on the old instance.
 
@@ -479,8 +480,8 @@ The manifests carry the `*.siscc.org` names already, so the cutover of an enviro
 only, as on the backend (its README, section 9, route A): point the A record of every hostname of the
 environment's `ingress.yaml` at its static ingress IP. Nothing is re-applied: cert-manager keeps
 retrying and issues the certificate once every name of the `tls:` block resolves to the IP (step 3.2),
-so move the records of one environment together; the qa block includes `keycloak.siscc.org`, which
-follows section 6. The yearly renewal of the wildcard certificate by hand is gone with the GKE ingress.
+so move the records of one environment together. `keycloak.siscc.org` is not in the qa block until its
+own cutover, which follows section 6. The yearly renewal of the wildcard certificate by hand is gone with the GKE ingress.
 The captcha and the Keycloak redirect URIs need no change, since the names are the registered ones.
 
 ## Known gaps
