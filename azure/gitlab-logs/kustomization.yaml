@@ -1,0 +1,17 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# The log collector of the cluster, one for every environment in it: sends the container logs of the qa and
+# staging namespaces to GitLab Observability. Apply setup/ first, it creates the namespace and the secret
+# this folder reads. See azure/gitlab-logs.md.
+#   kubectl apply -k azure/gitlab-logs/
+namespace: gitlab-logs
+
+resources:
+- daemonset.yaml
+
+# Hash suffix kept: a changed config.yaml gives a new configmap name, which rolls the daemonset out.
+configMapGenerator:
+- name: gitlab-logs-config
+  files:
+  - config.yaml

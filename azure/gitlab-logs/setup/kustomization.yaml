@@ -1,0 +1,20 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# The namespace of the log collector and the endpoint and token it sends with, applied once per cluster by
+# whoever holds the git-ignored gitlab-o11y.secrets:  kubectl apply -k azure/gitlab-logs/setup/
+# Copy gitlab-o11y.secrets.sample to gitlab-o11y.secrets and fill it in.
+namespace: gitlab-logs
+
+resources:
+- namespace.yaml
+
+# No hash suffix: ../daemonset.yaml references the secret by its plain name. After a changed token run:
+#   kubectl rollout restart daemonset/gitlab-logs --namespace=gitlab-logs
+generatorOptions:
+  disableNameSuffixHash: true
+
+secretGenerator:
+- name: gitlab-o11y
+  envs:
+  - gitlab-o11y.secrets
