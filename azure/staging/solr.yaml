@@ -1,72 +1,42 @@
-# Standalone Solr of the staging environment, the same shape as on GKE (no operator, no ZooKeeper, no
-# authentication). The only change is the storage class: standard-staging in place of the GKE `fast` class.
-apiVersion: v1
-kind: Service
+# SolrCloud of the staging environment, run by the Apache Solr Operator that qa installed for the whole
+# cluster (README, step 1.4): the qa SolrCloud (qa/solr/solr-cloud.yaml) without its security block. Staging
+# exposes no Solr host and nobody needs the admin console there, so there is no Basic auth, no
+# authorization rules, no bootstrap script and no solr-auth secret; sfs connects without credentials
+# through the operator's service solr-cloud-solrcloud-common.
+apiVersion: solr.apache.org/v1beta1
+kind: SolrCloud
 metadata:
-  name: solr
-  namespace: staging
-  labels:
-    app: solr
-spec:
-  clusterIP: None
-  selector:
-    app: solr
-  ports:
-    - protocol: TCP
-      port: 80
-      targetPort: 8983
----
-kind: PersistentVolumeClaim
-apiVersion: v1
-metadata:
-  name: solr-pv-claim
+  name: solr-cloud
   namespace: staging
 spec:
-  storageClassName: standard-staging
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 10Gi
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: solr
-  namespace: staging
-spec:
-  selector:
-    matchLabels:
-      app: solr
   replicas: 1
-  template:
-    metadata:
-      labels:
-        app: solr
-    spec:
-      volumes:
-      - name: solr-pv-storage
-        persistentVolumeClaim:
-           claimName: solr-pv-claim
-      initContainers:
-      - name: init-solr
-        image: alpine
-        command: ["chown", "-R", "8983:8983", "/var/solr"]
-        volumeMounts:
-        - name: solr-pv-storage
-          mountPath: /var/solr
-      containers:
-      - name: solr
-        image: solr:9.10.1
-        args: ["-c", "-Dsolr.max.booleanClauses=4096", "-Dsolr.modules=analysis-extras"]
-        env:
+  solrImage:
+    tag: "9.10.1"
+  solrJavaMem: "-Xms2g -Xmx4g"
+  solrOpts: "-Dsolr.max.booleanClauses=4096 -Dsolr.modules=analysis-extras"
+  customSolrKubeOptions:
+    podOptions:
+      envVars:
+        - name: SOLR_SECURITY_MANAGER_ENABLE
+          value: "true"
         - name: OOM
           value: "exit"
-        - name: SOLR_JAVA_MEM
-          value: "-Xms2g -Xmx4g"
-        resources:
-          limits:
-            memory: 4Gi
-        volumeMounts:
-        - mountPath: /var/solr
-          name: solr-pv-storage
+      resources:
+        limits:
+          memory: 4Gi
+        requests:
+          memory: 4Gi
+  dataStorage:
+    persistent:
+      reclaimPolicy: Retain
+      pvcTemplate:
+        spec:
+          storageClassName: standard-staging
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 10Gi
+  zookeeperRef:
+    provided:
+      replicas: 1
