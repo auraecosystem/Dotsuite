@@ -33,7 +33,6 @@ spec:
   # One certificate for every host below, issued into this secret by cert-manager (annotation above).
   - secretName: ingress-tls
     hosts:
-    - visions-qa.siscc.org
     - sfs-qa.siscc.org
     - share-qa.siscc.org
     - dv-qa.siscc.org
@@ -47,16 +46,6 @@ spec:
       port:
         number: 80
   rules:
-  - host: visions-qa.siscc.org
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: proxy
-            port:
-              number: 80
   - host: sfs-qa.siscc.org
     http:
       paths:
