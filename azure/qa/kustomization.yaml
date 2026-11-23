@@ -21,7 +21,6 @@ resources:
 - sfs.yaml
 - share.yaml
 - url-shortener.yaml
-- visions.yaml
 - data-viewer.yaml
 - data-explorer.yaml
 - data-lifecycle-manager.yaml

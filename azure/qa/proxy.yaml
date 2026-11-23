@@ -1,6 +1,7 @@
 # The hosts are the *.siscc.org names of ingress.yaml (README, step 3.2); the proxy matches the Host header
 # against them, so the two files must carry the same names. The three redpelicans.com routes of the GKE
-# file (confy, xplor, supercore) point at services that no longer exist and are not ported.
+# file (confy, xplor, supercore) point at services that no longer exist and are not ported. Nor is the
+# visions-qa route: the visions image is no longer built (README).
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -9,7 +10,6 @@ metadata:
 data:
   routes.json: |
     [
-      {"host": "visions-qa.siscc.org", "forceHttps": "true", "target": "http://visions"},
       {"host": "sfs-qa.siscc.org", "forceHttps": "true", "target": "http://sfs" },
       {"host": "share-qa.siscc.org", "forceHttps": "true", "target": "http://share" },
       {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer" },

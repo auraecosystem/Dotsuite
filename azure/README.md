@@ -2,9 +2,13 @@
 
 This folder is the Azure port of the GKE deployment strategies in the repository root (`../qa`, `../staging`).
 The service manifests are the same .Stat Suite front stack (proxy, config, data-explorer, data-viewer,
-data-lifecycle-manager, sfs, share, url-shortener, visions, Mongo, Solr, Keycloak); only the cloud-specific
+data-lifecycle-manager, sfs, share, url-shortener, Mongo, Solr, Keycloak); only the cloud-specific
 parts were adapted. The cluster is a **sandbox** for now: it is created on demand, paused or deleted when
 not in use, and re-created from this folder.
+
+visions, deployed on GKE, is not ported: its image is no longer built since the visions Dockerfile was
+removed (April 2026), and its Storybook is published on
+[GitLab Pages](https://sis-cc.gitlab.io/.stat-suite/dotstatsuite-visions) instead.
 
 The port follows the one of the core stack in
 [dotstatsuite-kube-core-rp/azure](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-kube-core-rp/-/tree/master/azure)
