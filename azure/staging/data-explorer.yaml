@@ -65,7 +65,7 @@ spec:
           value: $(CAPTCHA_SECRET_KEY)
         # Registered for the siscc.org domain.
         - name: CAPTCHA_SITE_KEY
-          value: 6Lc6B1gjAAAAAAhiwi2-THZvFA-7HA-qZMhf7Lfr
+          value: 6LevYzAuAAAAAL_r-t7lHKRSIPFHPgqkEEHsEfPs
         - name: SUS_URL
           value: "http://url-shortener"
         # The public address of the siscc tenant, the de-demo host of ingress.yaml and proxy.yaml.
