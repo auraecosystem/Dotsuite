@@ -22,6 +22,11 @@ metadata:
     app: keycloak
 spec:
   replicas: 1
+  # Stop the running pod before the new one starts. With the default rolling update the two would run
+  # side by side on the same database and try to form one cache cluster, which Keycloak does not
+  # support across versions; the price is a short outage at every rollout.
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: keycloak
@@ -32,7 +37,7 @@ spec:
     spec:
       containers:
         - name: keycloak
-          image: quay.io/keycloak/keycloak:26.1.3
+          image: quay.io/keycloak/keycloak:26.8.2-3
           args: ["start"]
           ports:
             - containerPort: 8080
