@@ -22,6 +22,9 @@ metadata:
     # section 6); the rule answers 503 as long as keycloak/ has not been applied. Until then the name is
     # left out of the tls block: Let's Encrypt would look it up, reach GKE, and the failed challenge
     # would hold back the certificate of every qa host. The rule serves nginx's self-signed certificate.
+    # For testing before the cutover the Azure Keycloak is reached on a nip.io name that embeds the
+    # ingress IP (qa-ingress-ip), so it resolves here without any DNS change; that name is in the tls
+    # block, and it is the KC_HOSTNAME of keycloak/keycloak.yaml.
     cert-manager.io/issuer: letsencrypt
     # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
     nginx.ingress.kubernetes.io/proxy-body-size: "0"
@@ -39,6 +42,7 @@ spec:
     - dlm-qa.siscc.org
     - de-qa.siscc.org
     - solr-qa.siscc.org
+    - keycloak.172.189.105.238.nip.io
   # Anything that matches no host still reaches the proxy, as the GKE default backend did.
   defaultBackend:
     service:
@@ -104,6 +108,16 @@ spec:
         backend:
           service:
             name: solr-service
+            port:
+              number: 80
+  - host: keycloak.172.189.105.238.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
             port:
               number: 80
   - host: keycloak.siscc.org

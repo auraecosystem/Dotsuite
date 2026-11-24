@@ -3,9 +3,9 @@ kind: Kustomization
 
 # Keycloak of the qa environment:  kubectl apply -k azure/qa/keycloak/
 # Kept apart from ../kustomization.yaml because it needs its own secrets (setup/). Until the cutover it
-# is a second instance that no client reaches by name: the DNS record of keycloak.siscc.org, the token
+# is a second instance under test on a nip.io name: the DNS record of keycloak.siscc.org, the token
 # issuer of every environment on both clusters, still points at the GKE Keycloak, which the services
-# keep using (README, section 6). Its ingress rule is in ../ingress.yaml with the other hosts.
+# keep using (README, section 6). Its ingress rules are in ../ingress.yaml with the other hosts.
 # Nothing here is specific to one deployment: the secrets it references by name (keycloak,
 # keycloak-backup-storage) come from setup/kustomization.yaml, applied by whoever holds the git-ignored
 # files, so anyone can re-apply this folder after a change.
