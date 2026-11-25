@@ -29,8 +29,16 @@ spec:
     spec:
       containers:
         - name: supercore-auth
-          image: siscc/dotstatsuite-supercore-auth:develop
+          image: siscc/dotstatsuite-supercore-auth:d8f03abb
           env:
+            - name: GIT_HASH
+              value: "d8f03abb"
+            - name: GIT_REF_NAME
+              value: "develop"
+            - name: GIT_TAG
+              value: "develop"
+            - name: SENTRY_RELEASE
+              value: "develop"
             - name: LOGGING_DRIVER
               value: "gke"
             - name: LOGGING_PROJECT_ID

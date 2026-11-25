@@ -45,6 +45,14 @@ spec:
         - name: supercore
           image: ebasley/dbmx-sxs:ce3257c5
           env:
+            - name: GIT_HASH
+              value: "ce3257c5"
+            - name: GIT_REF_NAME
+              value: "develop"
+            - name: GIT_TAG
+              value: "develop"
+            - name: SENTRY_RELEASE
+              value: "develop"
             - name: AUTH_SERVICE_NAME
               value: "sc-auth"
             - name: MODES
