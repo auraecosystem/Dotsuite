@@ -1,6 +1,6 @@
 # Solr Cloud (QA, AKS)
 
-The Azure copy of [`../../../qa/solr/README.md`](../../../qa/solr/README.md): the same SolrCloud, run by the
+The Azure copy of [`../../../gke/qa/solr/README.md`](../../../gke/qa/solr/README.md): the same SolrCloud, run by the
 same operator, with what the AKS cluster changes. The scripts here are copies of the GKE ones so that an
 Azure deployment needs nothing from the GKE folder; `bootstrap-solr-security.sh` is identical and
 `solr-add-user.sh` differs only by a comment.

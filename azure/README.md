@@ -1,10 +1,10 @@
 # .Stat Suite front stack on Azure Kubernetes Service (AKS)
 
-This folder is the Azure port of the GKE deployment strategies in the repository root (`../qa`, `../staging`).
+This folder is the Azure port of the GKE deployment strategies in the `gke` folder (`../gke/qa`, `../gke/staging`).
 The service manifests are the same .Stat Suite front stack (proxy, config, data-explorer, data-viewer,
 data-lifecycle-manager, sfs, share, url-shortener, Mongo, Solr, Keycloak); only the cloud-specific
-parts were adapted. The cluster is a **sandbox** for now: it is created on demand, paused or deleted when
-not in use, and re-created from this folder.
+parts were adapted. The cluster hosts the *qa* and *staging* environments used for the development of the
+.Stat Suite, in place of the GKE ones. It can be stopped, deleted and re-created from this folder.
 
 visions, deployed on GKE, is not ported: its image is no longer built since the visions Dockerfile was
 removed (April 2026), and its Storybook is published on
@@ -24,7 +24,7 @@ is spelled out here.
 
 ## What changed compared to the GKE folders
 
-| Area | GKE (`../qa`, `../staging`) | AKS (`azure/qa`, `azure/staging`) |
+| Area | GKE (`../gke/qa`, `../gke/staging`) | AKS (`azure/qa`, `azure/staging`) |
 | --- | --- | --- |
 | Ingress controller | GCE ingress, global static IP annotation, `BackendConfig` health check for Solr | AKS application routing add-on (managed ingress-nginx): one `NginxIngressController` per environment (`setup/ingress-controller.yaml`, `ingressClassName: nginx-<ENV>`) pinned to a static public IP in the resource group, nginx annotations for upload size and timeouts, no `BackendConfig` |
 | Ingress rules | Default backend to the `proxy`, host rules only for Keycloak and Solr; the proxy routes every other host from `routes.json` | Still the proxy behind a default backend, but every routed host also has a rule and is listed in the `tls:` block, because the Let's Encrypt certificate is issued for those names and ingress-nginx serves it only on hosts that have a rule |

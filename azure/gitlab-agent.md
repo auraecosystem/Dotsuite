@@ -88,7 +88,7 @@ kubectl logs deployment/aks-frontend-gitlab-agent-v2 --namespace=gitlab-agent-ak
 ```
 
 The chart gives the agent's service account `cluster-admin`, so a job that uses the agent can do anything in
-the cluster; see "Hardening" below for what to change before this becomes a shared environment.
+the cluster; see "Hardening" below for how to narrow it.
 
 A Helm release cannot be moved between namespaces; to rename the namespace, `helm uninstall` the release,
 install again into the new namespace with the same token, and delete the old namespace. The agent is
@@ -151,7 +151,7 @@ a CI variable, since it writes blobs, not Kubernetes objects.
 - **Remove the agent**: `helm uninstall aks-frontend --namespace=gitlab-agent-aks-frontend`, then delete the
   agent on the Kubernetes clusters page, which revokes its tokens. Pipelines lose the context at that moment.
 
-## 5. Hardening before the sandbox becomes an environment
+## 5. Hardening
 
 Two of the three narrowing settings of the backend's runbook are already on: `protected_branches_only` and
 the `environments` list. What remains is that a job still acts as the agent's service account, which the
