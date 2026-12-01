@@ -1,0 +1,67 @@
+# Nightly dump of the Keycloak database to Azure Blob Storage, the port of the GKE job that uploaded to
+# gs://qa-keycloak-backup-siscc with a service account key. The dump runs as an init container and the
+# upload as the job's container, so the upload starts when the dump is complete (the GKE job ran both at
+# once and slept 30 s). The 90-day rolling window is no longer a delete in the job: a lifecycle management
+# rule on the container removes blobs older than 90 days (README, step 2).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: keycloak-backup
+  namespace: qa
+spec:
+  schedule: "0 3 * * *"  # Daily at 3 AM
+  jobTemplate:
+    spec:
+      # Delete the finished job and its pod 24 h after it ends, succeeded or failed: long enough to read
+      # the logs of the night's run, and removed as the next one completes.
+      ttlSecondsAfterFinished: 86400
+      template:
+        spec:
+          restartPolicy: OnFailure
+          volumes:
+            - name: backup-volume
+              emptyDir: {}
+          initContainers:
+            - name: pg-dumper
+              image: postgres:16
+              env:
+                - name: PGPASSWORD # use as an env var by pg_dump
+                  valueFrom:
+                    secretKeyRef:
+                      name: keycloak
+                      key: KC_DB_PASSWORD
+                - name: KC_DB_NAME
+                  value: keycloak_db
+                - name: KC_DB_USERNAME
+                  valueFrom:
+                    secretKeyRef:
+                      name: keycloak
+                      key: KC_DB_USERNAME
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backup
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  TIMESTAMP=$(date +%Y%m%d%H%M%S)
+                  pg_dump -h postgres-0.postgres.qa.svc.cluster.local -U "$KC_DB_USERNAME" "$KC_DB_NAME" > /backup/backup-$TIMESTAMP.sql
+          containers:
+            - name: blob-uploader
+              image: mcr.microsoft.com/azure-cli:2.90.0
+              # AZURE_STORAGE_ACCOUNT and AZURE_STORAGE_KEY are read by az directly; BACKUP_CONTAINER is ours.
+              envFrom:
+                - secretRef:
+                    name: keycloak-backup-storage
+              volumeMounts:
+                - name: backup-volume
+                  mountPath: /backup
+              command:
+                - /bin/sh
+                - -c
+                - |
+                  set -e
+                  echo "Uploading backup to blob storage..."
+                  az storage blob upload-batch --auth-mode key --destination "$BACKUP_CONTAINER" --source /backup --pattern "backup-*.sql"
+                  echo "Done."

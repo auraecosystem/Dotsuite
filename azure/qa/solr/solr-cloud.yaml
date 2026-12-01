@@ -1,0 +1,46 @@
+# SolrCloud of the qa environment, run by the Apache Solr Operator (installed by hand, README step 1.4),
+# the same shape as on GKE: one Solr node and an embedded single ZooKeeper. The only change is the storage
+# class. Security is bootstrapped by bootstrap-solr-security.sh of this folder (README, step 3.4), which
+# creates the two secrets named below.
+apiVersion: solr.apache.org/v1beta1
+kind: SolrCloud
+metadata:
+  name: solr-cloud
+  namespace: qa
+spec:
+  replicas: 1
+  solrImage:
+    tag: "9.10.1"
+  solrJavaMem: "-Xms2g -Xmx4g"
+  solrOpts: "-Dsolr.max.booleanClauses=4096 -Dsolr.modules=analysis-extras"
+  solrSecurity:
+    authenticationType: Basic
+    basicAuthSecret: solr-auth
+    bootstrapSecurityJson:
+      name: solr-security-bootstrap
+      key: security.json
+    probesRequireAuth: true
+  customSolrKubeOptions:
+    podOptions:
+      envVars:
+        - name: OOM
+          value: "exit"
+      resources:
+        limits:
+          memory: 4Gi
+        requests:
+          memory: 4Gi
+  dataStorage:
+    persistent:
+      reclaimPolicy: Retain
+      pvcTemplate:
+        spec:
+          storageClassName: standard-qa
+          accessModes:
+            - ReadWriteOnce
+          resources:
+            requests:
+              storage: 10Gi
+  zookeeperRef:
+    provided:
+      replicas: 1

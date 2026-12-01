@@ -1,0 +1,80 @@
+# The hosts are the *.siscc.org names of ingress.yaml (README, step 3.2); the proxy matches the Host header
+# against them, so the two files must carry the same names. The three redpelicans.com routes of the GKE
+# file (confy, xplor, supercore) point at services that no longer exist and are not ported. Nor is the
+# visions-qa route: the visions image is no longer built (README).
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: proxy-routes
+  namespace: qa
+data:
+  routes.json: |
+    [
+      {"host": "sfs-qa.siscc.org", "forceHttps": "true", "target": "http://sfs" },
+      {"host": "share-qa.siscc.org", "forceHttps": "true", "target": "http://share" },
+      {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer" },
+      {"host": "dv-qa.siscc.org", "forceHttps": "true", "target": "http://data-viewer", "tenant": "siscc" },
+      {"host": "dlm-qa.siscc.org", "forceHttps": "true", "target": "http://data-lifecycle-manager" },
+      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer" },
+      {"host": "de-qa.siscc.org", "forceHttps": "true", "target": "http://data-explorer", "tenant": "siscc:de" },
+      {"host": "de-qa.siscc.org", "path": "/ghost", "forceHttps": "true", "target": "http://data-explorer", "tenant": "ghost:de" },
+      {"host": "de-qa.siscc.org", "path": "/phantom", "forceHttps": "true", "target": "http://data-explorer", "tenant": "phantom:de" }
+    ]
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: proxy
+  namespace: qa
+  labels:
+    app: proxy
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+  selector:
+    app: proxy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: proxy
+  namespace: qa
+spec:
+  selector:
+    matchLabels:
+      app: proxy
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: proxy
+    spec:
+      containers:
+      - name: proxy
+        image: siscc/dotstatsuite-kube-proxy:develop
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: proxy-routes
+          mountPath: /opt/data
+        env:
+        - name: LOGGING_LEVEL
+          value: "info"
+        - name: CONFIG_URL
+          value: "http://config"
+        - name: PORT
+          value: "80"
+        - name: MONGODB_URL
+          value: "mongodb://mongo:27017"
+        ports:
+        - name: readiness-port
+          containerPort: 80
+        readinessProbe:
+          httpGet:
+            path: /_healthcheck_
+            port: readiness-port
+      volumes:
+       - name: proxy-routes
+         configMap:
+          name: proxy-routes

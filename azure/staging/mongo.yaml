@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: mongo
+  namespace: staging
+  labels:
+    app: mongo
+spec:
+  ports:
+  - port: 27017
+  selector:
+    app: mongo
+  clusterIP: None
+---
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: mongo-pv-claim2
+  namespace: staging
+spec:
+  storageClassName: standard-staging
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mongo
+  namespace: staging
+spec:
+  selector:
+    matchLabels:
+      app: mongo
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: mongo
+    spec:
+      terminationGracePeriodSeconds: 10
+      volumes:
+      - name: mongo-pv-storage
+        persistentVolumeClaim:
+           claimName: mongo-pv-claim2
+      containers:
+      - name: mongo
+        image: mongo:8.0
+        ports:
+        - containerPort: 27017
+        volumeMounts:
+        - mountPath: /data/db
+          name: mongo-pv-storage

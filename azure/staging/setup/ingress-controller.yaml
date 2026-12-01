@@ -1,0 +1,19 @@
+# NGINX ingress controller of the staging environment, run by the AKS application routing add-on.
+# One controller per environment, each pinned to its own static public IP, as each GKE ingress is pinned
+# to its reserved global address (kubernetes.io/ingress.global-static-ip-name: oecd-staging-static-ip).
+# The IP is created once in the cluster's resource group, not in the node resource group, so it survives a
+# cluster stop, delete and re-create (README, step 1.1); the cluster identity needs the Network Contributor
+# role on it. <RESOURCE_GROUP> is filled in by kustomization.yaml (this folder) from env.azure (README, step 3.1).
+# The resource is cluster-scoped; the namespace kustomize stamps on it is dropped by the API server.
+apiVersion: approuting.kubernetes.azure.com/v1alpha1
+kind: NginxIngressController
+metadata:
+  name: nginx-staging
+spec:
+  # ingress.yaml selects this controller with ingressClassName: nginx-staging
+  ingressClassName: nginx-staging
+  # Pods and the load balancer service in app-routing-system are named nginx-staging-0 and nginx-staging-0-*
+  controllerNamePrefix: nginx-staging
+  loadBalancerAnnotations:
+    service.beta.kubernetes.io/azure-pip-name: "staging-ingress-ip"
+    service.beta.kubernetes.io/azure-load-balancer-resource-group: "<RESOURCE_GROUP>"
