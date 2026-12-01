@@ -1,2 +1,7 @@
 _.*.key
 _.*.crt
+# Azure environment setup (kustomize generator inputs): only the *.sample files are committed, the real
+# files next to them carry passwords or identifiers of the deployment
+azure/*/setup/*.secrets
+azure/*/setup/env.azure
+azure/*/keycloak/setup/*.secrets

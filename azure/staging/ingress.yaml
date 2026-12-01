@@ -1,0 +1,236 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: staging
+  annotations:
+    # Served by this environment's NGINX ingress controller (ingress-controller.yaml, class nginx-staging),
+    # which the AKS application routing add-on runs on the static public IP staging-ingress-ip.
+    # The hosts are the *.siscc.org names of the GKE environment; they reach this cluster once their DNS
+    # A records point at that IP (README, step 3.2). They are listed here and in proxy.yaml alike: the
+    # proxy routes by Host, so both lists carry the same names.
+    # On GKE the ingress had no host rules at all, everything fell through to the proxy; here every host
+    # is listed because the Let's Encrypt certificate is issued for the names of the tls block, and
+    # ingress-nginx only serves a certificate on hosts that also have a rule.
+    # https is served with a Let's Encrypt certificate: cert-manager obtains and renews it through the
+    # issuer named below (issuer.yaml) for every host of the tls block and keeps it in the secret the
+    # block names; the presence of the tls block also makes nginx redirect http to https. Let's Encrypt
+    # validates each name over http on this ingress IP, so the certificate is issued only once every host
+    # of the tls block resolves to it (README, section 8).
+    cert-manager.io/issuer: letsencrypt
+    # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx-staging
+  tls:
+  # One certificate for every host below, issued into this secret by cert-manager (annotation above).
+  - secretName: ingress-tls
+    hosts:
+    - sfs-demo.siscc.org
+    - share-demo.siscc.org
+    - dv-demo.siscc.org
+    - dlm-demo.siscc.org
+    - dlm-demo-oecd.siscc.org
+    - dlm-demo-oecd-eco.siscc.org
+    - de-demo.siscc.org
+    - de-demo-oecd.siscc.org
+    - de-demo-oecd-eco.siscc.org
+    - de-demo-abs.siscc.org
+    - de-demo-statec.siscc.org
+    - de-demo-statsnz.siscc.org
+    - de-demo-bfs.siscc.org
+    - de-demo-oecd-daf-dti.siscc.org
+    - de-demo-statcan.siscc.org
+    - de-demo-cbsnl.siscc.org
+    - de-demo-wb.siscc.org
+    - de-demo-inei.siscc.org
+  # Anything that matches no host still reaches the proxy, as the GKE default backend did.
+  defaultBackend:
+    service:
+      name: proxy
+      port:
+        number: 80
+  # Every host goes to the proxy, which picks the service and tenant from proxy.yaml.
+  rules:
+  - host: sfs-demo.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: share-demo.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dv-demo.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo-oecd.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-demo-oecd-eco.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd-eco.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-abs.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statec.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statsnz.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-bfs.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-oecd-daf-dti.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-statcan.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-cbsnl.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-wb.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-demo-inei.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80

@@ -1,0 +1,70 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: gitlab-logs
+  labels:
+    app: gitlab-logs
+spec:
+  selector:
+    matchLabels:
+      app: gitlab-logs
+  template:
+    metadata:
+      labels:
+        app: gitlab-logs
+    spec:
+      # No service account token: the collector reads files and never calls the Kubernetes API
+      automountServiceAccountToken: false
+      containers:
+      - name: otel-collector
+        # The contrib distribution: the core one has neither the file_log receiver nor file_storage
+        image: otel/opentelemetry-collector-contrib:0.165.0
+        env:
+        # Sent with every log record as k8s.cluster.name, to tell the backend and frontend clusters apart
+        - name: K8S_CLUSTER_NAME
+          value: aks-statsuite-frontend
+        envFrom:
+        # GITLAB_OTLP_ENDPOINT and GITLAB_OTLP_TOKEN, created by setup/
+        - secretRef:
+            name: gitlab-o11y
+        securityContext:
+          # The log files under /var/log/pods belong to root and are not world-readable
+          runAsUser: 0
+          runAsGroup: 0
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            add:
+            # Root without this capability cannot read files of other owners
+            - DAC_READ_SEARCH
+        resources:
+          requests:
+            cpu: 50m
+            memory: 100Mi
+          limits:
+            memory: 300Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 13133
+        volumeMounts:
+        - name: config
+          mountPath: /etc/otelcol-contrib
+        - name: pod-logs
+          mountPath: /var/log/pods
+          readOnly: true
+        - name: positions
+          mountPath: /var/lib/otelcol
+      volumes:
+      - name: config
+        configMap:
+          name: gitlab-logs-config
+      - name: pod-logs
+        hostPath:
+          path: /var/log/pods
+      - name: positions
+        hostPath:
+          path: /var/lib/gitlab-logs-otelcol
+          type: DirectoryOrCreate

@@ -1,0 +1,132 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress
+  namespace: qa
+  annotations:
+    # Served by this environment's NGINX ingress controller (ingress-controller.yaml, class nginx-qa),
+    # which the AKS application routing add-on runs on the static public IP qa-ingress-ip.
+    # The hosts are the *.siscc.org names of the GKE environment; they reach this cluster once their DNS
+    # A records point at that IP (README, step 3.2). They are listed here and in proxy.yaml alike: the
+    # proxy routes by Host, so both lists carry the same names.
+    # On GKE the ingress had no host rules except keycloak and solr, everything else fell through to the
+    # proxy; here every host is listed because the Let's Encrypt certificate is issued for the names of
+    # the tls block, and ingress-nginx only serves a certificate on hosts that also have a rule.
+    # https is served with a Let's Encrypt certificate: cert-manager obtains and renews it through the
+    # issuer named below (issuer.yaml) for every host of the tls block and keeps it in the secret the
+    # block names; the presence of the tls block also makes nginx redirect http to https (the proxy's
+    # forceHttps then never triggers). Let's Encrypt validates each name over http on this ingress IP, so
+    # the certificate is issued only once every host of the tls block resolves to it (README, section 8).
+    # The keycloak host is the Azure Keycloak (keycloak/, applied separately). The name keycloak.siscc.org
+    # resolves to the GKE Keycloak, which the services keep using, until its DNS record moves (README,
+    # section 6); the rule answers 503 as long as keycloak/ has not been applied. Until then the name is
+    # left out of the tls block: Let's Encrypt would look it up, reach GKE, and the failed challenge
+    # would hold back the certificate of every qa host. The rule serves nginx's self-signed certificate.
+    # For testing before the cutover the Azure Keycloak is reached on a nip.io name that embeds the
+    # ingress IP (qa-ingress-ip), so it resolves here without any DNS change; that name is in the tls
+    # block, and it is the KC_HOSTNAME of keycloak/keycloak.yaml.
+    cert-manager.io/issuer: letsencrypt
+    # data-lifecycle-manager uploads files and data-explorer downloads can run for minutes.
+    nginx.ingress.kubernetes.io/proxy-body-size: "0"
+    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
+    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
+spec:
+  ingressClassName: nginx-qa
+  tls:
+  # One certificate for every host below, issued into this secret by cert-manager (annotation above).
+  - secretName: ingress-tls
+    hosts:
+    - sfs-qa.siscc.org
+    - share-qa.siscc.org
+    - dv-qa.siscc.org
+    - dlm-qa.siscc.org
+    - de-qa.siscc.org
+    - solr-qa.siscc.org
+    - keycloak.172.189.105.238.nip.io
+  # Anything that matches no host still reaches the proxy, as the GKE default backend did.
+  defaultBackend:
+    service:
+      name: proxy
+      port:
+        number: 80
+  rules:
+  - host: sfs-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: share-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dv-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: dlm-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: de-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: proxy
+            port:
+              number: 80
+  - host: solr-qa.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: solr-service
+            port:
+              number: 80
+  - host: keycloak.172.189.105.238.nip.io
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
+            port:
+              number: 80
+  - host: keycloak.siscc.org
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: keycloak
+            port:
+              number: 80

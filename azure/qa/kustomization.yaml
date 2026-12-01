@@ -1,0 +1,28 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Deploy the services of the qa environment with:  kubectl apply -k azure/qa/
+# Nothing here is specific to one deployment, so anyone can re-apply after a change. The namespace, the
+# ingress controller and the secrets the deployments reference by name (config-storage, smtp-secret-2,
+# api-key-secret, captcha-secret) come from setup/kustomization.yaml, applied once per cluster by whoever
+# holds the git-ignored files; solr-auth comes from the Solr bootstrap script (README, step 3.4).
+# Keycloak is NOT part of this kustomization: it has its own pair in keycloak/, with its own secrets.
+# Only its host rule is here, in ingress.yaml.
+# The Solr operator (CRDs and Helm release) is installed by hand before this is applied (README, step 1.4).
+namespace: qa
+
+resources:
+- storage-class.yaml
+- mongo.yaml
+- solr/solr-cloud.yaml
+- solr/solr-service.yaml
+- config.yaml
+- proxy.yaml
+- sfs.yaml
+- share.yaml
+- url-shortener.yaml
+- data-viewer.yaml
+- data-explorer.yaml
+- data-lifecycle-manager.yaml
+- issuer.yaml
+- ingress.yaml
